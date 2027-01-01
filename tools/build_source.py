@@ -33,7 +33,7 @@ def load(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("-o", "--out", default=os.path.join(ROOT, "public"))
+    ap.add_argument("-o", "--out", default=ROOT)
     ap.add_argument("--inline")
     args = ap.parse_args()
 
@@ -95,7 +95,17 @@ def main():
         return
 
     out = args.out
-    if os.path.isdir(out):
+    if os.path.abspath(out) == os.path.abspath(ROOT):
+        # Write next to the source files: remove only old build output.
+        for name in ("packages", "icons"):
+            path = os.path.join(out, name)
+            if os.path.isdir(path):
+                shutil.rmtree(path)
+        for name in ("repo.json", "icon.png"):
+            path = os.path.join(out, name)
+            if os.path.isfile(path):
+                os.remove(path)
+    elif os.path.isdir(out):
         shutil.rmtree(out)
     os.makedirs(os.path.join(out, "packages"), exist_ok=True)
     os.makedirs(os.path.join(out, "icons"), exist_ok=True)

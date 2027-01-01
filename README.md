@@ -9,14 +9,16 @@ source tweaks (ClearDock, LabelFade, NoPageDots) and the app tweaks are not incl
 
 ## Add the source to jinsb
 
-The built source is in `public/`. Put it on HTTPS (GitHub Pages works with the included workflow), then add
-the address in jinsb's Sources tab. For example, after Pages is on:
+The built source is at the repo root (`repo.json`, `packages/`, `icons/`). Put it on HTTPS
+(GitHub Pages works with the included workflow), then add the address in jinsb's Sources tab. For example,
+after Pages is on:
 
     https://<user>.github.io/<repo>/
 
 Or build it again:
 
-    python3 tools/build_source.py          # writes public/repo.json
+    python3 tools/build_source.py            # writes repo.json at the repo root
+    python3 tools/build_source.py -o public  # writes it in another folder
 
 ## Tweaks
 
