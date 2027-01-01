@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.passcodebuttonscale",
+  "name": "PasscodeButtonScale",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "System",
+  "description": "Scales passcode buttons.",
+  "prefs": [
+    {
+      "key": "scale",
+      "title": "Button scale (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 50,
+      "max": 150,
+      "step": 5
+    }
+  ]
+}

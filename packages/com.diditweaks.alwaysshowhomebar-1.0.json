@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.alwaysshowhomebar",
+ "name": "AlwaysShowHomeBar",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Always shows the home indicator.",
+ "section": "Home Screen",
+ "prefs": [],
+ "script": "try { always(\"SBHomeScreenViewController\", \"prefersHomeIndicatorAutoHidden\", 0); } catch (e) {}\n"
+}

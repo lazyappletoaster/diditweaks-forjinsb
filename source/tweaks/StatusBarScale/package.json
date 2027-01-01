@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.statusbarscale",
+  "name": "StatusBarScale",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Status Bar",
+  "description": "Scales the status bar content.",
+  "prefs": [
+    {
+      "key": "scale",
+      "title": "Status bar scale (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 50,
+      "max": 150,
+      "step": 5
+    }
+  ]
+}

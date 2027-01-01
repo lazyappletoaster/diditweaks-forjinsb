@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.volumehudscale",
+  "name": "VolumeHUDScale",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "System",
+  "description": "Scales the volume HUD.",
+  "prefs": [
+    {
+      "key": "scale",
+      "title": "HUD scale (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 50,
+      "max": 150,
+      "step": 5
+    }
+  ]
+}

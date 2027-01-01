@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.switchericonalpha",
+  "name": "SwitcherIconAlpha",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "App Switcher",
+  "description": "Changes the opacity of icons in the switcher.",
+  "prefs": [
+    {
+      "key": "opacity",
+      "title": "Icon opacity (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

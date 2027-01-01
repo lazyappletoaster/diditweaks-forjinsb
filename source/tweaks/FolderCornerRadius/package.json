@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.foldercornerradius",
+  "name": "FolderCornerRadius",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "Rounds the corners of folders.",
+  "prefs": [
+    {
+      "key": "radius",
+      "title": "Corner radius",
+      "kind": "slider",
+      "default": 24,
+      "min": 0,
+      "max": 40,
+      "step": 1
+    }
+  ]
+}

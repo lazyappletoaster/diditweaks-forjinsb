@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.ccscale",
+  "name": "CCScale",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Control Center",
+  "description": "Scales Control Center modules.",
+  "prefs": [
+    {
+      "key": "scale",
+      "title": "Scale (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 50,
+      "max": 150,
+      "step": 5
+    }
+  ]
+}

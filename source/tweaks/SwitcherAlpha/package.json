@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.switcheralpha",
+  "name": "SwitcherAlpha",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "App Switcher",
+  "description": "Changes the opacity of the app switcher.",
+  "prefs": [
+    {
+      "key": "opacity",
+      "title": "Switcher opacity (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

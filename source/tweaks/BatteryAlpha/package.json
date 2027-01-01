@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.batteryalpha",
+  "name": "BatteryAlpha",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Status Bar",
+  "description": "Changes the opacity of the battery icon.",
+  "prefs": [
+    {
+      "key": "opacity",
+      "title": "Battery opacity (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

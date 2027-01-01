@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.homescreenblur",
+  "name": "HomeScreenBlur",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "Blurs the home screen wallpaper when opening folders or apps.",
+  "prefs": [
+    {
+      "key": "opacity",
+      "title": "Blur strength (%)",
+      "kind": "slider",
+      "default": 60,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

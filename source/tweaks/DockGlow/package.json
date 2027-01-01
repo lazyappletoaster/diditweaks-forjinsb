@@ -1,0 +1,35 @@
+{
+  "id": "com.diditweaks.dockglow",
+  "name": "DockGlow",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Adds a glow overlay to the dock.",
+  "prefs": [
+    {
+      "key": "color",
+      "title": "Glow color",
+      "kind": "choice",
+      "default": "Blue",
+      "options": [
+        "Blue",
+        "Green",
+        "Pink",
+        "Purple",
+        "Orange",
+        "Cyan",
+        "Red",
+        "White"
+      ]
+    },
+    {
+      "key": "opacity",
+      "title": "Glow opacity (%)",
+      "kind": "slider",
+      "default": 35,
+      "min": 5,
+      "max": 80,
+      "step": 5
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.spotlightalpha",
+  "name": "SpotlightAlpha",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "System",
+  "description": "Changes the opacity of Spotlight.",
+  "prefs": [
+    {
+      "key": "opacity",
+      "title": "Spotlight opacity (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

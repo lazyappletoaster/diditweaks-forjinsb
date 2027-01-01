@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.widgetcornerradius",
+  "name": "WidgetCornerRadius",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "Rounds the corners of widgets.",
+  "prefs": [
+    {
+      "key": "radius",
+      "title": "Corner radius",
+      "kind": "slider",
+      "default": 20,
+      "min": 0,
+      "max": 40,
+      "step": 1
+    }
+  ]
+}

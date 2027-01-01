@@ -1,0 +1,9 @@
+{
+  "id": "com.diditweaks.alwaysshowhomebar",
+  "name": "AlwaysShowHomeBar",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "Always shows the home indicator.",
+  "prefs": []
+}

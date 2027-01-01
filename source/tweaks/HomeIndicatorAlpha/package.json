@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.homeindicatoralpha",
+  "name": "HomeIndicatorAlpha",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "Changes the opacity of the home indicator.",
+  "prefs": [
+    {
+      "key": "opacity",
+      "title": "Indicator opacity (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.timealpha",
+  "name": "TimeAlpha",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Status Bar",
+  "description": "Changes the opacity of the status bar time.",
+  "prefs": [
+    {
+      "key": "opacity",
+      "title": "Time opacity (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

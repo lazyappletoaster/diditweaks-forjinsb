@@ -1,0 +1,36 @@
+{
+  "id": "com.diditweaks.ccbackgroundtint",
+  "name": "CCBackgroundTint",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Control Center",
+  "description": "Tints the Control Center background.",
+  "prefs": [
+    {
+      "key": "color",
+      "title": "Tint color",
+      "kind": "choice",
+      "default": "Blue",
+      "options": [
+        "Blue",
+        "Green",
+        "Pink",
+        "Purple",
+        "Orange",
+        "Cyan",
+        "Red",
+        "White",
+        "Black"
+      ]
+    },
+    {
+      "key": "opacity",
+      "title": "Tint opacity (%)",
+      "kind": "slider",
+      "default": 30,
+      "min": 5,
+      "max": 80,
+      "step": 5
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.iconcornerradius",
+  "name": "IconCornerRadius",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "Rounds the corners of home screen icons.",
+  "prefs": [
+    {
+      "key": "radius",
+      "title": "Corner radius",
+      "kind": "slider",
+      "default": 14,
+      "min": 0,
+      "max": 40,
+      "step": 1
+    }
+  ]
+}

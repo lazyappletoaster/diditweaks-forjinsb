@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.ccmodulecornerradius",
+  "name": "CCModuleCornerRadius",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Control Center",
+  "description": "Rounds the corners of Control Center modules.",
+  "prefs": [
+    {
+      "key": "radius",
+      "title": "Corner radius",
+      "kind": "slider",
+      "default": 18,
+      "min": 0,
+      "max": 40,
+      "step": 1
+    }
+  ]
+}

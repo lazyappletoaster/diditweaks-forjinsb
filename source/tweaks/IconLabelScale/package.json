@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.iconlabelscale",
+  "name": "IconLabelScale",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "Scales the size of home screen icon labels.",
+  "prefs": [
+    {
+      "key": "scale",
+      "title": "Label scale (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 50,
+      "max": 150,
+      "step": 5
+    }
+  ]
+}

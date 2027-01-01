@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.batteryscale",
+  "name": "BatteryScale",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Status Bar",
+  "description": "Scales the battery icon.",
+  "prefs": [
+    {
+      "key": "scale",
+      "title": "Battery scale (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 50,
+      "max": 150,
+      "step": 5
+    }
+  ]
+}

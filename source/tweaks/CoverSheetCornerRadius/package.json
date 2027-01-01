@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.coversheetcornerradius",
+  "name": "CoverSheetCornerRadius",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Lock Screen",
+  "description": "Rounds the corners of the cover sheet.",
+  "prefs": [
+    {
+      "key": "radius",
+      "title": "Corner radius",
+      "kind": "slider",
+      "default": 0,
+      "min": 0,
+      "max": 40,
+      "step": 1
+    }
+  ]
+}

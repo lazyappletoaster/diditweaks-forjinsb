@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.cciconscale",
+  "name": "CCIconScale",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Control Center",
+  "description": "Scales the icons in Control Center.",
+  "prefs": [
+    {
+      "key": "scale",
+      "title": "Icon scale (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 50,
+      "max": 150,
+      "step": 5
+    }
+  ]
+}

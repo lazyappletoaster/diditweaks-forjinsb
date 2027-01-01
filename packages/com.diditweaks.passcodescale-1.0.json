@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.passcodescale",
+ "name": "PasscodeScale",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Scales the passcode keypad.",
+ "section": "Lock Screen",
+ "prefs": [
+  {
+   "key": "scale",
+   "title": "Keypad scale (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 50,
+   "max": 150,
+   "step": 5
+  }
+ ],
+ "script": "let on = true;\nfunction val() {\n  const v = Number(pref(\"scale\"));\n  return (isFinite(v) ? v : 100) / 100;\n}\nfunction apply() {\n  const s = on ? val() : 1;\n  for (const c of [\"SBPasscodeView\"]) {\n    for (const v of views(c)) {\n      try { v.setTransform_([s, 0, 0, s, 0, 0]); } catch (e) {}\n    }\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

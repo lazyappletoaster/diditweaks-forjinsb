@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.switchericonscale",
+  "name": "SwitcherIconScale",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "App Switcher",
+  "description": "Scales icons in the app switcher.",
+  "prefs": [
+    {
+      "key": "scale",
+      "title": "Icon scale (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 50,
+      "max": 150,
+      "step": 5
+    }
+  ]
+}

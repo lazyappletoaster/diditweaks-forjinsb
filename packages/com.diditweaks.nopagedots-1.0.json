@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.nopagedots",
+ "name": "NoPageDots",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Hides page dots on the home screen.",
+ "section": "Home Screen",
+ "prefs": [],
+ "script": "let on = true;\nfunction apply() {\n  for (const c of [\"UIPageControl\"]) {\n    for (const v of views(c)) {\n      try { v.setHidden_(on); } catch (e) {}\n    }\n  }\n}\napply();\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

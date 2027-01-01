@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.lockdatealpha",
+  "name": "LockDateAlpha",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Lock Screen",
+  "description": "Changes the opacity of the lock screen date.",
+  "prefs": [
+    {
+      "key": "opacity",
+      "title": "Date opacity (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "com.diditweaks.nograbber",
+  "name": "NoGrabber",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "Hides the folder grabber.",
+  "prefs": []
+}

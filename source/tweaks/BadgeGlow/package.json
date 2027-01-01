@@ -1,0 +1,35 @@
+{
+  "id": "com.diditweaks.badgeglow",
+  "name": "BadgeGlow",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Adds a glow overlay to badges.",
+  "prefs": [
+    {
+      "key": "color",
+      "title": "Glow color",
+      "kind": "choice",
+      "default": "Red",
+      "options": [
+        "Red",
+        "Orange",
+        "Yellow",
+        "Green",
+        "Blue",
+        "Pink",
+        "Purple",
+        "White"
+      ]
+    },
+    {
+      "key": "opacity",
+      "title": "Glow opacity (%)",
+      "kind": "slider",
+      "default": 60,
+      "min": 10,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

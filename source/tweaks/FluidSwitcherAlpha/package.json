@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.fluidswitcheralpha",
+  "name": "FluidSwitcherAlpha",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "App Switcher",
+  "description": "Changes the opacity of the fluid switcher.",
+  "prefs": [
+    {
+      "key": "opacity",
+      "title": "Fluid switcher opacity (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

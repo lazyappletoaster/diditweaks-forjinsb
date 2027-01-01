@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.autohidehomebar",
+ "name": "AutoHideHomeBar",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Automatically hides the home indicator.",
+ "section": "Home Screen",
+ "prefs": [],
+ "script": "try { always(\"SBHomeScreenViewController\", \"prefersHomeIndicatorAutoHidden\", 1); } catch (e) {}\n"
+}

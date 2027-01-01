@@ -1,0 +1,9 @@
+{
+  "id": "com.diditweaks.nopagedots",
+  "name": "NoPageDots",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "Hides page dots on the home screen.",
+  "prefs": []
+}

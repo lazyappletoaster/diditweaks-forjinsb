@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.lockhomebarauto",
+ "name": "LockHomeBarAuto",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Auto-hides the home indicator on the lock screen.",
+ "section": "Lock Screen",
+ "prefs": [],
+ "script": "try { always(\"SBLockScreenViewController\", \"prefersHomeIndicatorAutoHidden\", 1); } catch (e) {}\n"
+}

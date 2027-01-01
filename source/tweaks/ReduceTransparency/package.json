@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.reducetransparency",
+  "name": "ReduceTransparency",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Device Optimization",
+  "description": "Reduces transparency across SpringBoard.",
+  "prefs": [
+    {
+      "key": "opacity",
+      "title": "Transparency (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

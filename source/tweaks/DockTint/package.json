@@ -1,0 +1,35 @@
+{
+  "id": "com.diditweaks.docktint",
+  "name": "DockTint",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "Tints the dock with a chosen color.",
+  "prefs": [
+    {
+      "key": "color",
+      "title": "Dock color",
+      "kind": "choice",
+      "default": "Blue",
+      "options": [
+        "Blue",
+        "Green",
+        "Pink",
+        "Purple",
+        "Orange",
+        "Cyan",
+        "Red",
+        "White"
+      ]
+    },
+    {
+      "key": "opacity",
+      "title": "Tint opacity (%)",
+      "kind": "slider",
+      "default": 45,
+      "min": 10,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

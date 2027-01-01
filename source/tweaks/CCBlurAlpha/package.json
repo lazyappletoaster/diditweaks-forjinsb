@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.ccbluralpha",
+  "name": "CCBlurAlpha",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Control Center",
+  "description": "Changes the opacity of the Control Center background.",
+  "prefs": [
+    {
+      "key": "opacity",
+      "title": "Background opacity (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

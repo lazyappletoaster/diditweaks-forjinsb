@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.todayviewscale",
+  "name": "TodayViewScale",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "System",
+  "description": "Scales the Today view.",
+  "prefs": [
+    {
+      "key": "scale",
+      "title": "Today view scale (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 50,
+      "max": 150,
+      "step": 5
+    }
+  ]
+}

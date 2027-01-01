@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.switcherhomebarauto",
+ "name": "SwitcherHomeBarAuto",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Auto-hides the home indicator in the switcher.",
+ "section": "App Switcher",
+ "prefs": [],
+ "script": "try { always(\"SBAppSwitcherViewController\", \"prefersHomeIndicatorAutoHidden\", 1); } catch (e) {}\n"
+}

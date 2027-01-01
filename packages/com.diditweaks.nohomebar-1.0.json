@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.nohomebar",
+ "name": "NoHomeBar",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Disables the home indicator entirely.",
+ "section": "Home Screen",
+ "prefs": [],
+ "script": "try { always(\"SBHomeScreenViewController\", \"prefersHomeIndicatorAutoHidden\", 1); } catch (e) {}\n"
+}

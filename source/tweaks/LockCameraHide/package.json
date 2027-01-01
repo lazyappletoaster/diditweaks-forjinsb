@@ -1,0 +1,9 @@
+{
+  "id": "com.diditweaks.lockcamerahide",
+  "name": "LockCameraHide",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Lock Screen",
+  "description": "Hides the lock screen camera shortcut.",
+  "prefs": []
+}

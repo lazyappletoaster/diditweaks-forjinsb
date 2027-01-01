@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.mediacontrolsalpha",
+  "name": "MediaControlsAlpha",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Lock Screen",
+  "description": "Changes the opacity of lock screen media controls.",
+  "prefs": [
+    {
+      "key": "opacity",
+      "title": "Media opacity (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

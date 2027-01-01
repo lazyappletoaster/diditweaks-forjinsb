@@ -1,0 +1,36 @@
+{
+  "id": "com.diditweaks.switcherbackgroundtint",
+  "name": "SwitcherBackgroundTint",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "App Switcher",
+  "description": "Tints the switcher background.",
+  "prefs": [
+    {
+      "key": "color",
+      "title": "Tint color",
+      "kind": "choice",
+      "default": "Black",
+      "options": [
+        "Black",
+        "Blue",
+        "Green",
+        "Pink",
+        "Purple",
+        "Orange",
+        "Cyan",
+        "Red",
+        "White"
+      ]
+    },
+    {
+      "key": "opacity",
+      "title": "Tint opacity (%)",
+      "kind": "slider",
+      "default": 40,
+      "min": 5,
+      "max": 90,
+      "step": 5
+    }
+  ]
+}

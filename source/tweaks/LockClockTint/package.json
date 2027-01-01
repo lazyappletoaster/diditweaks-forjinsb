@@ -1,0 +1,36 @@
+{
+  "id": "com.diditweaks.lockclocktint",
+  "name": "LockClockTint",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Lock Screen",
+  "description": "Tints the lock screen clock with a color.",
+  "prefs": [
+    {
+      "key": "color",
+      "title": "Clock color",
+      "kind": "choice",
+      "default": "White",
+      "options": [
+        "White",
+        "Yellow",
+        "Pink",
+        "Blue",
+        "Green",
+        "Red",
+        "Cyan",
+        "Purple",
+        "Orange"
+      ]
+    },
+    {
+      "key": "opacity",
+      "title": "Tint opacity (%)",
+      "kind": "slider",
+      "default": 60,
+      "min": 10,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

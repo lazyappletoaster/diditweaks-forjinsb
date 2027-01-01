@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.reduceblur",
+  "name": "ReduceBlur",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Device Optimization",
+  "description": "Reduces blur effects across SpringBoard.",
+  "prefs": [
+    {
+      "key": "opacity",
+      "title": "Blur opacity (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

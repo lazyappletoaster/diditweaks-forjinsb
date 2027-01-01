@@ -1,0 +1,35 @@
+{
+  "id": "com.diditweaks.badgetint",
+  "name": "BadgeTint",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "Tints icon badges with a chosen color.",
+  "prefs": [
+    {
+      "key": "color",
+      "title": "Badge color",
+      "kind": "choice",
+      "default": "Red",
+      "options": [
+        "Red",
+        "Orange",
+        "Yellow",
+        "Green",
+        "Blue",
+        "Pink",
+        "Purple",
+        "White"
+      ]
+    },
+    {
+      "key": "opacity",
+      "title": "Tint opacity (%)",
+      "kind": "slider",
+      "default": 80,
+      "min": 10,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

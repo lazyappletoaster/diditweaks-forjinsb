@@ -3,6 +3,16 @@
  "description": "Famous SpringBoard tweaks recreated as JavaScript tweaks for jinsb.",
  "packages": [
   {
+   "id": "com.diditweaks.alarmalpha",
+   "name": "AlarmAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of the alarm icon.",
+   "section": "Status Bar",
+   "file": "packages/com.diditweaks.alarmalpha-1.0.json",
+   "sha256": "de4021f24769231da6c4cb5295e73c544d452f81070c14aec09db760d4c729d3"
+  },
+  {
    "id": "com.diditweaks.alkalinelite",
    "name": "AlkalineLite",
    "version": "1.0",
@@ -13,6 +23,16 @@
    "sha256": "4f7fd83dd5787cfad8bc7d60aceab7ba23df3fc6ad1bc8054cfb8decc2fab614"
   },
   {
+   "id": "com.diditweaks.alwaysshowhomebar",
+   "name": "AlwaysShowHomeBar",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Always shows the home indicator.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.alwaysshowhomebar-1.0.json",
+   "sha256": "a11361856123b7739ec2a817cf19be3e6a7f7073c4a34a05614d6990486aca0e"
+  },
+  {
    "id": "com.diditweaks.applibraryhide",
    "name": "AppLibraryHide",
    "version": "1.0",
@@ -21,6 +41,56 @@
    "section": "Home Screen",
    "file": "packages/com.diditweaks.applibraryhide-1.0.json",
    "sha256": "2074a299a76688077d569c9fda90e6d3be42442f25dc0a342f4cfc7be9600104"
+  },
+  {
+   "id": "com.diditweaks.autohidehomebar",
+   "name": "AutoHideHomeBar",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Automatically hides the home indicator.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.autohidehomebar-1.0.json",
+   "sha256": "5f60d6725331b9bafa4e66ffad2b6cebf6d740c046883cddfc4614717007a292"
+  },
+  {
+   "id": "com.diditweaks.badgealpha",
+   "name": "BadgeAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of icon badges.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.badgealpha-1.0.json",
+   "sha256": "d4a638ea0798cfe1594737827bd526592964473b6b16332d8ccc74338829ab72"
+  },
+  {
+   "id": "com.diditweaks.badgeglow",
+   "name": "BadgeGlow",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Adds a glow overlay to badges.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.badgeglow-1.0.json",
+   "sha256": "8b7217c82bdf1548557f67fa27e2e9c57ec6379905b066a90def703f3d58244f"
+  },
+  {
+   "id": "com.diditweaks.badgescale",
+   "name": "BadgeScale",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Scales the size of icon badges.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.badgescale-1.0.json",
+   "sha256": "fd079931a6e2c7fe4ba2c95b5170d68bebacbbdf8a69d27edf90d3e9ee6b1e38"
+  },
+  {
+   "id": "com.diditweaks.badgetint",
+   "name": "BadgeTint",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Tints icon badges with a chosen color.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.badgetint-1.0.json",
+   "sha256": "b28b25a0b3ed81ae554251def46a0b7e82dced508871bf185e82fa22aba3da01"
   },
   {
    "id": "com.diditweaks.badgeomizer",
@@ -63,6 +133,16 @@
    "sha256": "5b22bfdaa9f451fc00e34369fde399d0661a4785441b11532bc60192854c69c9"
   },
   {
+   "id": "com.diditweaks.batteryalpha",
+   "name": "BatteryAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of the battery icon.",
+   "section": "Status Bar",
+   "file": "packages/com.diditweaks.batteryalpha-1.0.json",
+   "sha256": "aa5f654aa9735e54f57f2f2308e96020c4d4d36b787aa79bdcd198228363fbee"
+  },
+  {
    "id": "com.diditweaks.batterycolor",
    "name": "BatteryColor",
    "version": "1.0",
@@ -103,6 +183,26 @@
    "sha256": "a167e9d2535be5a1efc2bb4b075fcb604eeaa4abfc0ec511a7b0b367e14afaa0"
   },
   {
+   "id": "com.diditweaks.batteryscale",
+   "name": "BatteryScale",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Scales the battery icon.",
+   "section": "Status Bar",
+   "file": "packages/com.diditweaks.batteryscale-1.0.json",
+   "sha256": "27b165b1a311ab70709ad4c6b5f22d123cf18ecb06b1059e7425dc7a5840d85b"
+  },
+  {
+   "id": "com.diditweaks.batterytint",
+   "name": "BatteryTint",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Tints the battery icon with a color.",
+   "section": "Status Bar",
+   "file": "packages/com.diditweaks.batterytint-1.0.json",
+   "sha256": "623e034fec6514640ceee04fe028d96a0e0f53ea7a23c056cf9f08132ee80d69"
+  },
+  {
    "id": "com.diditweaks.birdfly",
    "name": "BirdFly",
    "version": "1.0",
@@ -131,6 +231,16 @@
    "section": "Device Optimization",
    "file": "packages/com.diditweaks.blackwallpaper-1.0.json",
    "sha256": "c23607bf82b191fe02ada523498e873761b75b35fb306ad39eff2b916626ed67"
+  },
+  {
+   "id": "com.diditweaks.bluetoothalpha",
+   "name": "BluetoothAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of the Bluetooth icon.",
+   "section": "Status Bar",
+   "file": "packages/com.diditweaks.bluetoothalpha-1.0.json",
+   "sha256": "3935c8a4dccc05e841a769f2fe76ea51095accf4694f8e8fae9d3b2d02225816"
   },
   {
    "id": "com.diditweaks.boldtime",
@@ -193,6 +303,36 @@
    "sha256": "a57328c36bd0125376b315724a04935d700eef0475c7ec9a8ac7f0e8c1373c49"
   },
   {
+   "id": "com.diditweaks.ccalpha",
+   "name": "CCAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of Control Center.",
+   "section": "Control Center",
+   "file": "packages/com.diditweaks.ccalpha-1.0.json",
+   "sha256": "da469ef987aabb1e1d0f91080276262080fba35172687dbd0b76c1e0f6a305ca"
+  },
+  {
+   "id": "com.diditweaks.ccbackgroundtint",
+   "name": "CCBackgroundTint",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Tints the Control Center background.",
+   "section": "Control Center",
+   "file": "packages/com.diditweaks.ccbackgroundtint-1.0.json",
+   "sha256": "87750806d8d3f72a8afc5211662c61c8abac214025972db849924230c859ce45"
+  },
+  {
+   "id": "com.diditweaks.ccbluralpha",
+   "name": "CCBlurAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of the Control Center background.",
+   "section": "Control Center",
+   "file": "packages/com.diditweaks.ccbluralpha-1.0.json",
+   "sha256": "92e703a370271a3fdf1d70019f261bf088fbe73c0ed9511f02189f75a6208847"
+  },
+  {
    "id": "com.diditweaks.ccbounce",
    "name": "CCBounce",
    "version": "1.0",
@@ -213,6 +353,16 @@
    "sha256": "06e3c728f11c1668490f8b2b0b0f7531514589f0acec318b48f49f0353ca8165"
   },
   {
+   "id": "com.diditweaks.cccornerradius",
+   "name": "CCCornerRadius",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Rounds the corners of Control Center modules.",
+   "section": "Control Center",
+   "file": "packages/com.diditweaks.cccornerradius-1.0.json",
+   "sha256": "9d8a13fb3518d695088c34968419b9931d07759f0aa619649b99b1e9c46c8392"
+  },
+  {
    "id": "com.diditweaks.cchidelabels",
    "name": "CCHideLabels",
    "version": "1.0",
@@ -221,6 +371,66 @@
    "section": "Control Center",
    "file": "packages/com.diditweaks.cchidelabels-1.0.json",
    "sha256": "3d3542278626d6524bd7c60748c162dc3f80835a23e76df8d9b9eb95b854da0a"
+  },
+  {
+   "id": "com.diditweaks.cciconalpha",
+   "name": "CCIconAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of Control Center icons.",
+   "section": "Control Center",
+   "file": "packages/com.diditweaks.cciconalpha-1.0.json",
+   "sha256": "149f072efa5be15ab80b9772258729db6472afa2f9704800ec63bc6956fef607"
+  },
+  {
+   "id": "com.diditweaks.cciconscale",
+   "name": "CCIconScale",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Scales the icons in Control Center.",
+   "section": "Control Center",
+   "file": "packages/com.diditweaks.cciconscale-1.0.json",
+   "sha256": "42850ca76373fa17345f1dc3b08e822bf91ca7207961cac75f4a51370f1fb4c0"
+  },
+  {
+   "id": "com.diditweaks.ccmodulealpha",
+   "name": "CCModuleAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of Control Center modules.",
+   "section": "Control Center",
+   "file": "packages/com.diditweaks.ccmodulealpha-1.0.json",
+   "sha256": "3b7aaae3f7e3272c4cbe57ce65746745ae06cef076861571c2d3364bcc9fb1cb"
+  },
+  {
+   "id": "com.diditweaks.ccmodulecornerradius",
+   "name": "CCModuleCornerRadius",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Rounds the corners of Control Center modules.",
+   "section": "Control Center",
+   "file": "packages/com.diditweaks.ccmodulecornerradius-1.0.json",
+   "sha256": "cc3bb833100489ecf6c6f926b7aa57e96b9471f75a72776cb49fba6a07919e6b"
+  },
+  {
+   "id": "com.diditweaks.ccoffsety",
+   "name": "CCOffsetY",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shifts Control Center vertically.",
+   "section": "Control Center",
+   "file": "packages/com.diditweaks.ccoffsety-1.0.json",
+   "sha256": "07a94656ed141bc9b7dff93f9a946808f010a5913c41ab18c940c418b114412b"
+  },
+  {
+   "id": "com.diditweaks.ccscale",
+   "name": "CCScale",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Scales Control Center modules.",
+   "section": "Control Center",
+   "file": "packages/com.diditweaks.ccscale-1.0.json",
+   "sha256": "269736d941433436cae6aec3d5b61d3410086dc847e186014eba265d05612a95"
   },
   {
    "id": "com.diditweaks.cctint",
@@ -251,6 +461,16 @@
    "section": "Device Optimization",
    "file": "packages/com.diditweaks.cacheclear-1.0.json",
    "sha256": "ee307e0c88b4b1c69ba551c76fa546135b2696a0b51f9e7ca067367e3f95d3f8"
+  },
+  {
+   "id": "com.diditweaks.carrieralpha",
+   "name": "CarrierAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of the carrier name.",
+   "section": "Status Bar",
+   "file": "packages/com.diditweaks.carrieralpha-1.0.json",
+   "sha256": "201bfa4d7429df8dd68b55bbd500c0127c592700d1ba41119ca1fecc60d62a3f"
   },
   {
    "id": "com.diditweaks.catwalk",
@@ -351,6 +571,16 @@
    "section": "Fun",
    "file": "packages/com.diditweaks.clockbounce-1.0.json",
    "sha256": "ae30022c4eb7f4707a4dfb8f33765c8ce23901fcd28d5515f37fbad11b38dbe7"
+  },
+  {
+   "id": "com.diditweaks.clockscale",
+   "name": "ClockScale",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Scales the status bar clock text.",
+   "section": "Status Bar",
+   "file": "packages/com.diditweaks.clockscale-1.0.json",
+   "sha256": "588de95d4c9e88ca72147568a507df54f7e94567b6c45289320d8a52ae2cddd0"
   },
   {
    "id": "com.diditweaks.clockseconds",
@@ -463,6 +693,36 @@
    "sha256": "fe22663fd0ebd43521012636a5c38111cbba8fe603ab9528d98b72fa086aeeec"
   },
   {
+   "id": "com.diditweaks.coversheetalpha",
+   "name": "CoverSheetAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of the cover sheet.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.coversheetalpha-1.0.json",
+   "sha256": "5f371583fd1d34af9045bbd62c3b4f09097a28e110b06fd311db5d3544739c03"
+  },
+  {
+   "id": "com.diditweaks.coversheetcornerradius",
+   "name": "CoverSheetCornerRadius",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Rounds the corners of the cover sheet.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.coversheetcornerradius-1.0.json",
+   "sha256": "9a23f9da1927c28bc064a650f1c6cc003d8f9b61a2b0322cde3da7682bae6372"
+  },
+  {
+   "id": "com.diditweaks.coversheettint",
+   "name": "CoverSheetTint",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Tints the cover sheet.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.coversheettint-1.0.json",
+   "sha256": "fa5c5ea546e2174fd1fffe0d72cbb32093750c08b6ea313047c2c139e950e42b"
+  },
+  {
    "id": "com.diditweaks.cursortrail",
    "name": "CursorTrail",
    "version": "1.0",
@@ -471,6 +731,16 @@
    "section": "Fun",
    "file": "packages/com.diditweaks.cursortrail-1.0.json",
    "sha256": "0afcfabaabfe2cd718238d84728046e78d6c416dc5d066cdc9aa73ac8a907b24"
+  },
+  {
+   "id": "com.diditweaks.deckswitcheralpha",
+   "name": "DeckSwitcherAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of the deck switcher.",
+   "section": "App Switcher",
+   "file": "packages/com.diditweaks.deckswitcheralpha-1.0.json",
+   "sha256": "1d36e36e36fd3fd76d9c5d6ca02f49a19a215be2cca8b4416013efee4b574767"
   },
   {
    "id": "com.diditweaks.dim",
@@ -493,6 +763,16 @@
    "sha256": "3fcf58019b67f54d822b83657d64d828ec640711cba90bebdeeb34bcadd4e459"
   },
   {
+   "id": "com.diditweaks.dockalpha",
+   "name": "DockAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of the dock.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.dockalpha-1.0.json",
+   "sha256": "2405b3a149ed812113552fe8839284e49addf96ab6bed0803fe2ff2d038f0d0f"
+  },
+  {
    "id": "com.diditweaks.dockbounce",
    "name": "DockBounce",
    "version": "1.1",
@@ -503,6 +783,36 @@
    "sha256": "7080dac5b65dfde504fc980f2852b8cf56b3abf6f18c6936ba340ea7bd71f508"
   },
   {
+   "id": "com.diditweaks.dockcornerradius",
+   "name": "DockCornerRadius",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Rounds the corners of the dock.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.dockcornerradius-1.0.json",
+   "sha256": "271c8d90e0703746cbdf2716f1016cac0cbcd2e4f6db5fc9ab7287b96763b2e4"
+  },
+  {
+   "id": "com.diditweaks.dockglow",
+   "name": "DockGlow",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Adds a glow overlay to the dock.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.dockglow-1.0.json",
+   "sha256": "d82e1fbc08c6c9f4118fa87eac194efae1fe94088acf55414252d6b210212fcf"
+  },
+  {
+   "id": "com.diditweaks.dockoffsety",
+   "name": "DockOffsetY",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shifts the dock vertically.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.dockoffsety-1.0.json",
+   "sha256": "6bbad9207ba39f8cbf53a222b4b2420e8995176244cf4244d7a1dc9079233f59"
+  },
+  {
    "id": "com.diditweaks.dockshadow",
    "name": "DockShadow",
    "version": "1.0",
@@ -511,6 +821,16 @@
    "section": "Home Screen",
    "file": "packages/com.diditweaks.dockshadow-1.0.json",
    "sha256": "03be5a63aa519d436b5da9a7d6b7783bc6f708c6f4703b562165fd9cd9238f7f"
+  },
+  {
+   "id": "com.diditweaks.docktint",
+   "name": "DockTint",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Tints the dock with a chosen color.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.docktint-1.0.json",
+   "sha256": "d827ff6c790ddbde83f6031ed285ac39fb673b67ba43645c793a2cc6612d4cbd"
   },
   {
    "id": "com.diditweaks.dockwave",
@@ -573,6 +893,16 @@
    "sha256": "02416393ee77dc1d00ee6f38e24df54e80b64fef7881b1cc6b5956a6adff6d5f"
   },
   {
+   "id": "com.diditweaks.fluidswitcheralpha",
+   "name": "FluidSwitcherAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of the fluid switcher.",
+   "section": "App Switcher",
+   "file": "packages/com.diditweaks.fluidswitcheralpha-1.0.json",
+   "sha256": "d93b8b56742be26b30ffc8e565e39597a61afdef1ff1d1799c0b5483875047c6"
+  },
+  {
    "id": "com.diditweaks.fluxlite",
    "name": "FluxLite",
    "version": "1.0",
@@ -581,6 +911,26 @@
    "section": "System",
    "file": "packages/com.diditweaks.fluxlite-1.0.json",
    "sha256": "33ea460b65b4f0d073f24798031c01ad065a3fa597433c92da2c9310f84081c6"
+  },
+  {
+   "id": "com.diditweaks.folderalpha",
+   "name": "FolderAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of folder backgrounds.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.folderalpha-1.0.json",
+   "sha256": "93e872a9c65145bcd188d7cae2418613ecc60efaa00fb8ff27abbff22e4790d6"
+  },
+  {
+   "id": "com.diditweaks.foldercornerradius",
+   "name": "FolderCornerRadius",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Rounds the corners of folders.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.foldercornerradius-1.0.json",
+   "sha256": "04e4a1c9c994c4976e753fa98ab93b1cb09f786508b3ca364b309fd1284d56a5"
   },
   {
    "id": "com.diditweaks.folderenhancer",
@@ -593,6 +943,16 @@
    "sha256": "6a7edd27b9a0968ae7cdd03f1f349fda2e1eee9d6cc69b13e7cd19e04d2f21e8"
   },
   {
+   "id": "com.diditweaks.folderglow",
+   "name": "FolderGlow",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Adds a glow overlay to folders.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.folderglow-1.0.json",
+   "sha256": "db4a5ee157a28cc4a8be8e72d2caaab0061172913c5cd08d523205d0db4b049c"
+  },
+  {
    "id": "com.diditweaks.foldersparkle",
    "name": "FolderSparkle",
    "version": "1.0",
@@ -601,6 +961,16 @@
    "section": "Fun",
    "file": "packages/com.diditweaks.foldersparkle-1.0.json",
    "sha256": "40853ad5a58d26d96abb117b8139a323bdae00cd264b5dfc98299558cfe30708"
+  },
+  {
+   "id": "com.diditweaks.foldertint",
+   "name": "FolderTint",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Tints folders with a chosen color.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.foldertint-1.0.json",
+   "sha256": "08dbada840e471b95c7a64970af7416e32a5092ab97da0953d762f3fd7a5346d"
   },
   {
    "id": "com.diditweaks.fullchargealert",
@@ -743,6 +1113,76 @@
    "sha256": "4580113865477db4fa8bebd874b1f3d8fec2fec89de06d64633bdea828108af7"
   },
   {
+   "id": "com.diditweaks.homeindicatoralpha",
+   "name": "HomeIndicatorAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of the home indicator.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.homeindicatoralpha-1.0.json",
+   "sha256": "c4f23ba49c52e21860a6c9f5f92ede4ef9e1ece76cd7b3a230e8f9417c6a5b2f"
+  },
+  {
+   "id": "com.diditweaks.homeindicatorlockalpha",
+   "name": "HomeIndicatorLockAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of the lock screen home indicator.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.homeindicatorlockalpha-1.0.json",
+   "sha256": "2b0c6cd1cdfe43525d76eb576e7314de42e645cd677357f50959c80092ef3449"
+  },
+  {
+   "id": "com.diditweaks.homeindicatoroffsety",
+   "name": "HomeIndicatorOffsetY",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shifts the home indicator vertically.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.homeindicatoroffsety-1.0.json",
+   "sha256": "303889b8b2da7908613d71313202a13bd0384f7b9b30d3a8953d91e32d143c46"
+  },
+  {
+   "id": "com.diditweaks.homeindicatorwidth",
+   "name": "HomeIndicatorWidth",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the width of the home indicator.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.homeindicatorwidth-1.0.json",
+   "sha256": "dd3febae7c92a973fab7b158c6751a855cf3f568996b237f47811bde776f05ee"
+  },
+  {
+   "id": "com.diditweaks.homescreenblur",
+   "name": "HomeScreenBlur",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Blurs the home screen wallpaper when opening folders or apps.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.homescreenblur-1.0.json",
+   "sha256": "d8030ec7becf379226818e8d2b688a5efd2c53e448e898eaff76ced9d0901160"
+  },
+  {
+   "id": "com.diditweaks.homescreendim",
+   "name": "HomeScreenDim",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Dims the home screen background.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.homescreendim-1.0.json",
+   "sha256": "4414bffd6a808359165f0809ae7e1733ea541955985fb68f9c46116d1d81db01"
+  },
+  {
+   "id": "com.diditweaks.homescreentint",
+   "name": "HomeScreenTint",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Tints the home screen with a color.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.homescreentint-1.0.json",
+   "sha256": "3d5f82f461137c56609e29cb5f4dccc6aae2e240ede5e6c1e14ca36e7ff725a0"
+  },
+  {
    "id": "com.diditweaks.iconbounce",
    "name": "IconBounce",
    "version": "1.1",
@@ -751,6 +1191,36 @@
    "section": "Fun",
    "file": "packages/com.diditweaks.iconbounce-1.1.json",
    "sha256": "273fb40ad881065af1f35660a7b17f3acdade31a6e0f955709910d62eb3ccd7d"
+  },
+  {
+   "id": "com.diditweaks.iconcontainerscale",
+   "name": "IconContainerScale",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Scales the icon container view.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.iconcontainerscale-1.0.json",
+   "sha256": "7fbdafcd4d97172448936b1fb0226f8c2b5f929de15332bb43d06da715e36f4c"
+  },
+  {
+   "id": "com.diditweaks.iconcornerradius",
+   "name": "IconCornerRadius",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Rounds the corners of home screen icons.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.iconcornerradius-1.0.json",
+   "sha256": "af832db8725c4e2344b020e4aeaeb900e7ef725f6450781d68b8a81bb7046d46"
+  },
+  {
+   "id": "com.diditweaks.iconglow",
+   "name": "IconGlow",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Adds a glow overlay to icons.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.iconglow-1.0.json",
+   "sha256": "ee23fbe3ac50f3d346077a0eeb9000d01a23816925da4ba89e7158fde50d2268"
   },
   {
    "id": "com.diditweaks.iconjiggle",
@@ -763,6 +1233,36 @@
    "sha256": "e62dd7d8e9c6056ae6bed5c7a9969cd81e30108da0b57af18b85b2ce229c252b"
   },
   {
+   "id": "com.diditweaks.iconlabelalpha",
+   "name": "IconLabelAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of icon labels.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.iconlabelalpha-1.0.json",
+   "sha256": "d82efe2a24a1c3fb0610d55ee3cde1487c93f501f32fb8b281d4c25a89242b32"
+  },
+  {
+   "id": "com.diditweaks.iconlabelscale",
+   "name": "IconLabelScale",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Scales the size of home screen icon labels.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.iconlabelscale-1.0.json",
+   "sha256": "c1315f038354fb9bd624fb68b83faa0270f9469306ae66bb4c91392309c352de"
+  },
+  {
+   "id": "com.diditweaks.iconoffsetx",
+   "name": "IconOffsetX",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shifts home screen icons horizontally.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.iconoffsetx-1.0.json",
+   "sha256": "cabc0728caf4abec67f228bb81d9c58f4a6664036527522d443ebd73932b918b"
+  },
+  {
    "id": "com.diditweaks.iconrenamer",
    "name": "IconRenamer",
    "version": "1.0",
@@ -771,6 +1271,16 @@
    "section": "Home Screen",
    "file": "packages/com.diditweaks.iconrenamer-1.0.json",
    "sha256": "67db24cebcd49fbbc170850848ff91e6e36fc1b3f340ae24acc67553268d6022"
+  },
+  {
+   "id": "com.diditweaks.iconscale",
+   "name": "IconScale",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Scales home screen icons to a custom size.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.iconscale-1.0.json",
+   "sha256": "6198a0dd98798754056cd072f54cdd775453cd410328252da97069adeb41a63d"
   },
   {
    "id": "com.diditweaks.icontwinkle",
@@ -863,6 +1373,16 @@
    "sha256": "b4720660d8fa4e717d376d6a31e6946e65c2a4971890471a4bbc5998aa7a693b"
   },
   {
+   "id": "com.diditweaks.locationalpha",
+   "name": "LocationAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of the location arrow.",
+   "section": "Status Bar",
+   "file": "packages/com.diditweaks.locationalpha-1.0.json",
+   "sha256": "0f51e890df3b9f6fb546ad6ecf5c17e51dfd9c71972bfea6e82e7e9c423d96bf"
+  },
+  {
    "id": "com.diditweaks.lockbattery",
    "name": "LockBattery",
    "version": "1.0",
@@ -871,6 +1391,46 @@
    "section": "Lock Screen",
    "file": "packages/com.diditweaks.lockbattery-1.0.json",
    "sha256": "83dd71e9270e0fc16dd1a37116f6ae8ec57a93709a829b75909a2ed354a761fe"
+  },
+  {
+   "id": "com.diditweaks.lockcamerahide",
+   "name": "LockCameraHide",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the lock screen camera shortcut.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.lockcamerahide-1.0.json",
+   "sha256": "a082af79487521d42890f8bff9ea40c15e46c60576cabcfb6913ea88743bbfd4"
+  },
+  {
+   "id": "com.diditweaks.lockclockalpha",
+   "name": "LockClockAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of the lock screen clock.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.lockclockalpha-1.0.json",
+   "sha256": "8b1ac19f006ee3811735b28173edfb1cd259f68340b7a6c7fda31617d12ee6a0"
+  },
+  {
+   "id": "com.diditweaks.lockclockscale",
+   "name": "LockClockScale",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Scales the lock screen clock.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.lockclockscale-1.0.json",
+   "sha256": "f3bdb5ba00181fdc4f9e19614d353fa72e8942bd7cbd1ab58274d796d29c6fa1"
+  },
+  {
+   "id": "com.diditweaks.lockclocktint",
+   "name": "LockClockTint",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Tints the lock screen clock with a color.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.lockclocktint-1.0.json",
+   "sha256": "3c6fc6690b111404146ef5c6c5bf924f456f4f9e892ee1c045d1a009d506e1d9"
   },
   {
    "id": "com.diditweaks.lockconfetti",
@@ -883,6 +1443,16 @@
    "sha256": "3a23ab2b49f62cb426a97e44b19134e6581ac613429d6b043c61620946a1acdd"
   },
   {
+   "id": "com.diditweaks.lockdatealpha",
+   "name": "LockDateAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of the lock screen date.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.lockdatealpha-1.0.json",
+   "sha256": "90473109123efa07229be1d4d968f9a97202d30705d69d55412ced35643f00fe"
+  },
+  {
    "id": "com.diditweaks.lockemoji",
    "name": "LockEmoji",
    "version": "1.0",
@@ -891,6 +1461,16 @@
    "section": "Fun",
    "file": "packages/com.diditweaks.lockemoji-1.0.json",
    "sha256": "87de6be6eca2a3aaf59186a47ebd02735221a680c9baa5c2215c4c2f05a77450"
+  },
+  {
+   "id": "com.diditweaks.lockflashlighthide",
+   "name": "LockFlashlightHide",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the lock screen flashlight shortcut.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.lockflashlighthide-1.0.json",
+   "sha256": "dcf700bf2772e281f6204b1a1b0e5c8f6afc1a39876298b192b205ef237ddfec"
   },
   {
    "id": "com.diditweaks.lockglyphlite",
@@ -903,6 +1483,26 @@
    "sha256": "48d5aec00fce0fd684cad42d529ada955650996434e3a0c2c2717768e7227423"
   },
   {
+   "id": "com.diditweaks.lockhomebarauto",
+   "name": "LockHomeBarAuto",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Auto-hides the home indicator on the lock screen.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.lockhomebarauto-1.0.json",
+   "sha256": "dabf1a6b2831b6ff840346021951103e76b8333971f4e732235c1096a0d62b87"
+  },
+  {
+   "id": "com.diditweaks.lockmediaoffsety",
+   "name": "LockMediaOffsetY",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shifts lock screen media controls vertically.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.lockmediaoffsety-1.0.json",
+   "sha256": "cdd76c5285fb4d9aa5a1d57d4d662e683c4d1f9b9cf63fb6659e29f067a906a6"
+  },
+  {
    "id": "com.diditweaks.locknote",
    "name": "LockNote",
    "version": "1.0",
@@ -911,6 +1511,46 @@
    "section": "Fun",
    "file": "packages/com.diditweaks.locknote-1.0.json",
    "sha256": "301b3f742cd41503d2bea3e99dbf7ab34e935c71271adf7f15128dff092f08d0"
+  },
+  {
+   "id": "com.diditweaks.lockscreenblur",
+   "name": "LockScreenBlur",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Blurs the lock screen background.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.lockscreenblur-1.0.json",
+   "sha256": "2784b8b10475d5184551f75f19d1d5f312c4d67ad4dfd1983834dcdb6537327c"
+  },
+  {
+   "id": "com.diditweaks.lockscreenglow",
+   "name": "LockScreenGlow",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Adds a glow overlay to the lock screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.lockscreenglow-1.0.json",
+   "sha256": "bf58355115f48849bdf7b4c2904c1dbfe9cc3abfe47973dd9d1cdf806ad43d4f"
+  },
+  {
+   "id": "com.diditweaks.lockscreentint",
+   "name": "LockScreenTint",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Tints the lock screen background.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.lockscreentint-1.0.json",
+   "sha256": "1ac00823b1c3c3bf875a1010c5713e3779b219ead3702bc4b6c6caca4f2d91d1"
+  },
+  {
+   "id": "com.diditweaks.lockstatusbaralpha",
+   "name": "LockStatusBarAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of the lock screen status bar.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.lockstatusbaralpha-1.0.json",
+   "sha256": "b79555747510b355d19dd7bcb6a0ef8b770113ee5f56c044143b362b4e11614c"
   },
   {
    "id": "com.diditweaks.lowbrightness",
@@ -971,6 +1611,16 @@
    "section": "Fun",
    "file": "packages/com.diditweaks.matrixrain-1.0.json",
    "sha256": "cf11709809a5b12ab573f43c6833e267ccb9ebe5965d9725d7b14bfb7e8164e3"
+  },
+  {
+   "id": "com.diditweaks.mediacontrolsalpha",
+   "name": "MediaControlsAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of lock screen media controls.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.mediacontrolsalpha-1.0.json",
+   "sha256": "c51e453843873d083af208e663a5413368726eb3131d545b0b582255e4de3bd8"
   },
   {
    "id": "com.diditweaks.memoryclean",
@@ -1113,6 +1763,16 @@
    "sha256": "40637ddaf8256a836861f6fbfc3b62ce681bddb29f5f34302b66032dd500791f"
   },
   {
+   "id": "com.diditweaks.nograbber",
+   "name": "NoGrabber",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the folder grabber.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.nograbber-1.0.json",
+   "sha256": "a2ad0bc03dbe9d6c258d28fb258b454c5ab79ac2802bf3a06a56e3f173ec8d98"
+  },
+  {
    "id": "com.diditweaks.nohaptics",
    "name": "NoHaptics",
    "version": "1.0",
@@ -1121,6 +1781,16 @@
    "section": "Device Optimization",
    "file": "packages/com.diditweaks.nohaptics-1.0.json",
    "sha256": "6c121651d404b4f2ff1623471ee42c6455a62729e1e72752ae0607eea0cb9ebc"
+  },
+  {
+   "id": "com.diditweaks.nohomebar",
+   "name": "NoHomeBar",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Disables the home indicator entirely.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.nohomebar-1.0.json",
+   "sha256": "16a5e832fd9f068b7e04cba692e5b400fca616fbe91532baaf2f32908545b5ac"
   },
   {
    "id": "com.diditweaks.noiconanimations",
@@ -1221,6 +1891,16 @@
    "section": "System",
    "file": "packages/com.diditweaks.nolowbatteryalert-1.0.json",
    "sha256": "f379a621978075f4588e55f6dd333681b41edb1f56b6c87cb1376a4049e4650b"
+  },
+  {
+   "id": "com.diditweaks.nopagedots",
+   "name": "NoPageDots",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides page dots on the home screen.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.nopagedots-1.0.json",
+   "sha256": "e536d50880c3cf60ac6fddddc659887bbfe6ddff59eae70990b42ce111e7a5dd"
   },
   {
    "id": "com.diditweaks.noparticles",
@@ -1423,6 +2103,26 @@
    "sha256": "edf7dc7b1120e2f4bf3dd3bd0a28dbd1a65fca53aadd5138a06187680a3e89d1"
   },
   {
+   "id": "com.diditweaks.notificationalpha",
+   "name": "NotificationAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of notification banners.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.notificationalpha-1.0.json",
+   "sha256": "b180552a09423d95d8d49698330d54031ef6e83bd90efb09b1ec86ef66ae9166"
+  },
+  {
+   "id": "com.diditweaks.notificationoffsety",
+   "name": "NotificationOffsetY",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shifts notification banners vertically.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.notificationoffsety-1.0.json",
+   "sha256": "3992183b0747a893a380af45a8b84d18d937cccc0e788539cc275ef088671432"
+  },
+  {
    "id": "com.diditweaks.notificationprivacy",
    "name": "NotificationPrivacy",
    "version": "1.0",
@@ -1443,6 +2143,26 @@
    "sha256": "f76595eaa79487ebab43d59080d5637faa1770141a45b1c252482f5a041782bd"
   },
   {
+   "id": "com.diditweaks.pagedotsalpha",
+   "name": "PageDotsAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of page dots.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.pagedotsalpha-1.0.json",
+   "sha256": "0a0cd0abaee6e0221cb6aba0b6f5a50cafbc4a722efb1839e19acabd42e8d75e"
+  },
+  {
+   "id": "com.diditweaks.passcodealpha",
+   "name": "PasscodeAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of the passcode view.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.passcodealpha-1.0.json",
+   "sha256": "de66a8043d612796c3b8305c49b167441e61503633751f9f50709e9e56d72ecd"
+  },
+  {
    "id": "com.diditweaks.passcodebounce",
    "name": "PasscodeBounce",
    "version": "1.1",
@@ -1451,6 +2171,26 @@
    "section": "Fun",
    "file": "packages/com.diditweaks.passcodebounce-1.1.json",
    "sha256": "4142a5f88ae9c98ace68cef44e329a68dab76c1ea09c3ff1a593ccee239d7b10"
+  },
+  {
+   "id": "com.diditweaks.passcodebuttonalpha",
+   "name": "PasscodeButtonAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of passcode buttons.",
+   "section": "System",
+   "file": "packages/com.diditweaks.passcodebuttonalpha-1.0.json",
+   "sha256": "4064df891d399860a1438ab6357cb6bf38bf0f8f42c0c46f49a5bec492e7c10c"
+  },
+  {
+   "id": "com.diditweaks.passcodebuttonscale",
+   "name": "PasscodeButtonScale",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Scales passcode buttons.",
+   "section": "System",
+   "file": "packages/com.diditweaks.passcodebuttonscale-1.0.json",
+   "sha256": "7984a921f3874dcdd70dbab0b829db63956f2ff74927ec2afa7ea5873cecfa0e"
   },
   {
    "id": "com.diditweaks.passcodeemoji",
@@ -1463,6 +2203,26 @@
    "sha256": "851405742ead14bf5af8844ce9ba2f5448778175c47221f032a7774797158d58"
   },
   {
+   "id": "com.diditweaks.passcodescale",
+   "name": "PasscodeScale",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Scales the passcode keypad.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.passcodescale-1.0.json",
+   "sha256": "7a690588ac7652e6ad5ecfef388e8f82452a69a8ff843ea5c7c0f57bf39655b6"
+  },
+  {
+   "id": "com.diditweaks.passcodetint",
+   "name": "PasscodeTint",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Tints the passcode view.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.passcodetint-1.0.json",
+   "sha256": "5d08c8c0f046ea49035a7cc271ba50e5680692347ed32fa5b179912c9032b564"
+  },
+  {
    "id": "com.diditweaks.petalfall",
    "name": "PetalFall",
    "version": "1.0",
@@ -1471,6 +2231,16 @@
    "section": "Fun",
    "file": "packages/com.diditweaks.petalfall-1.0.json",
    "sha256": "eb9bc1668904b00a67c8152dac5cd2efc817e3fcefa4abc2f41c20da4904e573"
+  },
+  {
+   "id": "com.diditweaks.powerdownalpha",
+   "name": "PowerDownAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of the power down view.",
+   "section": "System",
+   "file": "packages/com.diditweaks.powerdownalpha-1.0.json",
+   "sha256": "ba607e138c057947f1563f6b23e0c50fac3b6f6faf5703dadca0791fa3c38f94"
   },
   {
    "id": "com.diditweaks.rainbowborder",
@@ -1513,6 +2283,16 @@
    "sha256": "495168c50485b70eec3225cc13351b7701d42c33ff7a2cdede7e311c74134d8b"
   },
   {
+   "id": "com.diditweaks.reduceblur",
+   "name": "ReduceBlur",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Reduces blur effects across SpringBoard.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.reduceblur-1.0.json",
+   "sha256": "b0e9260b88de137dd9ec721e5a61a16f74a0d198b2c3fdc62ef96035f9add8d3"
+  },
+  {
    "id": "com.diditweaks.reducemotion",
    "name": "ReduceMotion",
    "version": "1.0",
@@ -1521,6 +2301,16 @@
    "section": "System",
    "file": "packages/com.diditweaks.reducemotion-1.0.json",
    "sha256": "f2e8a6f64b6503bbe484ea72022e534b6058285a1947e6a15c3bad33e0c8b2b0"
+  },
+  {
+   "id": "com.diditweaks.reducetransparency",
+   "name": "ReduceTransparency",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Reduces transparency across SpringBoard.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.reducetransparency-1.0.json",
+   "sha256": "9ddb92c2692fc80d524d194727cf0ece541fb44b6e7784d677739219ad25d41c"
   },
   {
    "id": "com.diditweaks.rocketfly",
@@ -1561,6 +2351,16 @@
    "section": "Fun",
    "file": "packages/com.diditweaks.screenglow-1.0.json",
    "sha256": "78423c310b1f20810448cbe0734fc2214e874f592083ba532dee368a9694d4c7"
+  },
+  {
+   "id": "com.diditweaks.searchpillalpha",
+   "name": "SearchPillAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of the search pill.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.searchpillalpha-1.0.json",
+   "sha256": "d3937f44c2df73e55b9126c0299d34f34a48152be750aaf73a25f2b78153356f"
   },
   {
    "id": "com.diditweaks.shakebounce",
@@ -1613,6 +2413,16 @@
    "sha256": "825409a64170d602d53be4282518b698a28ef6f5854e9346a18ca93b7109f21e"
   },
   {
+   "id": "com.diditweaks.signalalpha",
+   "name": "SignalAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of the signal bars.",
+   "section": "Status Bar",
+   "file": "packages/com.diditweaks.signalalpha-1.0.json",
+   "sha256": "9a8e86bc397eb5954b6e64d732791524c81545a7896cc9bfe29ed4356fd2fb27"
+  },
+  {
    "id": "com.diditweaks.simplepasscodebuttons",
    "name": "SimplePasscodeButtons",
    "version": "1.0",
@@ -1621,6 +2431,16 @@
    "section": "Lock Screen",
    "file": "packages/com.diditweaks.simplepasscodebuttons-1.0.json",
    "sha256": "1d7de6aa287b6659734cfde8fb0c48b047f28a354aaa43175d1d3b59a9a51824"
+  },
+  {
+   "id": "com.diditweaks.sirisuggestionalpha",
+   "name": "SiriSuggestionAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of Siri suggestions.",
+   "section": "System",
+   "file": "packages/com.diditweaks.sirisuggestionalpha-1.0.json",
+   "sha256": "fe8f60d5e2c61910836b6f78dcbe303e495d5080097e09ef17d4d119dcc8b58b"
   },
   {
    "id": "com.diditweaks.sleekcode",
@@ -1673,6 +2493,26 @@
    "sha256": "3bd78838c879c9a36292db42613e9254a19b987d090709e2ca5836f3bc82d587"
   },
   {
+   "id": "com.diditweaks.spotlightalpha",
+   "name": "SpotlightAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of Spotlight.",
+   "section": "System",
+   "file": "packages/com.diditweaks.spotlightalpha-1.0.json",
+   "sha256": "ec597fbddd2c92be9b19b69419e873b091fea1297075b836738ccbca5b3670be"
+  },
+  {
+   "id": "com.diditweaks.spotlightscale",
+   "name": "SpotlightScale",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Scales the Spotlight interface.",
+   "section": "System",
+   "file": "packages/com.diditweaks.spotlightscale-1.0.json",
+   "sha256": "5bd7c4c54ca377b1f97095afecd2e72d7c8802d5dba6b2f1f7736bd9369d5a5f"
+  },
+  {
    "id": "com.diditweaks.springtomizelite",
    "name": "SpringtomizeLite",
    "version": "1.0",
@@ -1703,6 +2543,16 @@
    "sha256": "4ae97e8b3cc89a4abfd3e86ffe33d325f884073b3b55ba22402069f91b530197"
   },
   {
+   "id": "com.diditweaks.statusbaralpha",
+   "name": "StatusBarAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of the status bar.",
+   "section": "Status Bar",
+   "file": "packages/com.diditweaks.statusbaralpha-1.0.json",
+   "sha256": "e65cd0dd40b191e3fe42256e339e62c38c8ed96b602b988136b1edcaec6df00e"
+  },
+  {
    "id": "com.diditweaks.statusbarcolor",
    "name": "StatusBarColor",
    "version": "1.0",
@@ -1723,6 +2573,16 @@
    "sha256": "0046ce394d8342708662d6369d9c6a778d3e28831dcfa12055166debba86d36b"
   },
   {
+   "id": "com.diditweaks.statusbarglow",
+   "name": "StatusBarGlow",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Adds a glow overlay to the status bar.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.statusbarglow-1.0.json",
+   "sha256": "d7c1b1e905d3ca96a2961e720440ea9291e82973eee6897c0936ff7fe9a1571d"
+  },
+  {
    "id": "com.diditweaks.statusbarlock",
    "name": "StatusBarLock",
    "version": "1.0",
@@ -1731,6 +2591,36 @@
    "section": "Status Bar",
    "file": "packages/com.diditweaks.statusbarlock-1.0.json",
    "sha256": "1259639ff848e8fecc5c12b49e4b2d4f68af3b518e7a287e281f34f5a26b91a7"
+  },
+  {
+   "id": "com.diditweaks.statusbaroffsety",
+   "name": "StatusBarOffsetY",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shifts the status bar vertically.",
+   "section": "Status Bar",
+   "file": "packages/com.diditweaks.statusbaroffsety-1.0.json",
+   "sha256": "1dfc9fe3f5bbe4c5c78d9fb461a68d35ee825307e4d0ef8d0871b226201e54ed"
+  },
+  {
+   "id": "com.diditweaks.statusbarscale",
+   "name": "StatusBarScale",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Scales the status bar content.",
+   "section": "Status Bar",
+   "file": "packages/com.diditweaks.statusbarscale-1.0.json",
+   "sha256": "c5f85521ff44b7b3f8dd3423d67965e16e10dd44311d32f665bd52a007839660"
+  },
+  {
+   "id": "com.diditweaks.statusbartint",
+   "name": "StatusBarTint",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Tints the status bar with a color.",
+   "section": "Status Bar",
+   "file": "packages/com.diditweaks.statusbartint-1.0.json",
+   "sha256": "d8b12d44aa68b475eeff937689b44a0b8028cfb024c182c6245dc48c86568b6f"
   },
   {
    "id": "com.diditweaks.statustimeformat",
@@ -1743,6 +2633,56 @@
    "sha256": "47760be64c1ae1cc239a14a70de76ab7429e1a29d4905a1503c0856e9f95e18a"
   },
   {
+   "id": "com.diditweaks.switcheralpha",
+   "name": "SwitcherAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of the app switcher.",
+   "section": "App Switcher",
+   "file": "packages/com.diditweaks.switcheralpha-1.0.json",
+   "sha256": "6a1872419928975e4b272510d0a9b85735294b1027e9f547291bc949d60d57c2"
+  },
+  {
+   "id": "com.diditweaks.switcherbackgroundalpha",
+   "name": "SwitcherBackgroundAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of the switcher background.",
+   "section": "App Switcher",
+   "file": "packages/com.diditweaks.switcherbackgroundalpha-1.0.json",
+   "sha256": "3e28e5b912d0bf0940e2f8dc38ee6ee2f0fee937b8bf33b3e791c2afdff05fec"
+  },
+  {
+   "id": "com.diditweaks.switcherbackgroundtint",
+   "name": "SwitcherBackgroundTint",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Tints the switcher background.",
+   "section": "App Switcher",
+   "file": "packages/com.diditweaks.switcherbackgroundtint-1.0.json",
+   "sha256": "60f8c702df16c7ac80f2e36623dfc5af53d5021356ecf53c89723e83c985eaed"
+  },
+  {
+   "id": "com.diditweaks.switchercornerradius",
+   "name": "SwitcherCornerRadius",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Rounds the corners of app cards.",
+   "section": "App Switcher",
+   "file": "packages/com.diditweaks.switchercornerradius-1.0.json",
+   "sha256": "d77f2e5ac1b73d58266812217fd1264920e320a467ee8514cc74deec45f8130b"
+  },
+  {
+   "id": "com.diditweaks.switchercornertint",
+   "name": "SwitcherCornerTint",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Tints the corners of app cards.",
+   "section": "App Switcher",
+   "file": "packages/com.diditweaks.switchercornertint-1.0.json",
+   "sha256": "c9786e746b14a105a67c50c2a6bdfb456926863bee875cd0f5d64b0f5d6b3855"
+  },
+  {
    "id": "com.diditweaks.switchercorners",
    "name": "SwitcherCorners",
    "version": "1.0",
@@ -1753,6 +2693,56 @@
    "sha256": "f594bbb1d8c931c6bfb101083abc3322ddde8f129a18522498aee2e531ef04e6"
   },
   {
+   "id": "com.diditweaks.switcherhomebarauto",
+   "name": "SwitcherHomeBarAuto",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Auto-hides the home indicator in the switcher.",
+   "section": "App Switcher",
+   "file": "packages/com.diditweaks.switcherhomebarauto-1.0.json",
+   "sha256": "4e070a824ab47955745a0c8c310dee180386746b979d2b5ddbc65e00fdb48975"
+  },
+  {
+   "id": "com.diditweaks.switchericonalpha",
+   "name": "SwitcherIconAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of icons in the switcher.",
+   "section": "App Switcher",
+   "file": "packages/com.diditweaks.switchericonalpha-1.0.json",
+   "sha256": "b5a0670ebf3f06ab5c8ba1c8a2bf340510f7135f09fea64b691e3cf7758b9e51"
+  },
+  {
+   "id": "com.diditweaks.switchericonscale",
+   "name": "SwitcherIconScale",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Scales icons in the app switcher.",
+   "section": "App Switcher",
+   "file": "packages/com.diditweaks.switchericonscale-1.0.json",
+   "sha256": "5be6fb83789e504b4846c7c11996b6923eead87d021be336917ec1d5842aff0f"
+  },
+  {
+   "id": "com.diditweaks.switcheroffsety",
+   "name": "SwitcherOffsetY",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shifts the app switcher vertically.",
+   "section": "App Switcher",
+   "file": "packages/com.diditweaks.switcheroffsety-1.0.json",
+   "sha256": "e9b870dd7a381e23f11e9e9e937488ba8325c84061533f4cb7121ea9a23f7d00"
+  },
+  {
+   "id": "com.diditweaks.switcherscale",
+   "name": "SwitcherScale",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Scales app cards in the switcher.",
+   "section": "App Switcher",
+   "file": "packages/com.diditweaks.switcherscale-1.0.json",
+   "sha256": "10732b3dab18d43934cce989678f21e73b9e51877b7e47737543c579a26e8e43"
+  },
+  {
    "id": "com.diditweaks.switchershadow",
    "name": "SwitcherShadow",
    "version": "1.0",
@@ -1761,6 +2751,16 @@
    "section": "App Switcher",
    "file": "packages/com.diditweaks.switchershadow-1.0.json",
    "sha256": "1c99e86313e1ce45559f85cecb0a1ad93332bb743af4d3deebd04faf3dbd369a"
+  },
+  {
+   "id": "com.diditweaks.switchertint",
+   "name": "SwitcherTint",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Tints the app switcher with a color.",
+   "section": "App Switcher",
+   "file": "packages/com.diditweaks.switchertint-1.0.json",
+   "sha256": "6402d1470c1cd29abd9ae9aa350b982a34d0c33d004b6af3acae1523ac8cfd15"
   },
   {
    "id": "com.diditweaks.tamagotchi",
@@ -1783,6 +2783,16 @@
    "sha256": "4451b8cade6e6516be5667cce73816d1eaeb5e73062e29cd5f7c035c3c29e84b"
   },
   {
+   "id": "com.diditweaks.timealpha",
+   "name": "TimeAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of the status bar time.",
+   "section": "Status Bar",
+   "file": "packages/com.diditweaks.timealpha-1.0.json",
+   "sha256": "b42d4439c849f6da322fdb51165cda9ff7fff8ae39993aeaad05ba532a31094a"
+  },
+  {
    "id": "com.diditweaks.tinybar",
    "name": "TinyBar",
    "version": "1.0",
@@ -1791,6 +2801,46 @@
    "section": "System",
    "file": "packages/com.diditweaks.tinybar-1.0.json",
    "sha256": "a3a204adc327a801f683000ae9e939da137fd5619e94aea0b2cf7bbdadff91cf"
+  },
+  {
+   "id": "com.diditweaks.todayviewalpha",
+   "name": "TodayViewAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of the Today view.",
+   "section": "System",
+   "file": "packages/com.diditweaks.todayviewalpha-1.0.json",
+   "sha256": "7a215b0843cc8f5c1c3f0562c6dcae8eb2d085a3ab4d079d0f53b3adbb187967"
+  },
+  {
+   "id": "com.diditweaks.todayviewcornerradius",
+   "name": "TodayViewCornerRadius",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Rounds the corners of the Today view.",
+   "section": "System",
+   "file": "packages/com.diditweaks.todayviewcornerradius-1.0.json",
+   "sha256": "a42d34f0ce6815932dc74e1b16aa82193f1f64dc4c992b2ed166ac77f1c136ca"
+  },
+  {
+   "id": "com.diditweaks.todayviewscale",
+   "name": "TodayViewScale",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Scales the Today view.",
+   "section": "System",
+   "file": "packages/com.diditweaks.todayviewscale-1.0.json",
+   "sha256": "d9e6dc8473eee25793d34a4c59b93b6cbd8cc80bcc605e65e73d3a73228529ca"
+  },
+  {
+   "id": "com.diditweaks.todayviewtint",
+   "name": "TodayViewTint",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Tints the Today view with a color.",
+   "section": "System",
+   "file": "packages/com.diditweaks.todayviewtint-1.0.json",
+   "sha256": "3cd4c4a1bf2fa96fe77e84b3c9fee9f441081ca17a9d6a5be8ace63d0356033e"
   },
   {
    "id": "com.diditweaks.touchbubble",
@@ -1853,6 +2903,36 @@
    "sha256": "dd1f60d7df6b9d5fdfae4f96a183ae98cb9beef85e755ac4bd7c72a34b078f9a"
   },
   {
+   "id": "com.diditweaks.vpnalpha",
+   "name": "VPNAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of the VPN icon.",
+   "section": "Status Bar",
+   "file": "packages/com.diditweaks.vpnalpha-1.0.json",
+   "sha256": "c2b36e29e47e0874b65271ac8249a02162b0bab320415b07c58ab85f931524d3"
+  },
+  {
+   "id": "com.diditweaks.volumehudalpha",
+   "name": "VolumeHUDAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of the volume HUD.",
+   "section": "System",
+   "file": "packages/com.diditweaks.volumehudalpha-1.0.json",
+   "sha256": "c55e40a18baf957054b9ac6c85c630593864d15c58a5fd801a523451410aa9ef"
+  },
+  {
+   "id": "com.diditweaks.volumehudscale",
+   "name": "VolumeHUDScale",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Scales the volume HUD.",
+   "section": "System",
+   "file": "packages/com.diditweaks.volumehudscale-1.0.json",
+   "sha256": "8247709c6614f757b138a0fa2b421325a9ebd313620066d403667d4f7900d3b2"
+  },
+  {
    "id": "com.diditweaks.wifipulse",
    "name": "WiFiPulse",
    "version": "1.0",
@@ -1861,6 +2941,36 @@
    "section": "Fun",
    "file": "packages/com.diditweaks.wifipulse-1.0.json",
    "sha256": "ba8aa1846b16ed048a34fcc02867254d945ab6d5b4820a1352d38802af77e92c"
+  },
+  {
+   "id": "com.diditweaks.widgetalpha",
+   "name": "WidgetAlpha",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the opacity of widgets.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.widgetalpha-1.0.json",
+   "sha256": "ac859a04da06789904af2a9aa03ad7b4d194eea9c0d2f4fbab6eda6263fa2e45"
+  },
+  {
+   "id": "com.diditweaks.widgetcornerradius",
+   "name": "WidgetCornerRadius",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Rounds the corners of widgets.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.widgetcornerradius-1.0.json",
+   "sha256": "2a127bc57170f68f000eb0d7437831f3eef6f63b482d0e91b4567d5dbc70a2b5"
+  },
+  {
+   "id": "com.diditweaks.widgetoffsety",
+   "name": "WidgetOffsetY",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shifts widgets vertically.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.widgetoffsety-1.0.json",
+   "sha256": "e09e72d425880374f78e1eb6c8585a2bfa782b7264ccf6488cf9818a2d82d774"
   },
   {
    "id": "com.diditweaks.wobbleicons",

@@ -1,0 +1,35 @@
+{
+  "id": "com.diditweaks.homescreentint",
+  "name": "HomeScreenTint",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Tints the home screen with a color.",
+  "prefs": [
+    {
+      "key": "color",
+      "title": "Tint color",
+      "kind": "choice",
+      "default": "Blue",
+      "options": [
+        "Blue",
+        "Green",
+        "Pink",
+        "Purple",
+        "Orange",
+        "Cyan",
+        "Red",
+        "White"
+      ]
+    },
+    {
+      "key": "opacity",
+      "title": "Tint opacity (%)",
+      "kind": "slider",
+      "default": 15,
+      "min": 5,
+      "max": 50,
+      "step": 5
+    }
+  ]
+}

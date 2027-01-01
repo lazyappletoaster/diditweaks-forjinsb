@@ -1,0 +1,29 @@
+{
+ "id": "com.diditweaks.homeindicatoroffsety",
+ "name": "HomeIndicatorOffsetY",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Shifts the home indicator vertically.",
+ "section": "Home Screen",
+ "prefs": [
+  {
+   "key": "offsetX",
+   "title": "Horizontal offset",
+   "kind": "slider",
+   "default": 0,
+   "min": -20,
+   "max": 20,
+   "step": 1
+  },
+  {
+   "key": "offsetY",
+   "title": "Vertical offset",
+   "kind": "slider",
+   "default": 0,
+   "min": -20,
+   "max": 20,
+   "step": 1
+  }
+ ],
+ "script": "let on = true;\nconst bases = new Map();\nfunction vx() { const v = Number(pref(\"offsetX\")); return isFinite(v) ? v : 0; }\nfunction vy() { const v = Number(pref(\"offsetY\")); return isFinite(v) ? v : 0; }\nfunction apply() {\n  const dx = on ? vx() : 0;\n  const dy = on ? vy() : 0;\n  for (const c of [\"SBHomeIndicatorView\"]) {\n    for (const v of views(c)) {\n      try {\n        if (!bases.has(v)) bases.set(v, [v.frame()[0], v.frame()[1], v.frame()[2], v.frame()[3]]);\n        const b = bases.get(v);\n        v.setFrame_([b[0]+dx, b[1]+dy, b[2], b[3]]);\n      } catch (e) {}\n    }\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

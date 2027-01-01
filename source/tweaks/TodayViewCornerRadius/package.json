@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.todayviewcornerradius",
+  "name": "TodayViewCornerRadius",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "System",
+  "description": "Rounds the corners of the Today view.",
+  "prefs": [
+    {
+      "key": "radius",
+      "title": "Corner radius",
+      "kind": "slider",
+      "default": 20,
+      "min": 0,
+      "max": 40,
+      "step": 1
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.todayviewcornerradius",
+ "name": "TodayViewCornerRadius",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Rounds the corners of the Today view.",
+ "section": "System",
+ "prefs": [
+  {
+   "key": "radius",
+   "title": "Corner radius",
+   "kind": "slider",
+   "default": 20,
+   "min": 0,
+   "max": 40,
+   "step": 1
+  }
+ ],
+ "script": "let on = true;\nfunction val() {\n  const v = Number(pref(\"radius\"));\n  return Math.min(40, Math.max(0, isFinite(v) ? v : 20));\n}\nfunction apply() {\n  const r = on ? val() : 0;\n  for (const c of [\"SBTodayView\"]) {\n    for (const v of views(c)) {\n      try { v.layer().setCornerRadius_(r); v.setClipsToBounds_(r > 0); } catch (e) {}\n    }\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

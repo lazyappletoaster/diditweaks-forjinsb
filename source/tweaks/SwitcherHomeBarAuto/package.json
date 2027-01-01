@@ -1,0 +1,9 @@
+{
+  "id": "com.diditweaks.switcherhomebarauto",
+  "name": "SwitcherHomeBarAuto",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "App Switcher",
+  "description": "Auto-hides the home indicator in the switcher.",
+  "prefs": []
+}

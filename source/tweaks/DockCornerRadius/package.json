@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.dockcornerradius",
+  "name": "DockCornerRadius",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "Rounds the corners of the dock.",
+  "prefs": [
+    {
+      "key": "radius",
+      "title": "Corner radius",
+      "kind": "slider",
+      "default": 28,
+      "min": 0,
+      "max": 40,
+      "step": 1
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "com.diditweaks.batterytint",
+  "name": "BatteryTint",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Status Bar",
+  "description": "Tints the battery icon with a color.",
+  "prefs": [
+    {
+      "key": "color",
+      "title": "Tint color",
+      "kind": "choice",
+      "default": "White",
+      "options": [
+        "White",
+        "Green",
+        "Blue",
+        "Yellow",
+        "Cyan",
+        "Purple"
+      ]
+    },
+    {
+      "key": "opacity",
+      "title": "Tint opacity (%)",
+      "kind": "slider",
+      "default": 60,
+      "min": 10,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

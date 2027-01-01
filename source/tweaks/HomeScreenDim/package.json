@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.homescreendim",
+  "name": "HomeScreenDim",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "Dims the home screen background.",
+  "prefs": [
+    {
+      "key": "opacity",
+      "title": "Dim strength (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 10,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

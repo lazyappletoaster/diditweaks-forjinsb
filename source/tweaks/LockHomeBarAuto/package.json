@@ -1,0 +1,9 @@
+{
+  "id": "com.diditweaks.lockhomebarauto",
+  "name": "LockHomeBarAuto",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Lock Screen",
+  "description": "Auto-hides the home indicator on the lock screen.",
+  "prefs": []
+}

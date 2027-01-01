@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.clockscale",
+  "name": "ClockScale",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Status Bar",
+  "description": "Scales the status bar clock text.",
+  "prefs": [
+    {
+      "key": "scale",
+      "title": "Clock scale (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 50,
+      "max": 150,
+      "step": 5
+    }
+  ]
+}

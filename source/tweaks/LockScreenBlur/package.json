@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.lockscreenblur",
+  "name": "LockScreenBlur",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Lock Screen",
+  "description": "Blurs the lock screen background.",
+  "prefs": [
+    {
+      "key": "opacity",
+      "title": "Blur strength (%)",
+      "kind": "slider",
+      "default": 60,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

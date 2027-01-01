@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.iconscale",
+  "name": "IconScale",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "Scales home screen icons to a custom size.",
+  "prefs": [
+    {
+      "key": "scale",
+      "title": "Icon scale (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 50,
+      "max": 150,
+      "step": 5
+    }
+  ]
+}

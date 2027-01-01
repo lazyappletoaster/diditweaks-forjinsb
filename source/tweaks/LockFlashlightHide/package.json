@@ -1,0 +1,9 @@
+{
+  "id": "com.diditweaks.lockflashlighthide",
+  "name": "LockFlashlightHide",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Lock Screen",
+  "description": "Hides the lock screen flashlight shortcut.",
+  "prefs": []
+}

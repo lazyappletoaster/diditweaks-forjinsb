@@ -1,0 +1,28 @@
+{
+  "id": "com.diditweaks.ccoffsety",
+  "name": "CCOffsetY",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Control Center",
+  "description": "Shifts Control Center vertically.",
+  "prefs": [
+    {
+      "key": "offsetX",
+      "title": "Horizontal offset",
+      "kind": "slider",
+      "default": 0,
+      "min": -40,
+      "max": 40,
+      "step": 1
+    },
+    {
+      "key": "offsetY",
+      "title": "Vertical offset",
+      "kind": "slider",
+      "default": 0,
+      "min": -40,
+      "max": 40,
+      "step": 1
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "com.diditweaks.nohomebar",
+  "name": "NoHomeBar",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "Disables the home indicator entirely.",
+  "prefs": []
+}

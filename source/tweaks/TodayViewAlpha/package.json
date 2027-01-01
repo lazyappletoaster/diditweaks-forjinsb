@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.todayviewalpha",
+  "name": "TodayViewAlpha",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "System",
+  "description": "Changes the opacity of the Today view.",
+  "prefs": [
+    {
+      "key": "opacity",
+      "title": "Today view opacity (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "com.diditweaks.statusbarglow",
+  "name": "StatusBarGlow",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Adds a glow overlay to the status bar.",
+  "prefs": [
+    {
+      "key": "color",
+      "title": "Glow color",
+      "kind": "choice",
+      "default": "White",
+      "options": [
+        "White",
+        "Blue",
+        "Green",
+        "Pink",
+        "Purple",
+        "Orange",
+        "Cyan",
+        "Red",
+        "Yellow"
+      ]
+    },
+    {
+      "key": "opacity",
+      "title": "Glow opacity (%)",
+      "kind": "slider",
+      "default": 20,
+      "min": 5,
+      "max": 60,
+      "step": 5
+    }
+  ]
+}

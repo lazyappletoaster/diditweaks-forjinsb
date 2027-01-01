@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.vpnalpha",
+  "name": "VPNAlpha",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Status Bar",
+  "description": "Changes the opacity of the VPN icon.",
+  "prefs": [
+    {
+      "key": "opacity",
+      "title": "VPN opacity (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

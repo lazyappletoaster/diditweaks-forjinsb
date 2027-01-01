@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.lockcamerahide",
+ "name": "LockCameraHide",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Hides the lock screen camera shortcut.",
+ "section": "Lock Screen",
+ "prefs": [],
+ "script": "let on = true;\nfunction apply() {\n  for (const c of [\"SBLockScreenViewController\"]) {\n    for (const v of views(c)) {\n      try { v.setHidden_(on); } catch (e) {}\n    }\n  }\n}\napply();\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

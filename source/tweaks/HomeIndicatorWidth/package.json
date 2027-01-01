@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.homeindicatorwidth",
+  "name": "HomeIndicatorWidth",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "Changes the width of the home indicator.",
+  "prefs": [
+    {
+      "key": "scale",
+      "title": "Width scale (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 20,
+      "max": 200,
+      "step": 5
+    }
+  ]
+}
