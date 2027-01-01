@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.jellydock",
+ "name": "JellyDock",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Makes the dock gently squish like jelly.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "amount",
+   "title": "Squish (%)",
+   "kind": "slider",
+   "default": 3,
+   "min": 1,
+   "max": 8,
+   "step": 1
+  }
+ ],
+ "script": "let on = true;\nconst KEY = \"DiditJelly\";\nfunction num() {\n  const v = Number(pref(\"amount\"));\n  return Math.max(1, Math.min(8, isFinite(v) ? v : 3)) / 100;\n}\nfunction clear() {\n  for (const c of [\"SBDockView\", \"SBFloatingDockView\"]) {\n    for (const v of views(c)) {\n      try { v.layer().removeAnimationForKey_(KEY); } catch (e) {}\n    }\n  }\n}\nfunction apply() {\n  if (!on) { clear(); return; }\n  const s = num();\n  for (const c of [\"SBDockView\", \"SBFloatingDockView\"]) {\n    for (const v of views(c)) {\n      try {\n        const layer = v.layer();\n        if (layer.animationForKey_(KEY)) continue;\n        const anim = cls(\"CAKeyframeAnimation\").animationWithKeyPath_(\"transform.scale\");\n        if (!anim) return;\n        anim.setValues_([1, 1 + s, 1 - s, 1 + s * 0.6, 1]);\n        anim.setKeyTimes_([0, 0.2, 0.45, 0.7, 1]);\n        anim.setDuration_(2.4);\n        anim.setRepeatCount_(1e9);\n        anim.setTimingFunction_(cls(\"CAMediaTimingFunction\").functionWithName_(\"easeInEaseOut\"));\n        layer.addAnimation_forKey_(anim, KEY);\n      } catch (e) {}\n    }\n  }\n}\napply();\nonPrefs(() => { clear(); if (on) apply(); });\nonSwitch(s => { on = s; apply(); });\nevery(2, apply);\n"
+}

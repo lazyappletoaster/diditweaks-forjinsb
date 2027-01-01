@@ -1,0 +1,32 @@
+{
+  "id": "com.diditweaks.touchripple",
+  "name": "TouchRipple",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Shows a ring that grows where you tap the screen.",
+  "prefs": [
+    {
+      "key": "color",
+      "title": "Ring color",
+      "kind": "choice",
+      "default": "White",
+      "options": [
+        "White",
+        "Blue",
+        "Pink",
+        "Green",
+        "Yellow"
+      ]
+    },
+    {
+      "key": "size",
+      "title": "Final size",
+      "kind": "slider",
+      "default": 70,
+      "min": 30,
+      "max": 140,
+      "step": 10
+    }
+  ]
+}

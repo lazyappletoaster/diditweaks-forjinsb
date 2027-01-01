@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.memoryclean",
+ "name": "MemoryClean",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Sends a memory warning and clears URL caches every 2 minutes.",
+ "section": "Device Optimization",
+ "prefs": [
+  {
+   "key": "minutes",
+   "title": "Every (minutes)",
+   "kind": "slider",
+   "default": 2,
+   "min": 1,
+   "max": 15,
+   "step": 1
+  }
+ ],
+ "script": "let on = true;\nlet last = 0;\nfunction clean() {\n  try { cls(\"NSURLCache\").sharedURLCache().removeAllCachedResponses(); } catch (e) {}\n  try {\n    cls(\"NSNotificationCenter\").defaultCenter().postNotificationName_object_(\n      \"UIApplicationDidReceiveMemoryWarningNotification\", null\n    );\n  } catch (e) {}\n  try {\n    const app = cls(\"UIApplication\").sharedApplication();\n    if (app && app.respondsToSelector_(\"_performMemoryWarning\")) app.call(\"_performMemoryWarning\");\n  } catch (e) {}\n}\nfunction minutes() {\n  const v = Number(pref(\"minutes\"));\n  return Math.max(1, Math.min(15, isFinite(v) ? v : 2)) * 60000;\n}\nfunction tick() {\n  if (!on) return;\n  const now = Date.now();\n  if (now - last >= minutes()) {\n    last = now;\n    clean();\n  }\n}\nlast = Date.now();\nonPrefs(() => { last = 0; tick(); });\nonSwitch(s => { on = s; if (on) { last = 0; tick(); } });\nevery(10, tick);\n"
+}

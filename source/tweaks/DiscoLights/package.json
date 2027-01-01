@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.discolights",
+  "name": "DiscoLights",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Adds soft colored lights that pulse at the edges of the screen.",
+  "prefs": [
+    {
+      "key": "count",
+      "title": "Number of lights",
+      "kind": "slider",
+      "default": 8,
+      "min": 4,
+      "max": 16,
+      "step": 1
+    }
+  ]
+}

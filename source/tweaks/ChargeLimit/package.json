@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.chargelimit",
+  "name": "ChargeLimit",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Device Optimization",
+  "description": "Shows a reminder to unplug the charger at a set battery level.",
+  "prefs": [
+    {
+      "key": "limit",
+      "title": "Remind at (%)",
+      "kind": "slider",
+      "default": 80,
+      "min": 50,
+      "max": 95,
+      "step": 5
+    }
+  ]
+}

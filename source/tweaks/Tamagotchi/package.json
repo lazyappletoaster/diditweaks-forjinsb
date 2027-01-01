@@ -1,0 +1,25 @@
+{
+  "id": "com.diditweaks.tamagotchi",
+  "name": "Tamagotchi",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Adds a small pet emoji that hops on the home screen.",
+  "prefs": [
+    {
+      "key": "emoji",
+      "title": "Pet emoji",
+      "kind": "text",
+      "default": "🐣"
+    },
+    {
+      "key": "size",
+      "title": "Size",
+      "kind": "slider",
+      "default": 40,
+      "min": 24,
+      "max": 64,
+      "step": 2
+    }
+  ]
+}

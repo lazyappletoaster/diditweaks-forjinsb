@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.hidelockstatusbar",
+ "name": "HideLockStatusBar",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Hides the status bar only on the lock screen.",
+ "section": "Mandatory",
+ "prefs": [],
+ "script": "let on = true;\nconst hidden = new WeakSet();\nfunction locked() {\n  for (const [c, s] of [\n    [\"SBLockScreenManager\", \"isLockScreenShowing\"],\n    [\"SBLockScreenManager\", \"isLockScreenActive\"],\n    [\"SBLockScreenManager\", \"isDeviceLocked\"],\n  ]) {\n    try {\n      const inst = cls(c).sharedInstance();\n      if (inst && inst.respondsToSelector_(s)) {\n        const v = inst.call(s);\n        if (v === true || v === 1) return true;\n        if (v === false || v === 0) return false;\n      }\n    } catch (e) {}\n  }\n  return false;\n}\nfunction apply() {\n  const hide = on && locked();\n  for (const v of views(\"UIStatusBar\")) {\n    try {\n      if (hide) {\n        v.setAlpha_(0);\n        hidden.add(v);\n      } else if (hidden.has(v)) {\n        v.setAlpha_(1);\n        hidden.delete(v);\n      }\n    } catch (e) {}\n  }\n}\napply();\nonSwitch(s => { on = s; apply(); });\nevery(1, apply);\n"
+}

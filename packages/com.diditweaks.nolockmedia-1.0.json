@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.nolockmedia",
+ "name": "NoLockMedia",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Hides the media player on the lock screen.",
+ "section": "Mandatory",
+ "prefs": [],
+ "script": "let on = true;\nconst classes = [\n  \"SBLockScreenNowPlayingView\", \"SBLockScreenMediaControlsView\", \"SBLockScreenMediaView\",\n  \"SBLockScreenArtworkView\", \"MRUNowPlayingView\", \"SBMediaNowPlayingView\",\n];\nfunction hideIn(root, depth) {\n  if (depth > 3) return;\n  for (const sub of root.subviews()) {\n    const n = String(sub.class());\n    if (/NowPlaying|MediaControls|MediaView|ArtworkView/i.test(n)) {\n      try { sub.setHidden_(on); } catch (e) {}\n      continue;\n    }\n    hideIn(sub, depth + 1);\n  }\n}\nfunction apply() {\n  for (const c of classes) {\n    for (const v of views(c)) {\n      try { v.setHidden_(on); } catch (e) {}\n    }\n  }\n  for (const lock of views(\"SBLockScreenView\")) hideIn(lock, 0);\n}\napply();\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

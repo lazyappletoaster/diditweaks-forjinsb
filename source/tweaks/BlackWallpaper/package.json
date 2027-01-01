@@ -1,0 +1,16 @@
+{
+  "id": "com.diditweaks.blackwallpaper",
+  "name": "BlackWallpaper",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Device Optimization",
+  "description": "Turns the wallpaper black to save battery on OLED screens.",
+  "prefs": [
+    {
+      "key": "keepHome",
+      "title": "Keep the home screen wallpaper",
+      "kind": "switch",
+      "default": false
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "com.diditweaks.notextshadows",
+  "name": "NoTextShadows",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Device Optimization",
+  "description": "Removes text shadows from labels."
+}

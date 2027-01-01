@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.switchercorners",
+ "name": "SwitcherCorners",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Rounds the corners of app switcher cards.",
+ "section": "Mandatory",
+ "prefs": [
+  {
+   "key": "radius",
+   "title": "Corner radius",
+   "kind": "slider",
+   "default": 16,
+   "min": 0,
+   "max": 40,
+   "step": 2
+  }
+ ],
+ "script": "let on = true;\nconst orig = new WeakMap();\nfunction num() {\n  const v = Number(pref(\"radius\"));\n  return Math.max(0, Math.min(40, isFinite(v) ? v : 16));\n}\nfunction apply() {\n  for (const v of views(\"SBAppSwitcherPageView\")) {\n    try {\n      const l = v.layer();\n      if (!orig.has(v)) {\n        let c = 0;\n        try { c = Number(l.cornerRadius()); } catch (e) {}\n        orig.set(v, c);\n      }\n      const r = on ? num() : (orig.get(v) || 0);\n      l.setCornerRadius_(r);\n      l.setMasksToBounds_(r > 0);\n    } catch (e) {}\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(1.5, apply);\n"
+}

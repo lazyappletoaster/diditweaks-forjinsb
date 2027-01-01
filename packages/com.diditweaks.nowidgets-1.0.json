@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.nowidgets",
+ "name": "NoWidgets",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Hides home screen and lock screen widgets to save memory and battery.",
+ "section": "Device Optimization",
+ "prefs": [],
+ "script": "let on = true;\nconst classes = [\n  \"WGWidgetView\", \"_WGWidgetView\", \"WGWidgetViewControllerView\",\n  \"SBWidgetViewControllerHostView\", \"SBWidgetView\", \"SBHSWidgetView\", \"SBLockScreenWidgetView\",\n];\nfunction apply() {\n  for (const c of classes) {\n    for (const v of views(c)) {\n      try { v.setHidden_(on); } catch (e) {}\n    }\n  }\n}\napply();\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

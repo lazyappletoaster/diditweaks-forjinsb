@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.dim",
+ "name": "Dim",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Adds a dark layer over the screen to dim it more than normal.",
+ "section": "Mandatory",
+ "prefs": [
+  {
+   "key": "level",
+   "title": "Dim level (%)",
+   "kind": "slider",
+   "default": 25,
+   "min": 0,
+   "max": 70,
+   "step": 5
+  }
+ ],
+ "script": "let on = true;\nconst TAG = 3432420;\nfunction num(key, def, mn, mx) {\n  const v = Number(pref(key));\n  return Math.max(mn, Math.min(mx, isFinite(v) ? v : def));\n}\nfunction clear() {\n  for (const w of views(\"UIWindow\")) {\n    try { const v = w.viewWithTag_(TAG); if (v) v.removeFromSuperview(); } catch (e) {}\n  }\n}\nfunction apply() {\n  if (!on) { clear(); return; }\n  let best = null, area = 0;\n  for (const w of views(\"UIWindow\")) {\n    try {\n      if (w.isHidden()) continue;\n      const b = w.bounds();\n      const a = b[2] * b[3];\n      if (a > area) { area = a; best = w; }\n    } catch (e) {}\n  }\n  if (!best) return;\n  let v = null;\n  try { v = best.viewWithTag_(TAG); } catch (e) {}\n  if (!v) {\n    try {\n      v = cls(\"UIView\").alloc().init();\n      v.setTag_(TAG);\n      v.setUserInteractionEnabled_(false);\n      v.setBackgroundColor_(cls(\"UIColor\").blackColor());\n      best.addSubview_(v);\n    } catch (e) { return; }\n  }\n  try {\n    const b = best.bounds();\n    v.setFrame_([0, 0, b[2], b[3]]);\n    v.setAlpha_(num(\"level\", 25, 0, 70) / 100);\n  } catch (e) {}\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

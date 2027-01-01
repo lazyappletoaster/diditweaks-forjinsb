@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.iconwave",
+  "name": "IconWave",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Makes home screen icons move in a gentle wave.",
+  "prefs": [
+    {
+      "key": "height",
+      "title": "Wave height",
+      "kind": "slider",
+      "default": 6,
+      "min": 1,
+      "max": 16,
+      "step": 1
+    }
+  ]
+}

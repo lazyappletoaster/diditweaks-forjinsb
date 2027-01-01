@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.zzzsleep",
+ "name": "ZzzSleep",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Floats little Zzz on the lock screen. Cute while charging or resting.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "size",
+   "title": "Size",
+   "kind": "slider",
+   "default": 24,
+   "min": 14,
+   "max": 44,
+   "step": 2
+  }
+ ],
+ "script": "let on = true;\nlet host = null;\nlet box = null;\nconst TAG = 3432463;\n\nfunction locked() {\n  for (const [c, s] of [\n    [\"SBLockScreenManager\", \"isLockScreenShowing\"],\n    [\"SBLockScreenManager\", \"isLockScreenActive\"],\n    [\"SBLockScreenManager\", \"isDeviceLocked\"],\n  ]) {\n    try {\n      const inst = cls(c).sharedInstance();\n      if (inst && inst.respondsToSelector_(s)) {\n        const v = inst.call(s);\n        if (v === true || v === 1) return true;\n        if (v === false || v === 0) return false;\n      }\n    } catch (e) {}\n  }\n  return false;\n}\n\nfunction largestWindow() {\n  let best = null, area = 0;\n  for (const w of views(\"UIWindow\")) {\n    try {\n      if (w.isHidden()) continue;\n      const b = w.bounds();\n      const a = b[2] * b[3];\n      if (a > area) { area = a; best = w; }\n    } catch (e) {}\n  }\n  return best;\n}\n\nfunction num() {\n  const v = Number(pref(\"size\"));\n  return Math.max(14, Math.min(44, isFinite(v) ? v : 24));\n}\nfunction clear() {\n  if (box) { try { box.removeFromSuperview(); } catch (e) {} }\n  box = null;\n  host = null;\n}\nfunction build() {\n  clear();\n  if (!on) return;\n  host = largestWindow();\n  if (!host) return;\n  let b;\n  try { b = host.bounds(); } catch (e) { host = null; return; }\n  const W = Math.max(1, b[2]);\n  const H = Math.max(1, b[3]);\n  const size = num();\n  const NSValue = cls(\"NSValue\");\n  const CAK = cls(\"CAKeyframeAnimation\");\n  if (!NSValue || !CAK) return;\n  try {\n    box = cls(\"UIView\").alloc().init();\n    box.setTag_(TAG);\n    box.setFrame_([0, 0, W, H]);\n    box.setUserInteractionEnabled_(false);\n    box.setBackgroundColor_(cls(\"UIColor\").clearColor());\n    host.addSubview_(box);\n  } catch (e) { box = null; host = null; return; }\n  for (let i = 0; i < 3; i++) {\n    try {\n      const s = size * (0.7 + i * 0.25);\n      const label = cls(\"UILabel\").alloc().init();\n      label.setBackgroundColor_(cls(\"UIColor\").clearColor());\n      label.setUserInteractionEnabled_(false);\n      label.setTextAlignment_(1);\n      label.setText_(\"💤\");\n      label.setFont_(cls(\"UIFont\").systemFontOfSize_(s));\n      label.setAlpha_(0.9);\n      label.setFrame_([W * 0.66 + i * 16, Math.max(70, H * 0.22) + 40, s + 10, s + 12]);\n      box.addSubview_(label);\n      const move = CAK.animationWithKeyPath_(\"transform.translation\");\n      move.setValues_([NSValue.valueWithCGPoint_([0, 0]), NSValue.valueWithCGPoint_([12, -34]), NSValue.valueWithCGPoint_([24, -70])]);\n      move.setKeyTimes_([0, 0.5, 1]);\n      move.setDuration_(2.4);\n      move.setRepeatCount_(1e9);\n      move.setTimeOffset_(i * 0.8);\n      label.layer().addAnimation_forKey_(move, \"DiditZzzMove\");\n      const fade = CAK.animationWithKeyPath_(\"opacity\");\n      fade.setValues_([0, 0.9, 0]);\n      fade.setKeyTimes_([0, 0.5, 1]);\n      fade.setDuration_(2.4);\n      fade.setRepeatCount_(1e9);\n      fade.setTimeOffset_(i * 0.8);\n      label.layer().addAnimation_forKey_(fade, \"DiditZzzFade\");\n    } catch (e) {}\n  }\n}\nfunction apply() {\n  if (!on || !locked()) { clear(); return; }\n  if (!box || !box.superview()) { build(); return; }\n  try {\n    const b = host && host.bounds ? host.bounds() : null;\n    const c = box.bounds();\n    if (!b || Math.abs(b[2] - c[2]) > 1 || Math.abs(b[3] - c[3]) > 1) build();\n  } catch (e) { build(); }\n}\napply();\nonPrefs(() => { if (on) build(); });\nonSwitch(s => { on = s; apply(); });\nevery(1, apply);\n"
+}

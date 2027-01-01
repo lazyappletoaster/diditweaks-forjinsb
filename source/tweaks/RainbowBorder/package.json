@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.rainbowborder",
+  "name": "RainbowBorder",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Adds a glowing rainbow border around the screen.",
+  "prefs": [
+    {
+      "key": "thickness",
+      "title": "Border thickness",
+      "kind": "slider",
+      "default": 4,
+      "min": 2,
+      "max": 12,
+      "step": 1
+    }
+  ]
+}

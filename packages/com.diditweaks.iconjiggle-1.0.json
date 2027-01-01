@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.iconjiggle",
+ "name": "IconJiggle",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Makes an app icon jiggle when you tap it.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "amount",
+   "title": "Jiggle amount",
+   "kind": "slider",
+   "default": 12,
+   "min": 3,
+   "max": 25,
+   "step": 1
+  }
+ ],
+ "script": "let on = true;\nconst last = new WeakMap();\nfunction num() {\n  const v = Number(pref(\"amount\"));\n  return Math.max(3, Math.min(25, isFinite(v) ? v : 12)) / 100;\n}\nfunction jiggle(icon) {\n  if (!on) return;\n  const now = Date.now();\n  if (last.has(icon) && now - last.get(icon) < 250) return;\n  last.set(icon, now);\n  const a = num();\n  try {\n    const anim = cls(\"CAKeyframeAnimation\").animationWithKeyPath_(\"transform.rotation.z\");\n    if (!anim) return;\n    anim.setValues_([0, -a, a, -a * 0.7, a * 0.7, 0]);\n    anim.setKeyTimes_([0, 0.2, 0.4, 0.6, 0.8, 1]);\n    anim.setDuration_(0.45);\n    icon.layer().addAnimation_forKey_(anim, \"DiditIconJiggle\");\n  } catch (e) {}\n}\nhook(\"SBIconView\", \"touchesEnded:withEvent:\", (self, orig, touches, event) => {\n  orig(touches, event);\n  jiggle(self);\n});\nonSwitch(s => { on = s; });\n"
+}

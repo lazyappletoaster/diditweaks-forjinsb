@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.instantanimation",
+ "name": "InstantAnimations",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Makes most SpringBoard animations instant.",
+ "section": "Device Optimization",
+ "prefs": [],
+ "script": "let on = true;\nconst methods = [\n  [\"SBIconAnimationAnimator\", \"duration\"],\n  [\"SBIconZoomAnimator\", \"duration\"],\n  [\"SBIconFadeAnimator\", \"duration\"],\n  [\"SBIconCrossfadeAnimator\", \"duration\"],\n  [\"SBAppSwitcherViewController\", \"animationDuration\"],\n  [\"SBHomeScreenViewController\", \"animationDuration\"],\n  [\"SBIconController\", \"defaultAnimationDuration\"],\n  [\"SBUIController\", \"defaultAnimationDuration\"],\n  [\"SBLockScreenViewController\", \"animationDuration\"],\n  [\"SBFolderController\", \"animationDuration\"],\n  [\"SBFolderView\", \"animationDuration\"],\n  [\"SBIconListView\", \"animationDuration\"],\n  [\"SBAppSwitcherController\", \"animationDuration\"],\n  [\"UIStatusBar\", \"animationDuration\"],\n];\nfor (const [c, s] of methods) {\n  try { hook(c, s, (self, orig) => (on ? 0 : orig())); } catch (e) {}\n}\nonSwitch(s => { on = s; });\n"
+}

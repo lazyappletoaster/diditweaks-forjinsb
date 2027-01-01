@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.confettitap",
+ "name": "ConfettiTap",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Shoots a small burst of confetti when you tap the screen.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "amount",
+   "title": "Pieces",
+   "kind": "slider",
+   "default": 14,
+   "min": 6,
+   "max": 30,
+   "step": 1
+  }
+ ],
+ "script": "let on = true;\nlet last = 0;\nconst palette = [[1, 0.2, 0.3], [1, 0.6, 0.1], [1, 0.9, 0.2], [0.2, 0.8, 0.4], [0.2, 0.6, 1], [0.7, 0.3, 1]];\nfunction amount() {\n  const v = Number(pref(\"amount\"));\n  return Math.max(6, Math.min(30, isFinite(v) ? v : 14));\n}\nfunction burst(win, x, y) {\n  const NSValue = cls(\"NSValue\");\n  const CAK = cls(\"CAKeyframeAnimation\");\n  if (!NSValue || !CAK) return;\n  const n = Math.round(amount());\n  for (let i = 0; i < n; i++) {\n    try {\n      const size = 5 + Math.random() * 6;\n      const p = cls(\"UIView\").alloc().init();\n      p.setFrame_([x - size / 2, y - size / 2, size, size * 0.65]);\n      p.setUserInteractionEnabled_(false);\n      const c = palette[Math.floor(Math.random() * palette.length)];\n      p.setBackgroundColor_(cls(\"UIColor\").colorWithRed_green_blue_alpha_(c[0], c[1], c[2], 1));\n      win.addSubview_(p);\n      const ang = Math.random() * Math.PI * 2;\n      const dist = 50 + Math.random() * 110;\n      const dx = Math.cos(ang) * dist;\n      const dy = Math.sin(ang) * dist - 30;\n      const anim = CAK.animationWithKeyPath_(\"transform.translation\");\n      anim.setValues_([NSValue.valueWithCGPoint_([0, 0]), NSValue.valueWithCGPoint_([dx * 0.6, dy * 0.7 - 25]), NSValue.valueWithCGPoint_([dx, dy + 55])]);\n      anim.setKeyTimes_([0, 0.5, 1]);\n      anim.setDuration_(0.75);\n      p.layer().addAnimation_forKey_(anim, \"DiditConfetti\");\n      const rot = cls(\"CABasicAnimation\").animationWithKeyPath_(\"transform.rotation.z\");\n      if (rot) {\n        rot.setFromValue_(0);\n        rot.setToValue_((Math.random() - 0.5) * 10);\n        rot.setDuration_(0.75);\n        p.layer().addAnimation_forKey_(rot, \"DiditConfettiSpin\");\n      }\n      const fade = cls(\"CABasicAnimation\").animationWithKeyPath_(\"opacity\");\n      if (fade) {\n        fade.setFromValue_(1);\n        fade.setToValue_(0);\n        fade.setDuration_(0.75);\n        p.layer().addAnimation_forKey_(fade, \"DiditConfettiFade\");\n      }\n      after(0.85, () => { try { p.layer().removeAllAnimations(); p.removeFromSuperview(); } catch (e) {} });\n    } catch (e) {}\n  }\n}\nhook(\"UIWindow\", \"sendEvent:\", (self, orig, event) => {\n  orig(event);\n  if (!on) return;\n  const now = Date.now();\n  if (now - last < 80) return;\n  try {\n    const touches = event.allTouches();\n    if (!touches) return;\n    const list = touches.allObjects();\n    const count = Number(list.count());\n    for (let i = 0; i < count; i++) {\n      try {\n        const t = list.objectAtIndex_(i);\n        if (Number(t.phase()) !== 0) continue;\n        const p = t.locationInWindow();\n        if (p) {\n          last = now;\n          burst(self, p[0], p[1]);\n        }\n      } catch (e) {}\n    }\n  } catch (e) {}\n});\nonSwitch(s => { on = s; });\n"
+}

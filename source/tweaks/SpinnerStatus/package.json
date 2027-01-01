@@ -1,0 +1,16 @@
+{
+  "id": "com.diditweaks.spinnerstatus",
+  "name": "SpinnerStatus",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Spins a small star next to the status bar clock.",
+  "prefs": [
+    {
+      "key": "symbol",
+      "title": "Spin symbol",
+      "kind": "text",
+      "default": "✦"
+    }
+  ]
+}

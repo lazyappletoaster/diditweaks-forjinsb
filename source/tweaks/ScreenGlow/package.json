@@ -1,0 +1,33 @@
+{
+  "id": "com.diditweaks.screenglow",
+  "name": "ScreenGlow",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Adds a soft glow that slowly fades in and out over the screen.",
+  "prefs": [
+    {
+      "key": "color",
+      "title": "Glow color",
+      "kind": "choice",
+      "default": "Blue",
+      "options": [
+        "White",
+        "Blue",
+        "Pink",
+        "Green",
+        "Purple",
+        "Orange"
+      ]
+    },
+    {
+      "key": "strength",
+      "title": "Glow strength (%)",
+      "kind": "slider",
+      "default": 12,
+      "min": 3,
+      "max": 30,
+      "step": 1
+    }
+  ]
+}

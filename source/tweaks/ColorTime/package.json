@@ -1,0 +1,28 @@
+{
+  "id": "com.diditweaks.colortime",
+  "name": "ColorTime",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Mandatory",
+  "description": "Colors the status bar clock text.",
+  "prefs": [
+    {
+      "key": "color",
+      "title": "Clock color",
+      "kind": "choice",
+      "default": "White",
+      "options": [
+        "White",
+        "Black",
+        "Red",
+        "Blue",
+        "Green",
+        "Yellow",
+        "Pink",
+        "Cyan",
+        "Orange",
+        "Purple"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.noiconanimations",
+ "name": "NoIconAnimations",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Makes home screen icon animations instant.",
+ "section": "Device Optimization",
+ "prefs": [],
+ "script": "let on = true;\nconst methods = [\n  [\"SBIconAnimationAnimator\", \"duration\"],\n  [\"SBIconZoomAnimator\", \"duration\"],\n  [\"SBIconFadeAnimator\", \"duration\"],\n  [\"SBIconCrossfadeAnimator\", \"duration\"],\n  [\"SBIconController\", \"defaultAnimationDuration\"],\n  [\"SBHomeScreenViewController\", \"animationDuration\"],\n  [\"SBIconListView\", \"animationDuration\"]\n];\nfor (const [c, s] of methods) {\n  try { hook(c, s, (self, orig) => (on ? 0 : orig())); } catch (e) {}\n}\nonSwitch(s => { on = s; });\n"
+}

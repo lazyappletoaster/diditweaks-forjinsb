@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.clearncbackground",
+ "name": "ClearNCBackground",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Removes or fades the Notification Center background.",
+ "section": "Mandatory",
+ "prefs": [
+  {
+   "key": "opacity",
+   "title": "Background opacity (%)",
+   "kind": "slider",
+   "default": 0,
+   "min": 0,
+   "max": 100,
+   "step": 10
+  }
+ ],
+ "script": "let on = true;\nfunction alpha() {\n  if (!on) return 1;\n  const v = Number(pref(\"opacity\"));\n  return Math.max(0, Math.min(100, isFinite(v) ? v : 0)) / 100;\n}\nfunction fadeIn(root, a, depth) {\n  if (depth > 3) return;\n  for (const sub of root.subviews()) {\n    const n = String(sub.class());\n    if (/Background|Backdrop|Blur/i.test(n)) {\n      try { sub.setAlpha_(a); } catch (e) {}\n    }\n    fadeIn(sub, a, depth + 1);\n  }\n}\nfunction apply() {\n  const a = alpha();\n  for (const c of [\"NCNotificationCenterBackgroundView\", \"NCNotificationCenterBackdropView\", \"NCNotificationCenterView\", \"NCNotificationStructuredListView\"]) {\n    for (const v of views(c)) {\n      if (/Background|Backdrop/i.test(c)) {\n        try { v.setAlpha_(a); } catch (e) {}\n      } else {\n        fadeIn(v, a, 0);\n      }\n    }\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

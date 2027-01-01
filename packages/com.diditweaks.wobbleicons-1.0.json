@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.wobbleicons",
+ "name": "WobbleIcons",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Makes home screen icons wobble gently all the time.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "amount",
+   "title": "Wobble amount",
+   "kind": "slider",
+   "default": 4,
+   "min": 1,
+   "max": 10,
+   "step": 1
+  }
+ ],
+ "script": "let on = true;\nconst KEY = \"DiditWobble\";\nfunction num() {\n  const v = Number(pref(\"amount\"));\n  return Math.max(1, Math.min(10, isFinite(v) ? v : 4)) / 100;\n}\nfunction clear() {\n  for (const icon of views(\"SBIconView\")) {\n    try { icon.layer().removeAnimationForKey_(KEY); } catch (e) {}\n  }\n}\nfunction apply() {\n  if (!on) { clear(); return; }\n  const a = num();\n  for (const icon of views(\"SBIconView\")) {\n    try {\n      const layer = icon.layer();\n      if (layer.animationForKey_(KEY)) continue;\n      const anim = cls(\"CAKeyframeAnimation\").animationWithKeyPath_(\"transform.rotation.z\");\n      if (!anim) return;\n      anim.setValues_([-a, a, -a]);\n      anim.setKeyTimes_([0, 0.5, 1]);\n      anim.setDuration_(1.5);\n      anim.setRepeatCount_(1e9);\n      anim.setTimeOffset_(Math.random() * 1.5);\n      layer.addAnimation_forKey_(anim, KEY);\n    } catch (e) {}\n  }\n}\napply();\nonPrefs(() => { clear(); if (on) apply(); });\nonSwitch(s => { on = s; apply(); });\nevery(3, apply);\n"
+}

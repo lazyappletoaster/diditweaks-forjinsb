@@ -1,0 +1,28 @@
+{
+  "id": "com.diditweaks.matrixrain",
+  "name": "MatrixRain",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Lets green code characters rain down the screen.",
+  "prefs": [
+    {
+      "key": "columns",
+      "title": "Code streams",
+      "kind": "slider",
+      "default": 8,
+      "min": 4,
+      "max": 16,
+      "step": 1
+    },
+    {
+      "key": "speed",
+      "title": "Speed",
+      "kind": "slider",
+      "default": 1,
+      "min": 0.4,
+      "max": 2.5,
+      "step": 0.1
+    }
+  ]
+}

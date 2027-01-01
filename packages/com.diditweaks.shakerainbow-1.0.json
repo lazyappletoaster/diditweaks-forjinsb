@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.shakerainbow",
+ "name": "ShakeRainbow",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Shake the device to flash the screen with rainbow colors.",
+ "section": "Fun",
+ "prefs": [],
+ "script": "let on = true;\nlet last = 0;\nconst rainbow = [[1, 0.2, 0.25], [1, 0.6, 0.1], [1, 0.9, 0.2], [0.2, 0.8, 0.4], [0.2, 0.6, 1], [0.5, 0.3, 1]];\nfunction largestWindow() {\n  let best = null, area = 0;\n  for (const w of views(\"UIWindow\")) {\n    try {\n      if (w.isHidden()) continue;\n      const b = w.bounds();\n      const a = b[2] * b[3];\n      if (a > area) { area = a; best = w; }\n    } catch (e) {}\n  }\n  return best;\n}\nfunction flash() {\n  const win = largestWindow();\n  if (!win) return;\n  try {\n    const b = win.bounds();\n    const v = cls(\"UIView\").alloc().init();\n    v.setFrame_([0, 0, b[2], b[3]]);\n    v.setUserInteractionEnabled_(false);\n    v.setBackgroundColor_(cls(\"UIColor\").clearColor());\n    win.addSubview_(v);\n    const vals = [];\n    for (const c of rainbow) vals.push(cls(\"UIColor\").colorWithRed_green_blue_alpha_(c[0], c[1], c[2], 0.45));\n    const anim = cls(\"CAKeyframeAnimation\").animationWithKeyPath_(\"backgroundColor\");\n    if (!anim) { v.removeFromSuperview(); return; }\n    anim.setValues_(vals);\n    anim.setDuration_(1.1);\n    anim.setRepeatCount_(1);\n    v.layer().addAnimation_forKey_(anim, \"DiditRainbowFlash\");\n    const fade = cls(\"CABasicAnimation\").animationWithKeyPath_(\"opacity\");\n    if (fade) {\n      fade.setFromValue_(1);\n      fade.setToValue_(0);\n      fade.setDuration_(1.1);\n      v.layer().addAnimation_forKey_(fade, \"DiditRainbowFade\");\n    }\n    after(1.2, () => { try { v.layer().removeAllAnimations(); v.removeFromSuperview(); } catch (e) {} });\n  } catch (e) {}\n}\nhook(\"UIApplication\", \"motionEnded:withEvent:\", (self, orig, subtype, event) => {\n  orig(subtype, event);\n  if (!on || Number(subtype) !== 1) return;\n  const now = Date.now();\n  if (now - last < 900) return;\n  last = now;\n  try { flash(); } catch (e) {}\n});\nonSwitch(s => { on = s; });\n"
+}

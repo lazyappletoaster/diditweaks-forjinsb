@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.cacheclear",
+ "name": "CacheClear",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Clears app and web caches on a timer.",
+ "section": "Device Optimization",
+ "prefs": [
+  {
+   "key": "minutes",
+   "title": "Every (minutes)",
+   "kind": "slider",
+   "default": 5,
+   "min": 1,
+   "max": 30,
+   "step": 1
+  }
+ ],
+ "script": "let on = true;\nlet last = 0;\nfunction clear() {\n  try { cls(\"NSURLCache\").sharedURLCache().removeAllCachedResponses(); } catch (e) {}\n  try { cls(\"NSURLCache\").setSharedURLCache_(cls(\"NSURLCache\").alloc().initWithMemoryCapacity_diskCapacity_diskPath_(0, 0, null)); } catch (e) {}\n}\nfunction minutes() {\n  const v = Number(pref(\"minutes\"));\n  return Math.max(1, Math.min(30, isFinite(v) ? v : 5)) * 60000;\n}\nfunction tick() {\n  if (!on) return;\n  const now = Date.now();\n  if (now - last >= minutes()) { last = now; clear(); }\n}\nlast = Date.now();\nonPrefs(() => { last = 0; tick(); });\nonSwitch(s => { on = s; if (on) { last = 0; tick(); } });\nevery(15, tick);\n"
+}

@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.discolights",
+ "name": "DiscoLights",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Adds soft colored lights that pulse at the edges of the screen.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "count",
+   "title": "Number of lights",
+   "kind": "slider",
+   "default": 8,
+   "min": 4,
+   "max": 16,
+   "step": 1
+  }
+ ],
+ "script": "let on = true;\nlet host = null;\nlet box = null;\nconst TAG = 3432452;\nconst palette = [[1, 0.3, 0.35], [1, 0.7, 0.2], [1, 0.95, 0.3], [0.3, 0.9, 0.5], [0.3, 0.65, 1], [0.7, 0.4, 1]];\nfunction num(key, def, mn, mx) {\n  const v = Number(pref(key));\n  return Math.max(mn, Math.min(mx, isFinite(v) ? v : def));\n}\nfunction largestWindow() {\n  let best = null, area = 0;\n  for (const w of views(\"UIWindow\")) {\n    try {\n      if (w.isHidden()) continue;\n      const b = w.bounds();\n      const a = b[2] * b[3];\n      if (a > area) { area = a; best = w; }\n    } catch (e) {}\n  }\n  return best;\n}\nfunction clear() {\n  if (box) { try { box.removeFromSuperview(); } catch (e) {} }\n  box = null;\n  host = null;\n}\nfunction build() {\n  clear();\n  if (!on) return;\n  host = largestWindow();\n  if (!host) return;\n  let b;\n  try { b = host.bounds(); } catch (e) { host = null; return; }\n  const W = Math.max(1, b[2]);\n  const H = Math.max(1, b[3]);\n  const n = Math.round(num(\"count\", 8, 4, 16));\n  try {\n    box = cls(\"UIView\").alloc().init();\n    box.setTag_(TAG);\n    box.setFrame_([0, 0, W, H]);\n    box.setUserInteractionEnabled_(false);\n    box.setBackgroundColor_(cls(\"UIColor\").clearColor());\n    host.addSubview_(box);\n  } catch (e) { box = null; host = null; return; }\n  for (let i = 0; i < n; i++) {\n    try {\n      const size = 80 + Math.random() * 90;\n      const onEdge = i % 2 === 0;\n      const x = onEdge ? (Math.random() * W - size / 2) : (Math.random() < 0.5 ? -size * 0.3 : W - size * 0.7);\n      const y = onEdge ? (Math.random() < 0.5 ? -size * 0.3 : H - size * 0.7) : (Math.random() * H - size / 2);\n      const c = palette[Math.floor(Math.random() * palette.length)];\n      const light = cls(\"UIView\").alloc().init();\n      light.setFrame_([x, y, size, size]);\n      light.setUserInteractionEnabled_(false);\n      light.setBackgroundColor_(cls(\"UIColor\").colorWithRed_green_blue_alpha_(c[0], c[1], c[2], 0.35));\n      light.layer().setCornerRadius_(size / 2);\n      box.addSubview_(light);\n      const dur = 1.2 + Math.random() * 1.8;\n      const pulse = cls(\"CABasicAnimation\").animationWithKeyPath_(\"opacity\");\n      if (pulse) {\n        pulse.setFromValue_(0.15);\n        pulse.setToValue_(0.65);\n        pulse.setDuration_(dur);\n        pulse.setAutoreverses_(true);\n        pulse.setRepeatCount_(1e9);\n        pulse.setTimeOffset_(Math.random() * dur);\n        light.layer().addAnimation_forKey_(pulse, \"DiditDiscoPulse\");\n      }\n      const scale = cls(\"CABasicAnimation\").animationWithKeyPath_(\"transform.scale\");\n      if (scale) {\n        scale.setFromValue_(0.8);\n        scale.setToValue_(1.25);\n        scale.setDuration_(dur);\n        scale.setAutoreverses_(true);\n        scale.setRepeatCount_(1e9);\n        scale.setTimeOffset_(Math.random() * dur);\n        light.layer().addAnimation_forKey_(scale, \"DiditDiscoScale\");\n      }\n    } catch (e) {}\n  }\n}\nfunction ensure() {\n  if (!on) return;\n  if (!box || !box.superview()) { build(); return; }\n  try {\n    const b = host && host.bounds ? host.bounds() : null;\n    const c = box.bounds();\n    if (!b || Math.abs(b[2] - c[2]) > 1 || Math.abs(b[3] - c[3]) > 1) build();\n  } catch (e) { build(); }\n}\nonPrefs(() => { if (on) build(); });\nonSwitch(s => { on = s; if (on) build(); else clear(); });\nbuild();\nevery(3, ensure);\n"
+}

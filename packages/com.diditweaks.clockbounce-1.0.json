@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.clockbounce",
+ "name": "ClockBounce",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Makes the status bar clock bounce a little when the time changes.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "strength",
+   "title": "Bounce strength (%)",
+   "kind": "slider",
+   "default": 18,
+   "min": 5,
+   "max": 35,
+   "step": 5
+  }
+ ],
+ "script": "let on = true;\nlet last = 0;\nfunction num() {\n  const v = Number(pref(\"strength\"));\n  return Math.max(5, Math.min(35, isFinite(v) ? v : 18)) / 100;\n}\nfunction bounce(view) {\n  const now = Date.now();\n  if (now - last < 150) return;\n  last = now;\n  const s = num();\n  try {\n    const anim = cls(\"CAKeyframeAnimation\").animationWithKeyPath_(\"transform.scale\");\n    if (!anim) return;\n    anim.setValues_([1, 1 - s, 1 + s * 0.5, 1]);\n    anim.setKeyTimes_([0, 0.35, 0.7, 1]);\n    anim.setDuration_(0.28);\n    view.layer().addAnimation_forKey_(anim, \"DiditClockBounce\");\n  } catch (e) {}\n}\nhook(\"UIStatusBarTimeItemView\", \"setText:\", (self, orig, value) => {\n  orig(value);\n  if (on) bounce(self);\n});\nonPrefs(() => {});\nonSwitch(s => { on = s; });\n"
+}

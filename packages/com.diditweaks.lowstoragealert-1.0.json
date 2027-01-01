@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.lowstoragealert",
+ "name": "LowStorageAlert",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Shows a note when free storage gets low.",
+ "section": "Device Optimization",
+ "prefs": [
+  {
+   "key": "gb",
+   "title": "Warn under (GB)",
+   "kind": "slider",
+   "default": 2,
+   "min": 1,
+   "max": 20,
+   "step": 1
+  }
+ ],
+ "script": "let on = true;\nconst TAG = 3432433;\nfunction num() {\n  const v = Number(pref(\"gb\"));\n  return Math.max(1, Math.min(20, isFinite(v) ? v : 2));\n}\nfunction freeGB() {\n  try {\n    const dict = cls(\"NSFileManager\").defaultManager().attributesOfFileSystemForPath_error_(\"/\", null);\n    if (!dict) return -1;\n    const obj = dict.objectForKey_(\"NSFileSystemFreeSize\");\n    if (!obj) return -1;\n    const bytes = Number(obj.longLongValue());\n    if (!isFinite(bytes)) return -1;\n    return bytes / 1073741824;\n  } catch (e) { return -1; }\n}\nfunction apply() {\n  if (!on) return;\n  const free = freeGB();\n  const show = free >= 0 && free < num();\n  let best = null, area = 0;\n  for (const w of views(\"UIWindow\")) {\n    try {\n      if (w.isHidden()) continue;\n      const r = w.bounds();\n      const a = r[2] * r[3];\n      if (a > area) { area = a; best = w; }\n    } catch (e) {}\n  }\n  for (const w of views(\"UIWindow\")) {\n    if (w !== best) {\n      try { const old = w.viewWithTag_(TAG); if (old) old.removeFromSuperview(); } catch (e) {}\n    }\n  }\n  if (!best) return;\n  let label = null;\n  try { label = best.viewWithTag_(TAG); } catch (e) {}\n  if (!label) {\n    try {\n      label = cls(\"UILabel\").alloc().init();\n      label.setTag_(TAG);\n      label.setUserInteractionEnabled_(false);\n      label.setTextAlignment_(1);\n      label.setNumberOfLines_(0);\n      label.setBackgroundColor_(cls(\"UIColor\").colorWithRed_green_blue_alpha_(0.75, 0.15, 0.1, 0.9));\n      label.setTextColor_(cls(\"UIColor\").whiteColor());\n      label.setFont_(cls(\"UIFont\").boldSystemFontOfSize_(14));\n      label.layer().setCornerRadius_(14);\n      label.layer().setMasksToBounds_(true);\n      best.addSubview_(label);\n    } catch (e) { return; }\n  }\n  try {\n    const r = best.bounds();\n    const w = Math.min(300, r[2] - 40);\n    label.setFrame_([(r[2] - w) / 2, r[3] * 0.12, w, 44]);\n    label.setText_(\"💾 Only \" + (free >= 0 ? free.toFixed(1) : \"?\") + \" GB free. Free some space.\");\n    label.setHidden_(!show);\n  } catch (e) {}\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(30, apply);\n"
+}

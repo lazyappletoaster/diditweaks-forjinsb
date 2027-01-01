@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.batterydance",
+  "name": "BatteryDance",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Makes the status bar battery icon wiggle.",
+  "prefs": [
+    {
+      "key": "amount",
+      "title": "Wiggle amount",
+      "kind": "slider",
+      "default": 12,
+      "min": 3,
+      "max": 25,
+      "step": 1
+    }
+  ]
+}

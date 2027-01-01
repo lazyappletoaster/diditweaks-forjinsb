@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.bouncingbadge",
+  "name": "BouncingBadge",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Makes notification badges gently pulse.",
+  "prefs": [
+    {
+      "key": "amount",
+      "title": "Pulse size (%)",
+      "kind": "slider",
+      "default": 18,
+      "min": 5,
+      "max": 35,
+      "step": 5
+    }
+  ]
+}

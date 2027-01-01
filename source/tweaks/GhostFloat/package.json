@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.ghostfloat",
+  "name": "GhostFloat",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Lets a friendly ghost float across the screen.",
+  "prefs": [
+    {
+      "key": "speed",
+      "title": "Speed",
+      "kind": "slider",
+      "default": 1,
+      "min": 0.4,
+      "max": 2.5,
+      "step": 0.1
+    }
+  ]
+}

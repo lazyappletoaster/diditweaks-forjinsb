@@ -1,0 +1,25 @@
+{
+  "id": "com.diditweaks.fluxlite",
+  "name": "FluxLite",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Mandatory",
+  "description": "Adds a warm orange tint to the screen. Good at night.",
+  "prefs": [
+    {
+      "key": "strength",
+      "title": "Warmth (%)",
+      "kind": "slider",
+      "default": 25,
+      "min": 5,
+      "max": 60,
+      "step": 5
+    },
+    {
+      "key": "nightOnly",
+      "title": "Only at night (20:00 to 07:00)",
+      "kind": "switch",
+      "default": true
+    }
+  ]
+}

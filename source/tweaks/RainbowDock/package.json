@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.rainbowdock",
+  "name": "RainbowDock",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Paints the dock with slowly changing rainbow colors.",
+  "prefs": [
+    {
+      "key": "opacity",
+      "title": "Color strength (%)",
+      "kind": "slider",
+      "default": 35,
+      "min": 10,
+      "max": 70,
+      "step": 5
+    }
+  ]
+}

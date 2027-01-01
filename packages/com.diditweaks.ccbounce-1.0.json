@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.ccbounce",
+ "name": "CCBounce",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Makes Control Center bounce in when you open it.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "strength",
+   "title": "Bounce strength (%)",
+   "kind": "slider",
+   "default": 8,
+   "min": 2,
+   "max": 20,
+   "step": 1
+  }
+ ],
+ "script": "let on = true;\nconst seen = new WeakSet();\nconst roots = [\"CCUIControlCenterContainerView\", \"CCUIControlCenterView\", \"CCUIModuleCollectionView\"];\nfunction num() {\n  const v = Number(pref(\"strength\"));\n  return Math.max(2, Math.min(20, isFinite(v) ? v : 8)) / 100;\n}\nfunction apply() {\n  if (!on) return;\n  const s = num();\n  for (const c of roots) {\n    for (const v of views(c)) {\n      try {\n        if (seen.has(v)) continue;\n        seen.add(v);\n        const anim = cls(\"CAKeyframeAnimation\").animationWithKeyPath_(\"transform.scale\");\n        if (!anim) return;\n        anim.setValues_([1 - s, 1 + s * 0.5, 1]);\n        anim.setKeyTimes_([0, 0.6, 1]);\n        anim.setDuration_(0.35);\n        anim.setTimingFunction_(cls(\"CAMediaTimingFunction\").functionWithName_(\"easeOut\"));\n        v.layer().addAnimation_forKey_(anim, \"DiditCCBounce\");\n      } catch (e) {}\n    }\n  }\n}\napply();\nonPrefs(() => {});\nonSwitch(s => { on = s; if (on) apply(); });\nevery(0.5, apply);\n"
+}

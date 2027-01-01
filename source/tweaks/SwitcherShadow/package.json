@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.switchershadow",
+  "name": "SwitcherShadow",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Mandatory",
+  "description": "Adds a soft shadow behind app switcher cards.",
+  "prefs": [
+    {
+      "key": "opacity",
+      "title": "Shadow strength (%)",
+      "kind": "slider",
+      "default": 35,
+      "min": 5,
+      "max": 80,
+      "step": 5
+    }
+  ]
+}

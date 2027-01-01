@@ -1,0 +1,27 @@
+{
+  "id": "com.diditweaks.colorlockclock",
+  "name": "ColorLockClock",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Mandatory",
+  "description": "Colors the time and date on the lock screen.",
+  "prefs": [
+    {
+      "key": "color",
+      "title": "Clock color",
+      "kind": "choice",
+      "default": "White",
+      "options": [
+        "White",
+        "Yellow",
+        "Pink",
+        "Blue",
+        "Green",
+        "Red",
+        "Cyan",
+        "Purple",
+        "Orange"
+      ]
+    }
+  ]
+}

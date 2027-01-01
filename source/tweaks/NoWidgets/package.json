@@ -1,0 +1,8 @@
+{
+  "id": "com.diditweaks.nowidgets",
+  "name": "NoWidgets",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Device Optimization",
+  "description": "Hides home screen and lock screen widgets to save memory and battery."
+}

@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.nofolderanimations",
+ "name": "NoFolderAnimations",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Makes folder open and close animations instant.",
+ "section": "Device Optimization",
+ "prefs": [],
+ "script": "let on = true;\nconst methods = [\n  [\"SBFolderController\", \"animationDuration\"],\n  [\"SBFolderView\", \"animationDuration\"],\n  [\"SBFolderControllerAnimationCoordinator\", \"animationDuration\"],\n  [\"SBFolderController\", \"openAnimationDuration\"]\n];\nfor (const [c, s] of methods) {\n  try { hook(c, s, (self, orig) => (on ? 0 : orig())); } catch (e) {}\n}\nonSwitch(s => { on = s; });\n"
+}

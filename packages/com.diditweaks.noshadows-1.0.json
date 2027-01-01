@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.noshadows",
+ "name": "NoShadows",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Turns off layer shadows to cut drawing work.",
+ "section": "Device Optimization",
+ "prefs": [],
+ "script": "let on = true;\nhook(\"CALayer\", \"setShadowOpacity:\", (self, orig, value) => orig(on ? 0 : value));\nfunction apply() {\n  if (!on) return;\n  for (const c of [\"SBIconView\", \"SBDockView\", \"SBAppSwitcherPageView\", \"SBFolderView\", \"NCNotificationBannerView\", \"BNBannerView\"]) {\n    for (const v of views(c)) {\n      try { v.layer().setShadowOpacity_(0); } catch (e) {}\n    }\n  }\n}\napply();\nonSwitch(s => { on = s; if (on) apply(); });\nevery(2, apply);\n"
+}

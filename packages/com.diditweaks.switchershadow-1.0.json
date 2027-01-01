@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.switchershadow",
+ "name": "SwitcherShadow",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Adds a soft shadow behind app switcher cards.",
+ "section": "Mandatory",
+ "prefs": [
+  {
+   "key": "opacity",
+   "title": "Shadow strength (%)",
+   "kind": "slider",
+   "default": 35,
+   "min": 5,
+   "max": 80,
+   "step": 5
+  }
+ ],
+ "script": "let on = true;\nfunction num() {\n  const v = Number(pref(\"opacity\"));\n  return Math.max(5, Math.min(80, isFinite(v) ? v : 35)) / 100;\n}\nfunction apply() {\n  for (const v of views(\"SBAppSwitcherPageView\")) {\n    try {\n      const l = v.layer();\n      l.setShadowOpacity_(on ? num() : 0);\n      l.setShadowRadius_(12);\n      l.setShadowOffset_([0, 4]);\n      l.setMasksToBounds_(false);\n      if (on) l.setShadowColor_(cls(\"UIColor\").blackColor().CGColor());\n    } catch (e) {}\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(1.5, apply);\n"
+}

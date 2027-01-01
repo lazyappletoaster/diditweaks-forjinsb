@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.icontwinkle",
+  "name": "IconTwinkle",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Makes app icons shine softly with a slow twinkle.",
+  "prefs": [
+    {
+      "key": "amount",
+      "title": "Twinkle depth (%)",
+      "kind": "slider",
+      "default": 20,
+      "min": 5,
+      "max": 45,
+      "step": 5
+    }
+  ]
+}

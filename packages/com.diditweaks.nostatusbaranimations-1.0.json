@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.nostatusbaranimations",
+ "name": "NoStatusBarAnimations",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Makes status bar changes instant.",
+ "section": "Device Optimization",
+ "prefs": [],
+ "script": "let on = true;\nconst methods = [\n  [\"UIStatusBar\", \"animationDuration\"],\n  [\"UIStatusBarItemView\", \"animationDuration\"],\n  [\"UIStatusBarForegroundView\", \"animationDuration\"],\n  [\"SBStatusBarStateAggregator\", \"animationDuration\"]\n];\nfor (const [c, s] of methods) {\n  try { hook(c, s, (self, orig) => (on ? 0 : orig())); } catch (e) {}\n}\nonSwitch(s => { on = s; });\n"
+}

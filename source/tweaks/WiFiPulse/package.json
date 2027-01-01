@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.wifipulse",
+  "name": "WiFiPulse",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Makes the Wi-Fi icon pulse in the status bar.",
+  "prefs": [
+    {
+      "key": "amount",
+      "title": "Pulse size (%)",
+      "kind": "slider",
+      "default": 15,
+      "min": 5,
+      "max": 35,
+      "step": 5
+    }
+  ]
+}

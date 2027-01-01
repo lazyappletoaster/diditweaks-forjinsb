@@ -1,0 +1,26 @@
+{
+ "id": "com.diditweaks.tamagotchi",
+ "name": "Tamagotchi",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Adds a small pet emoji that hops on the home screen.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "emoji",
+   "title": "Pet emoji",
+   "kind": "text",
+   "default": "🐣"
+  },
+  {
+   "key": "size",
+   "title": "Size",
+   "kind": "slider",
+   "default": 40,
+   "min": 24,
+   "max": 64,
+   "step": 2
+  }
+ ],
+ "script": "let on = true;\nlet host = null;\nlet box = null;\nconst TAG = 3432462;\n\nfunction largestWindow() {\n  let best = null, area = 0;\n  for (const w of views(\"UIWindow\")) {\n    try {\n      if (w.isHidden()) continue;\n      const b = w.bounds();\n      const a = b[2] * b[3];\n      if (a > area) { area = a; best = w; }\n    } catch (e) {}\n  }\n  return best;\n}\n\nfunction num() {\n  const v = Number(pref(\"size\"));\n  return Math.max(24, Math.min(64, isFinite(v) ? v : 40));\n}\nfunction clear() {\n  if (box) { try { box.removeFromSuperview(); } catch (e) {} }\n  box = null;\n  host = null;\n}\nfunction build() {\n  clear();\n  if (!on) return;\n  host = largestWindow();\n  if (!host) return;\n  let b;\n  try { b = host.bounds(); } catch (e) { host = null; return; }\n  const W = Math.max(1, b[2]);\n  const H = Math.max(1, b[3]);\n  const size = num();\n  const NSValue = cls(\"NSValue\");\n  const CAK = cls(\"CAKeyframeAnimation\");\n  if (!NSValue || !CAK) return;\n  try {\n    box = cls(\"UIView\").alloc().init();\n    box.setTag_(TAG);\n    box.setFrame_([0, 0, W, H]);\n    box.setUserInteractionEnabled_(false);\n    box.setBackgroundColor_(cls(\"UIColor\").clearColor());\n    host.addSubview_(box);\n    const label = cls(\"UILabel\").alloc().init();\n    label.setBackgroundColor_(cls(\"UIColor\").clearColor());\n    label.setUserInteractionEnabled_(false);\n    label.setTextAlignment_(1);\n    label.setText_(String(pref(\"emoji\") || \"🐣\"));\n    label.setFont_(cls(\"UIFont\").systemFontOfSize_(size));\n    label.setFrame_([Math.max(12, W - size * 2.2), Math.max(80, H - 210), size + 8, size + 10]);\n    box.addSubview_(label);\n    const anim = CAK.animationWithKeyPath_(\"transform.translation\");\n    anim.setValues_([\n      NSValue.valueWithCGPoint_([0, 0]), NSValue.valueWithCGPoint_([0, 0]),\n      NSValue.valueWithCGPoint_([0, -26]), NSValue.valueWithCGPoint_([0, 0]),\n      NSValue.valueWithCGPoint_([0, 0]), NSValue.valueWithCGPoint_([0, 0]),\n      NSValue.valueWithCGPoint_([0, -14]), NSValue.valueWithCGPoint_([0, 0]),\n      NSValue.valueWithCGPoint_([0, 0]),\n    ]);\n    anim.setKeyTimes_([0, 0.05, 0.16, 0.27, 0.45, 0.58, 0.65, 0.74, 1]);\n    anim.setDuration_(2.2);\n    anim.setRepeatCount_(1e9);\n    label.layer().addAnimation_forKey_(anim, \"DiditPetHop\");\n  } catch (e) { box = null; host = null; }\n}\nfunction ensure() {\n  if (!on) return;\n  if (!box || !box.superview()) { build(); return; }\n  try {\n    const b = host && host.bounds ? host.bounds() : null;\n    const c = box.bounds();\n    if (!b || Math.abs(b[2] - c[2]) > 1 || Math.abs(b[3] - c[3]) > 1) build();\n  } catch (e) { build(); }\n}\nonPrefs(() => { if (on) build(); });\nonSwitch(s => { on = s; if (on) build(); else clear(); });\nbuild();\nevery(3, ensure);\n"
+}

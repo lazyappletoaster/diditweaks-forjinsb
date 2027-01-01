@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.notificationprivacy",
+ "name": "NotificationPrivacy",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Hides notification text on the lock screen for privacy.",
+ "section": "Mandatory",
+ "prefs": [],
+ "script": "let on = true;\nconst roots = [\n  \"NCNotificationListCell\", \"NCNotificationShortLookView\", \"NCNotificationListView\",\n  \"NCNotificationStructuredListView\",\n];\nconst hidden = new WeakSet();\nfunction locked() {\n  for (const [c, s] of [\n    [\"SBLockScreenManager\", \"isLockScreenShowing\"],\n    [\"SBLockScreenManager\", \"isLockScreenActive\"],\n    [\"SBLockScreenManager\", \"isDeviceLocked\"],\n  ]) {\n    try {\n      const inst = cls(c).sharedInstance();\n      if (inst && inst.respondsToSelector_(s)) {\n        const v = inst.call(s);\n        if (v === true || v === 1) return true;\n        if (v === false || v === 0) return false;\n      }\n    } catch (e) {}\n  }\n  return false;\n}\nfunction hideLabels(root, depth, hide) {\n  if (depth > 4) return;\n  for (const sub of root.subviews()) {\n    const n = String(sub.class());\n    if (n.indexOf(\"Label\") >= 0) {\n      try {\n        if (hide) {\n          sub.setHidden_(true);\n          hidden.add(sub);\n        } else if (hidden.has(sub)) {\n          sub.setHidden_(false);\n          hidden.delete(sub);\n        }\n      } catch (e) {}\n      continue;\n    }\n    hideLabels(sub, depth + 1, hide);\n  }\n}\nfunction apply() {\n  const hide = on && locked();\n  for (const c of roots) {\n    for (const v of views(c)) hideLabels(v, 0, hide);\n  }\n}\napply();\nonSwitch(s => { on = s; apply(); });\nevery(1, apply);\n"
+}

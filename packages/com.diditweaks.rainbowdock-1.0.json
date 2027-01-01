@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.rainbowdock",
+ "name": "RainbowDock",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Paints the dock with slowly changing rainbow colors.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "opacity",
+   "title": "Color strength (%)",
+   "kind": "slider",
+   "default": 35,
+   "min": 10,
+   "max": 70,
+   "step": 5
+  }
+ ],
+ "script": "let on = true;\nconst TAG = 3432448;\nconst rainbow = [[1, 0.2, 0.25], [1, 0.6, 0.1], [1, 0.9, 0.2], [0.2, 0.8, 0.4], [0.2, 0.6, 1], [0.5, 0.3, 1]];\nfunction num() {\n  const v = Number(pref(\"opacity\"));\n  return Math.max(10, Math.min(70, isFinite(v) ? v : 35)) / 100;\n}\nfunction apply() {\n  for (const c of [\"SBDockView\", \"SBFloatingDockPlatterView\"]) {\n    for (const dock of views(c)) {\n      try {\n        let o = dock.viewWithTag_(TAG);\n        if (!o) {\n          if (!on) continue;\n          o = cls(\"UIView\").alloc().init();\n          o.setTag_(TAG);\n          o.setUserInteractionEnabled_(false);\n          o.setAutoresizingMask_(18);\n          try { o.layer().setCornerRadius_(30); } catch (e) {}\n          const b = dock.bounds();\n          o.setFrame_([0, 0, b[2], b[3]]);\n          dock.insertSubview_atIndex_(o, 0);\n          const vals = [];\n          for (const col of rainbow) vals.push(cls(\"UIColor\").colorWithRed_green_blue_alpha_(col[0], col[1], col[2], num()));\n          const anim = cls(\"CAKeyframeAnimation\").animationWithKeyPath_(\"backgroundColor\");\n          if (anim) {\n            anim.setValues_(vals);\n            anim.setDuration_(5);\n            anim.setRepeatCount_(1e9);\n            o.layer().addAnimation_forKey_(anim, \"DiditRainbowDock\");\n          }\n        }\n        o.setHidden_(!on);\n      } catch (e) {}\n    }\n  }\n  if (!on) {\n    for (const c of [\"SBDockView\", \"SBFloatingDockPlatterView\"]) {\n      for (const dock of views(c)) {\n        try { const o = dock.viewWithTag_(TAG); if (o) o.removeFromSuperview(); } catch (e) {}\n      }\n    }\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(2, apply);\n"
+}

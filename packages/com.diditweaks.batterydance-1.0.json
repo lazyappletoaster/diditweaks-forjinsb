@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.batterydance",
+ "name": "BatteryDance",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Makes the status bar battery icon wiggle.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "amount",
+   "title": "Wiggle amount",
+   "kind": "slider",
+   "default": 12,
+   "min": 3,
+   "max": 25,
+   "step": 1
+  }
+ ],
+ "script": "let on = true;\nconst KEY = \"DiditBatteryDance\";\nfunction num() {\n  const v = Number(pref(\"amount\"));\n  return Math.max(3, Math.min(25, isFinite(v) ? v : 12)) / 100;\n}\nfunction clear() {\n  for (const c of [\"UIStatusBarBatteryView\", \"UIStatusBarBatteryItemView\"]) {\n    for (const v of views(c)) {\n      try { v.layer().removeAnimationForKey_(KEY); } catch (e) {}\n    }\n  }\n}\nfunction apply() {\n  if (!on) { clear(); return; }\n  const a = num();\n  for (const c of [\"UIStatusBarBatteryView\", \"UIStatusBarBatteryItemView\"]) {\n    for (const v of views(c)) {\n      try {\n        const layer = v.layer();\n        if (layer.animationForKey_(KEY)) continue;\n        const anim = cls(\"CAKeyframeAnimation\").animationWithKeyPath_(\"transform.rotation.z\");\n        if (!anim) return;\n        anim.setValues_([0, -a, a, -a * 0.7, a * 0.7, 0]);\n        anim.setKeyTimes_([0, 0.2, 0.4, 0.6, 0.8, 1]);\n        anim.setDuration_(1.8);\n        anim.setRepeatCount_(1e9);\n        layer.addAnimation_forKey_(anim, KEY);\n      } catch (e) {}\n    }\n  }\n}\napply();\nonPrefs(() => { clear(); if (on) apply(); });\nonSwitch(s => { on = s; apply(); });\nevery(2, apply);\n"
+}

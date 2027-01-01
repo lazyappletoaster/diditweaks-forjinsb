@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.lowpoweralways",
+ "name": "LowPowerAlways",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Keeps Low Power Mode on.",
+ "section": "Device Optimization",
+ "prefs": [],
+ "script": "let on = true;\nfunction apply() {\n  if (!on) return;\n  try { cls(\"NSProcessInfo\").processInfo().setLowPowerModeEnabled_(true); } catch (e) {}\n}\napply();\nonSwitch(s => { on = s; if (on) apply(); });\nevery(5, apply);\n"
+}

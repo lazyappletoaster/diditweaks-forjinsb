@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.clockbounce",
+  "name": "ClockBounce",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Makes the status bar clock bounce a little when the time changes.",
+  "prefs": [
+    {
+      "key": "strength",
+      "title": "Bounce strength (%)",
+      "kind": "slider",
+      "default": 18,
+      "min": 5,
+      "max": 35,
+      "step": 5
+    }
+  ]
+}

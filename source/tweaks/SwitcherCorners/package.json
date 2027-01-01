@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.switchercorners",
+  "name": "SwitcherCorners",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Mandatory",
+  "description": "Rounds the corners of app switcher cards.",
+  "prefs": [
+    {
+      "key": "radius",
+      "title": "Corner radius",
+      "kind": "slider",
+      "default": 16,
+      "min": 0,
+      "max": 40,
+      "step": 2
+    }
+  ]
+}

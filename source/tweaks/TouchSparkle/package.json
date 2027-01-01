@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.touchsparkle",
+  "name": "TouchSparkle",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Shows sparkles where you tap the screen.",
+  "prefs": [
+    {
+      "key": "size",
+      "title": "Sparkle size",
+      "kind": "slider",
+      "default": 18,
+      "min": 10,
+      "max": 40,
+      "step": 2
+    }
+  ]
+}

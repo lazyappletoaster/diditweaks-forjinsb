@@ -1,0 +1,28 @@
+{
+ "id": "com.diditweaks.barrellite",
+ "name": "BarrelLite",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Adds a 3D cube or flip effect when you change home screen pages.",
+ "section": "Mandatory",
+ "prefs": [
+  {
+   "key": "effect",
+   "title": "Effect",
+   "kind": "choice",
+   "default": "Cube",
+   "options": [
+    "Cube",
+    "Flip",
+    "Page Curl",
+    "Fade",
+    "Ripple"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "Swipes between home screen pages use this effect."
+  }
+ ],
+ "script": "let on = true;\nfunction type() {\n  const v = String(pref(\"effect\") || \"Cube\");\n  if (v === \"Flip\") return \"flip\";\n  if (v === \"Page Curl\") return \"pageCurl\";\n  if (v === \"Fade\") return \"fade\";\n  if (v === \"Ripple\") return \"ripple\";\n  return \"cube\";\n}\nhook(\"SBIconScrollView\", \"setContentOffset:animated:\", (self, orig, point, animated) => {\n  if (on && animated) {\n    try {\n      const layer = self.layer();\n      if (!layer.animationForKey_(\"DiditBarrel\")) {\n        const t = cls(\"CATransition\").animation();\n        t.setType_(type());\n        t.setSubtype_(\"fromLeft\");\n        t.setDuration_(0.35);\n        t.setTimingFunction_(cls(\"CAMediaTimingFunction\").functionWithName_(\"easeInEaseOut\"));\n        layer.addAnimation_forKey_(t, \"DiditBarrel\");\n      }\n    } catch (e) {}\n  }\n  return orig(point, animated);\n});\nonSwitch(s => { on = s; });\n"
+}

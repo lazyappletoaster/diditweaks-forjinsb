@@ -1,0 +1,33 @@
+{
+ "id": "com.diditweaks.touchripple",
+ "name": "TouchRipple",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Shows a ring that grows where you tap the screen.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "color",
+   "title": "Ring color",
+   "kind": "choice",
+   "default": "White",
+   "options": [
+    "White",
+    "Blue",
+    "Pink",
+    "Green",
+    "Yellow"
+   ]
+  },
+  {
+   "key": "size",
+   "title": "Final size",
+   "kind": "slider",
+   "default": 70,
+   "min": 30,
+   "max": 140,
+   "step": 10
+  }
+ ],
+ "script": "let on = true;\nconst colors = {\n  White: [1, 1, 1], Blue: [0.3, 0.65, 1], Pink: [1, 0.45, 0.75],\n  Green: [0.3, 0.9, 0.5], Yellow: [1, 0.9, 0.3],\n};\nfunction size() {\n  const v = Number(pref(\"size\"));\n  return Math.max(30, Math.min(140, isFinite(v) ? v : 70));\n}\nfunction spawn(win, x, y) {\n  try {\n    const s = size();\n    const c = colors[pref(\"color\")] || colors.White;\n    const ring = cls(\"UIView\").alloc().init();\n    ring.setFrame_([x - s / 2, y - s / 2, s, s]);\n    ring.setUserInteractionEnabled_(false);\n    ring.setBackgroundColor_(cls(\"UIColor\").clearColor());\n    const layer = ring.layer();\n    layer.setCornerRadius_(s / 2);\n    layer.setBorderWidth_(3);\n    layer.setBorderColor_(cls(\"UIColor\").colorWithRed_green_blue_alpha_(c[0], c[1], c[2], 0.9).CGColor());\n    win.addSubview_(ring);\n    const scale = cls(\"CAKeyframeAnimation\").animationWithKeyPath_(\"transform.scale\");\n    if (scale) {\n      scale.setValues_([0.15, 1]);\n      scale.setKeyTimes_([0, 1]);\n      scale.setDuration_(0.55);\n      scale.setTimingFunction_(cls(\"CAMediaTimingFunction\").functionWithName_(\"easeOut\"));\n      layer.addAnimation_forKey_(scale, \"DiditRippleScale\");\n    }\n    const fade = cls(\"CABasicAnimation\").animationWithKeyPath_(\"opacity\");\n    if (fade) {\n      fade.setFromValue_(0.9);\n      fade.setToValue_(0);\n      fade.setDuration_(0.55);\n      layer.addAnimation_forKey_(fade, \"DiditRippleFade\");\n    }\n    after(0.65, () => { try { ring.layer().removeAllAnimations(); ring.removeFromSuperview(); } catch (e) {} });\n  } catch (e) {}\n}\nhook(\"UIWindow\", \"sendEvent:\", (self, orig, event) => {\n  orig(event);\n  if (!on) return;\n  try {\n    const touches = event.allTouches();\n    if (!touches) return;\n    const list = touches.allObjects();\n    const count = Number(list.count());\n    for (let i = 0; i < count; i++) {\n      try {\n        const t = list.objectAtIndex_(i);\n        if (Number(t.phase()) !== 0) continue;\n        const p = t.locationInWindow();\n        if (p) spawn(self, p[0], p[1]);\n      } catch (e) {}\n    }\n  } catch (e) {}\n});\nonPrefs(() => {});\nonSwitch(s => { on = s; });\n"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.lowbrightness",
+  "name": "LowBrightness",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Device Optimization",
+  "description": "Caps the screen brightness to save battery.",
+  "prefs": [
+    {
+      "key": "max",
+      "title": "Maximum brightness (%)",
+      "kind": "slider",
+      "default": 50,
+      "min": 10,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

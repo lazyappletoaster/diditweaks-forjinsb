@@ -1,0 +1,22 @@
+{
+  "id": "com.diditweaks.statusbardate",
+  "name": "StatusBarDate",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Mandatory",
+  "description": "Shows the date with the clock in the status bar.",
+  "prefs": [
+    {
+      "key": "format",
+      "title": "Date format",
+      "kind": "choice",
+      "default": "EEE HH:mm",
+      "options": [
+        "EEE HH:mm",
+        "M/d HH:mm",
+        "MMM d HH:mm",
+        "d MMM HH:mm"
+      ]
+    }
+  ]
+}

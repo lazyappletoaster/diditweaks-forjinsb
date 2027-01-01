@@ -1,0 +1,35 @@
+{
+  "id": "com.diditweaks.lockemoji",
+  "name": "LockEmoji",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Shows a bouncing emoji on the lock screen.",
+  "prefs": [
+    {
+      "key": "emoji",
+      "title": "Emoji",
+      "kind": "text",
+      "default": "😊"
+    },
+    {
+      "key": "size",
+      "title": "Size",
+      "kind": "slider",
+      "default": 40,
+      "min": 20,
+      "max": 72,
+      "step": 2
+    },
+    {
+      "key": "position",
+      "title": "Position",
+      "kind": "choice",
+      "default": "Bottom",
+      "options": [
+        "Bottom",
+        "Top"
+      ]
+    }
+  ]
+}

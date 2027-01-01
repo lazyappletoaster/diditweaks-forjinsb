@@ -1,0 +1,17 @@
+{
+ "id": "com.diditweaks.insomnialite",
+ "name": "InsomniaLite",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Keeps the screen awake. You can limit it to charging only.",
+ "section": "Mandatory",
+ "prefs": [
+  {
+   "key": "chargingOnly",
+   "title": "Only while charging",
+   "kind": "switch",
+   "default": false
+  }
+ ],
+ "script": "let on = true;\nfunction charging() {\n  try {\n    const d = cls(\"UIDevice\").currentDevice();\n    if (!d) return false;\n    d.setBatteryMonitoringEnabled_(true);\n    const s = Number(d.batteryState());\n    return s === 2 || s === 3;\n  } catch (e) { return false; }\n}\nfunction want() { return on && (!pref(\"chargingOnly\") || charging()); }\nhook(\"UIApplication\", \"setIdleTimerDisabled:\", (self, orig, value) => orig(want() ? true : value));\nfunction apply() {\n  if (!want()) return;\n  try { cls(\"UIApplication\").sharedApplication().setIdleTimerDisabled_(true); } catch (e) {}\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; if (on) apply(); });\nevery(5, () => { if (want()) apply(); });\n"
+}

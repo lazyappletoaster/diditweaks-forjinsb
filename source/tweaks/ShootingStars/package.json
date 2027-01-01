@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.shootingstars",
+  "name": "ShootingStars",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Shows shooting stars across the screen now and then.",
+  "prefs": [
+    {
+      "key": "count",
+      "title": "Number of stars",
+      "kind": "slider",
+      "default": 6,
+      "min": 2,
+      "max": 12,
+      "step": 1
+    }
+  ]
+}

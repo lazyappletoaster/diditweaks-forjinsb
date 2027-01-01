@@ -1,0 +1,29 @@
+{
+ "id": "com.diditweaks.colortime",
+ "name": "ColorTime",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Colors the status bar clock text.",
+ "section": "Mandatory",
+ "prefs": [
+  {
+   "key": "color",
+   "title": "Clock color",
+   "kind": "choice",
+   "default": "White",
+   "options": [
+    "White",
+    "Black",
+    "Red",
+    "Blue",
+    "Green",
+    "Yellow",
+    "Pink",
+    "Cyan",
+    "Orange",
+    "Purple"
+   ]
+  }
+ ],
+ "script": "let on = true;\nconst colors = {\n  White: [1, 1, 1], Black: [0, 0, 0], Red: [1, 0.23, 0.19], Blue: [0, 0.48, 1],\n  Green: [0.2, 0.78, 0.35], Yellow: [1, 0.8, 0], Pink: [1, 0.18, 0.33],\n  Cyan: [0.2, 0.8, 1], Orange: [1, 0.58, 0], Purple: [0.69, 0.32, 0.87],\n};\nconst saved = new WeakMap();\nfunction color() {\n  const c = colors[pref(\"color\")] || colors.White;\n  return cls(\"UIColor\").colorWithRed_green_blue_alpha_(c[0], c[1], c[2], 1);\n}\nfor (const c of [\"UIStatusBarTimeItemView\", \"SBStatusBarTimeItemView\"]) {\n  hook(c, \"setTextColor:\", (self, orig, value) => {\n    if (on) {\n      const now = color();\n      try { if (!saved.has(self)) saved.set(self, value); } catch (e) {}\n      return orig(now);\n    }\n    return orig(value);\n  });\n}\nfunction apply() {\n  const now = on ? color() : null;\n  for (const c of [\"UIStatusBarTimeItemView\", \"SBStatusBarTimeItemView\"]) {\n    for (const v of views(c)) {\n      try {\n        if (now) {\n          if (!saved.has(v)) saved.set(v, v.textColor());\n          v.setTextColor_(now);\n        } else if (saved.has(v)) {\n          v.setTextColor_(saved.get(v));\n        }\n      } catch (e) {}\n    }\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(2, apply);\n"
+}

@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.noscrollindicators",
+ "name": "NoScrollIndicators",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Hides scroll bars in scroll views.",
+ "section": "Device Optimization",
+ "prefs": [],
+ "script": "let on = true;\nhook(\"UIScrollView\", \"setShowsVerticalScrollIndicator:\", (self, orig, value) => orig(on ? false : value));\nhook(\"UIScrollView\", \"setShowsHorizontalScrollIndicator:\", (self, orig, value) => orig(on ? false : value));\nfunction apply() {\n  if (!on) return;\n  for (const v of views(\"UIScrollView\")) {\n    try {\n      v.setShowsVerticalScrollIndicator_(false);\n      v.setShowsHorizontalScrollIndicator_(false);\n    } catch (e) {}\n  }\n}\napply();\nonSwitch(s => { on = s; if (on) apply(); });\nevery(3, apply);\n"
+}

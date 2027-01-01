@@ -1,0 +1,35 @@
+{
+ "id": "com.diditweaks.catwalk",
+ "name": "CatWalk",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Lets a cat walk along the top of the dock.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "emoji",
+   "title": "Cat emoji",
+   "kind": "text",
+   "default": "🐈"
+  },
+  {
+   "key": "size",
+   "title": "Size",
+   "kind": "slider",
+   "default": 34,
+   "min": 22,
+   "max": 56,
+   "step": 2
+  },
+  {
+   "key": "speed",
+   "title": "Speed",
+   "kind": "slider",
+   "default": 1,
+   "min": 0.4,
+   "max": 2,
+   "step": 0.1
+  }
+ ],
+ "script": "let on = true;\nlet host = null;\nlet box = null;\nconst TAG = 3432461;\n\nfunction largestWindow() {\n  let best = null, area = 0;\n  for (const w of views(\"UIWindow\")) {\n    try {\n      if (w.isHidden()) continue;\n      const b = w.bounds();\n      const a = b[2] * b[3];\n      if (a > area) { area = a; best = w; }\n    } catch (e) {}\n  }\n  return best;\n}\n\nfunction num(key, def, mn, mx) {\n  const v = Number(pref(key));\n  return Math.max(mn, Math.min(mx, isFinite(v) ? v : def));\n}\nfunction clear() {\n  if (box) { try { box.removeFromSuperview(); } catch (e) {} }\n  box = null;\n  host = null;\n}\nfunction build() {\n  clear();\n  if (!on) return;\n  host = largestWindow();\n  if (!host) return;\n  let b;\n  try { b = host.bounds(); } catch (e) { host = null; return; }\n  const W = Math.max(1, b[2]);\n  const H = Math.max(1, b[3]);\n  const size = num(\"size\", 34, 22, 56);\n  const speed = num(\"speed\", 1, 0.4, 2);\n  const NSValue = cls(\"NSValue\");\n  const CAK = cls(\"CAKeyframeAnimation\");\n  if (!NSValue || !CAK) return;\n  try {\n    box = cls(\"UIView\").alloc().init();\n    box.setTag_(TAG);\n    box.setFrame_([0, 0, W, H]);\n    box.setUserInteractionEnabled_(false);\n    box.setBackgroundColor_(cls(\"UIColor\").clearColor());\n    host.addSubview_(box);\n    const label = cls(\"UILabel\").alloc().init();\n    label.setBackgroundColor_(cls(\"UIColor\").clearColor());\n    label.setUserInteractionEnabled_(false);\n    label.setTextAlignment_(1);\n    label.setText_(String(pref(\"emoji\") || \"🐈\"));\n    label.setFont_(cls(\"UIFont\").systemFontOfSize_(size));\n    const y = Math.max(60, H - 140);\n    label.setFrame_([-size * 1.6, y, size * 1.6, size * 1.4]);\n    box.addSubview_(label);\n    const dist = W + size * 3.2;\n    const duration = (W / 42) / speed;\n    const steps = 16;\n    const vals = [], times = [];\n    for (let k = 0; k <= steps; k++) {\n      const t = k / steps;\n      vals.push(NSValue.valueWithCGPoint_([dist * t, -Math.abs(Math.sin(t * Math.PI * 12)) * 4]));\n      times.push(t);\n    }\n    const anim = CAK.animationWithKeyPath_(\"transform.translation\");\n    anim.setValues_(vals);\n    anim.setKeyTimes_(times);\n    anim.setDuration_(duration);\n    anim.setCalculationMode_(\"linear\");\n    anim.setRepeatCount_(1e9);\n    label.layer().addAnimation_forKey_(anim, \"DiditCatWalk\");\n  } catch (e) { box = null; host = null; }\n}\nfunction ensure() {\n  if (!on) return;\n  if (!box || !box.superview()) { build(); return; }\n  try {\n    const b = host && host.bounds ? host.bounds() : null;\n    const c = box.bounds();\n    if (!b || Math.abs(b[2] - c[2]) > 1 || Math.abs(b[3] - c[3]) > 1) build();\n  } catch (e) { build(); }\n}\nonPrefs(() => { if (on) build(); });\nonSwitch(s => { on = s; if (on) build(); else clear(); });\nbuild();\nevery(3, ensure);\n"
+}

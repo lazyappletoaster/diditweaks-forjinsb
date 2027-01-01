@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.chargelimit",
+ "name": "ChargeLimit",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Shows a reminder to unplug the charger at a set battery level.",
+ "section": "Device Optimization",
+ "prefs": [
+  {
+   "key": "limit",
+   "title": "Remind at (%)",
+   "kind": "slider",
+   "default": 80,
+   "min": 50,
+   "max": 95,
+   "step": 5
+  }
+ ],
+ "script": "let on = true;\nconst TAG = 3432431;\n\nfunction battery() {\n  try {\n    const d = cls(\"UIDevice\").currentDevice();\n    if (!d) return { pct: -1, charging: false };\n    d.setBatteryMonitoringEnabled_(true);\n    const l = Number(d.batteryLevel());\n    const pct = l >= 0 && l <= 1 ? Math.round(l * 100) : -1;\n    const st = Number(d.batteryState());\n    return { pct, charging: st === 2 || st === 3 };\n  } catch (e) { return { pct: -1, charging: false }; }\n}\n\nfunction limit() {\n  const v = Number(pref(\"limit\"));\n  return Math.max(50, Math.min(95, isFinite(v) ? v : 80));\n}\nfunction apply() {\n  if (!on) return;\n  const b = battery();\n  const show = b.pct >= limit() && b.charging;\n  let best = null, area = 0;\n  for (const w of views(\"UIWindow\")) {\n    try {\n      if (w.isHidden()) continue;\n      const r = w.bounds();\n      const a = r[2] * r[3];\n      if (a > area) { area = a; best = w; }\n    } catch (e) {}\n  }\n  for (const w of views(\"UIWindow\")) {\n    if (w !== best) {\n      try { const old = w.viewWithTag_(TAG); if (old) old.removeFromSuperview(); } catch (e) {}\n    }\n  }\n  if (!best) return;\n  let label = null;\n  try { label = best.viewWithTag_(TAG); } catch (e) {}\n  if (!label) {\n    try {\n      label = cls(\"UILabel\").alloc().init();\n      label.setTag_(TAG);\n      label.setUserInteractionEnabled_(false);\n      label.setTextAlignment_(1);\n      label.setNumberOfLines_(0);\n      label.setBackgroundColor_(cls(\"UIColor\").colorWithRed_green_blue_alpha_(0, 0, 0, 0.8));\n      label.setTextColor_(cls(\"UIColor\").whiteColor());\n      label.setFont_(cls(\"UIFont\").boldSystemFontOfSize_(14));\n      label.layer().setCornerRadius_(14);\n      label.layer().setMasksToBounds_(true);\n      best.addSubview_(label);\n    } catch (e) { return; }\n  }\n  try {\n    const r = best.bounds();\n    const w = Math.min(300, r[2] - 40);\n    label.setFrame_([(r[2] - w) / 2, r[3] * 0.12, w, 44]);\n    label.setText_(\"🔌 Battery is at \" + limit() + \"%. Unplug to save battery.\");\n    label.setHidden_(!show);\n  } catch (e) {}\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(5, apply);\n"
+}

@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.lowbrightness",
+ "name": "LowBrightness",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Caps the screen brightness to save battery.",
+ "section": "Device Optimization",
+ "prefs": [
+  {
+   "key": "max",
+   "title": "Maximum brightness (%)",
+   "kind": "slider",
+   "default": 50,
+   "min": 10,
+   "max": 100,
+   "step": 5
+  }
+ ],
+ "script": "let on = true;\nfunction max() {\n  const v = Number(pref(\"max\"));\n  return Math.max(10, Math.min(100, isFinite(v) ? v : 50)) / 100;\n}\nfunction apply() {\n  if (!on) return;\n  try {\n    const screen = cls(\"UIScreen\").mainScreen();\n    const b = Number(screen.brightness());\n    if (isFinite(b) && b > max()) screen.setBrightness_(max());\n  } catch (e) {}\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; if (on) apply(); });\nevery(1.5, apply);\n"
+}

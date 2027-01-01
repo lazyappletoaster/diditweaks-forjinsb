@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.lowpoweronlock",
+ "name": "LowPowerOnLock",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Turns on Low Power Mode while the screen is locked.",
+ "section": "Device Optimization",
+ "prefs": [],
+ "script": "let on = true;\nlet weSet = false;\n\nfunction locked() {\n  for (const [c, s] of [\n    [\"SBLockScreenManager\", \"isLockScreenShowing\"],\n    [\"SBLockScreenManager\", \"isLockScreenActive\"],\n    [\"SBLockScreenManager\", \"isDeviceLocked\"],\n  ]) {\n    try {\n      const inst = cls(c).sharedInstance();\n      if (inst && inst.respondsToSelector_(s)) {\n        const v = inst.call(s);\n        if (v === true || v === 1) return true;\n        if (v === false || v === 0) return false;\n      }\n    } catch (e) {}\n  }\n  return false;\n}\n\nfunction setLPM(state) {\n  try { cls(\"NSProcessInfo\").processInfo().setLowPowerModeEnabled_(state); } catch (e) {}\n}\nfunction apply() {\n  if (!on) return;\n  if (locked()) {\n    if (!weSet) { setLPM(true); weSet = true; }\n  } else if (weSet) {\n    setLPM(false);\n    weSet = false;\n  }\n}\napply();\nonSwitch(s => {\n  on = s;\n  if (!on && weSet) { setLPM(false); weSet = false; }\n  if (on) apply();\n});\nevery(1.5, apply);\n"
+}

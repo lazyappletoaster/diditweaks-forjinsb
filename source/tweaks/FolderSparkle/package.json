@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.foldersparkle",
+  "name": "FolderSparkle",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Adds twinkling sparkles inside open folders.",
+  "prefs": [
+    {
+      "key": "count",
+      "title": "Sparkles",
+      "kind": "slider",
+      "default": 5,
+      "min": 2,
+      "max": 10,
+      "step": 1
+    }
+  ]
+}

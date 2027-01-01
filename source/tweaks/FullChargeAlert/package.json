@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.fullchargealert",
+  "name": "FullChargeAlert",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Device Optimization",
+  "description": "Shows a note when the battery is full so you can unplug it.",
+  "prefs": [
+    {
+      "key": "at",
+      "title": "Show at or above (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 90,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.screenflash",
+ "name": "ScreenFlash",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Flashes the screen softly when you tap an app icon.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "strength",
+   "title": "Flash strength (%)",
+   "kind": "slider",
+   "default": 30,
+   "min": 10,
+   "max": 60,
+   "step": 5
+  }
+ ],
+ "script": "let on = true;\nlet last = 0;\n\nfunction largestWindow() {\n  let best = null, area = 0;\n  for (const w of views(\"UIWindow\")) {\n    try {\n      if (w.isHidden()) continue;\n      const b = w.bounds();\n      const a = b[2] * b[3];\n      if (a > area) { area = a; best = w; }\n    } catch (e) {}\n  }\n  return best;\n}\n\nfunction num() {\n  const v = Number(pref(\"strength\"));\n  return Math.max(10, Math.min(60, isFinite(v) ? v : 30)) / 100;\n}\nfunction flash() {\n  if (!on) return;\n  const now = Date.now();\n  if (now - last < 250) return;\n  last = now;\n  const win = largestWindow();\n  if (!win) return;\n  try {\n    const b = win.bounds();\n    const v = cls(\"UIView\").alloc().init();\n    v.setFrame_([0, 0, b[2], b[3]]);\n    v.setUserInteractionEnabled_(false);\n    v.setBackgroundColor_(cls(\"UIColor\").whiteColor());\n    win.addSubview_(v);\n    const anim = cls(\"CAKeyframeAnimation\").animationWithKeyPath_(\"opacity\");\n    if (!anim) { v.removeFromSuperview(); return; }\n    anim.setValues_([0, num(), 0]);\n    anim.setKeyTimes_([0, 0.15, 1]);\n    anim.setDuration_(0.32);\n    v.layer().addAnimation_forKey_(anim, \"DiditScreenFlash\");\n    after(0.36, () => { try { v.layer().removeAllAnimations(); v.removeFromSuperview(); } catch (e) {} });\n  } catch (e) {}\n}\nhook(\"SBIconView\", \"handleTapGesture:\", (self, orig, gesture) => {\n  orig(gesture);\n  flash();\n});\nhook(\"SBIconView\", \"_handleTapGesture:\", (self, orig, gesture) => {\n  orig(gesture);\n  flash();\n});\nonPrefs(() => {});\nonSwitch(s => { on = s; });\n"
+}

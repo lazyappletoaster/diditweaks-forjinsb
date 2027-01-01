@@ -1,0 +1,33 @@
+{
+  "id": "com.diditweaks.neonedge",
+  "name": "NeonEdge",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Adds a pulsing neon glow around the screen edges.",
+  "prefs": [
+    {
+      "key": "color",
+      "title": "Glow color",
+      "kind": "choice",
+      "default": "Blue",
+      "options": [
+        "Blue",
+        "Pink",
+        "Green",
+        "Purple",
+        "Orange",
+        "Cyan"
+      ]
+    },
+    {
+      "key": "thickness",
+      "title": "Glow thickness",
+      "kind": "slider",
+      "default": 6,
+      "min": 2,
+      "max": 16,
+      "step": 1
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.icontwinkle",
+ "name": "IconTwinkle",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Makes app icons shine softly with a slow twinkle.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "amount",
+   "title": "Twinkle depth (%)",
+   "kind": "slider",
+   "default": 20,
+   "min": 5,
+   "max": 45,
+   "step": 5
+  }
+ ],
+ "script": "let on = true;\nconst KEY = \"DiditIconTwinkle\";\nfunction num() {\n  const v = Number(pref(\"amount\"));\n  return Math.max(5, Math.min(45, isFinite(v) ? v : 20)) / 100;\n}\nfunction clear() {\n  for (const icon of views(\"SBIconView\")) {\n    try { icon.layer().removeAnimationForKey_(KEY); } catch (e) {}\n  }\n}\nfunction apply() {\n  if (!on) { clear(); return; }\n  const low = 1 - num();\n  for (const icon of views(\"SBIconView\")) {\n    try {\n      const layer = icon.layer();\n      if (layer.animationForKey_(KEY)) continue;\n      const anim = cls(\"CAKeyframeAnimation\").animationWithKeyPath_(\"opacity\");\n      if (!anim) return;\n      anim.setValues_([1, low, 1]);\n      anim.setKeyTimes_([0, 0.5, 1]);\n      anim.setDuration_(1.8);\n      anim.setRepeatCount_(1e9);\n      anim.setTimeOffset_(Math.random() * 1.8);\n      layer.addAnimation_forKey_(anim, KEY);\n    } catch (e) {}\n  }\n}\napply();\nonPrefs(() => { clear(); if (on) apply(); });\nonSwitch(s => { on = s; apply(); });\nevery(3, apply);\n"
+}

@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.rainbowfolders",
+ "name": "RainbowFolders",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Paints folder backgrounds with slowly changing rainbow colors.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "opacity",
+   "title": "Color strength (%)",
+   "kind": "slider",
+   "default": 30,
+   "min": 10,
+   "max": 70,
+   "step": 5
+  }
+ ],
+ "script": "let on = true;\nconst TAG = 3432449;\nconst rainbow = [[1, 0.2, 0.25], [1, 0.6, 0.1], [1, 0.9, 0.2], [0.2, 0.8, 0.4], [0.2, 0.6, 1], [0.5, 0.3, 1]];\nfunction num() {\n  const v = Number(pref(\"opacity\"));\n  return Math.max(10, Math.min(70, isFinite(v) ? v : 30)) / 100;\n}\nfunction apply() {\n  if (!on) {\n    for (const c of [\"SBFolderView\", \"SBFolderBackgroundView\"]) {\n      for (const f of views(c)) {\n        try { const o = f.viewWithTag_(TAG); if (o) o.removeFromSuperview(); } catch (e) {}\n      }\n    }\n    return;\n  }\n  for (const folder of views(\"SBFolderView\")) {\n    try {\n      let o = folder.viewWithTag_(TAG);\n      if (!o) {\n        o = cls(\"UIView\").alloc().init();\n        o.setTag_(TAG);\n        o.setUserInteractionEnabled_(false);\n        o.setAutoresizingMask_(18);\n        try { o.layer().setCornerRadius_(30); } catch (e) {}\n        folder.insertSubview_atIndex_(o, 0);\n        const vals = [];\n        for (const col of rainbow) vals.push(cls(\"UIColor\").colorWithRed_green_blue_alpha_(col[0], col[1], col[2], num()));\n        const anim = cls(\"CAKeyframeAnimation\").animationWithKeyPath_(\"backgroundColor\");\n        if (anim) {\n          anim.setValues_(vals);\n          anim.setDuration_(5);\n          anim.setRepeatCount_(1e9);\n          o.layer().addAnimation_forKey_(anim, \"DiditRainbowFolder\");\n        }\n      }\n      const b = folder.bounds();\n      o.setFrame_([0, 0, b[2], b[3]]);\n      o.setHidden_(false);\n    } catch (e) {}\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(2, apply);\n"
+}

@@ -1,0 +1,29 @@
+{
+ "id": "com.diditweaks.clouddrift",
+ "name": "CloudDrift",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Lets soft clouds drift slowly across the top of the screen.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "count",
+   "title": "Number of clouds",
+   "kind": "slider",
+   "default": 5,
+   "min": 1,
+   "max": 8,
+   "step": 1
+  },
+  {
+   "key": "speed",
+   "title": "Speed",
+   "kind": "slider",
+   "default": 1,
+   "min": 0.4,
+   "max": 2,
+   "step": 0.1
+  }
+ ],
+ "script": "let on = true;\nlet host = null;\nlet box = null;\nconst TAG = 3432460;\n\nfunction largestWindow() {\n  let best = null, area = 0;\n  for (const w of views(\"UIWindow\")) {\n    try {\n      if (w.isHidden()) continue;\n      const b = w.bounds();\n      const a = b[2] * b[3];\n      if (a > area) { area = a; best = w; }\n    } catch (e) {}\n  }\n  return best;\n}\n\nfunction num(key, def, mn, mx) {\n  const v = Number(pref(key));\n  return Math.max(mn, Math.min(mx, isFinite(v) ? v : def));\n}\nfunction clear() {\n  if (box) { try { box.removeFromSuperview(); } catch (e) {} }\n  box = null;\n  host = null;\n}\nfunction build() {\n  clear();\n  if (!on) return;\n  host = largestWindow();\n  if (!host) return;\n  let b;\n  try { b = host.bounds(); } catch (e) { host = null; return; }\n  const W = Math.max(1, b[2]);\n  const H = Math.max(1, b[3]);\n  const n = Math.round(num(\"count\", 5, 1, 8));\n  const speed = num(\"speed\", 1, 0.4, 2);\n  const NSValue = cls(\"NSValue\");\n  const CAK = cls(\"CAKeyframeAnimation\");\n  if (!NSValue || !CAK) return;\n  try {\n    box = cls(\"UIView\").alloc().init();\n    box.setTag_(TAG);\n    box.setFrame_([0, 0, W, H]);\n    box.setUserInteractionEnabled_(false);\n    box.setBackgroundColor_(cls(\"UIColor\").clearColor());\n    host.addSubview_(box);\n  } catch (e) { box = null; host = null; return; }\n  for (let i = 0; i < n; i++) {\n    try {\n      const size = 30 + Math.random() * 34;\n      const label = cls(\"UILabel\").alloc().init();\n      label.setBackgroundColor_(cls(\"UIColor\").clearColor());\n      label.setUserInteractionEnabled_(false);\n      label.setTextAlignment_(1);\n      label.setText_(\"☁️\");\n      label.setFont_(cls(\"UIFont\").systemFontOfSize_(size));\n      label.setAlpha_(0.85);\n      const y = 40 + Math.random() * Math.max(1, H * 0.4);\n      label.setFrame_([-size * 1.6, y, size * 1.6, size * 1.2]);\n      box.addSubview_(label);\n      const dist = W + size * 3.2;\n      const duration = (W / 22) / speed * (0.8 + Math.random() * 0.5);\n      const anim = CAK.animationWithKeyPath_(\"transform.translation\");\n      anim.setValues_([NSValue.valueWithCGPoint_([0, 0]), NSValue.valueWithCGPoint_([dist, 0])]);\n      anim.setKeyTimes_([0, 1]);\n      anim.setDuration_(duration);\n      anim.setCalculationMode_(\"linear\");\n      anim.setRepeatCount_(1e9);\n      anim.setTimeOffset_(Math.random() * duration);\n      label.layer().addAnimation_forKey_(anim, \"DiditCloud\");\n    } catch (e) {}\n  }\n}\nfunction ensure() {\n  if (!on) return;\n  if (!box || !box.superview()) { build(); return; }\n  try {\n    const b = host && host.bounds ? host.bounds() : null;\n    const c = box.bounds();\n    if (!b || Math.abs(b[2] - c[2]) > 1 || Math.abs(b[3] - c[3]) > 1) build();\n  } catch (e) { build(); }\n}\nonPrefs(() => { if (on) build(); });\nonSwitch(s => { on = s; if (on) build(); else clear(); });\nbuild();\nevery(3, ensure);\n"
+}

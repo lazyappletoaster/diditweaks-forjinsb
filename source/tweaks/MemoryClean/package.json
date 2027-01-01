@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.memoryclean",
+  "name": "MemoryClean",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Device Optimization",
+  "description": "Sends a memory warning and clears URL caches every 2 minutes.",
+  "prefs": [
+    {
+      "key": "minutes",
+      "title": "Every (minutes)",
+      "kind": "slider",
+      "default": 2,
+      "min": 1,
+      "max": 15,
+      "step": 1
+    }
+  ]
+}

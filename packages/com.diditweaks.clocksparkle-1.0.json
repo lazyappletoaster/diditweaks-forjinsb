@@ -1,0 +1,26 @@
+{
+ "id": "com.diditweaks.clocksparkle",
+ "name": "ClockSparkle",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Adds a twinkling sparkle on the status bar clock.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "symbol",
+   "title": "Sparkle symbol",
+   "kind": "text",
+   "default": "✨"
+  },
+  {
+   "key": "size",
+   "title": "Size",
+   "kind": "slider",
+   "default": 14,
+   "min": 8,
+   "max": 24,
+   "step": 1
+  }
+ ],
+ "script": "let on = true;\nconst TAG = 3432471;\nconst KEY = \"DiditClockSparkle\";\nfunction num() {\n  const v = Number(pref(\"size\"));\n  return Math.max(8, Math.min(24, isFinite(v) ? v : 14));\n}\nfunction apply() {\n  for (const tv of views(\"UIStatusBarTimeItemView\")) {\n    try {\n      let sp = tv.viewWithTag_(TAG);\n      if (!sp && on) {\n        sp = cls(\"UILabel\").alloc().init();\n        sp.setTag_(TAG);\n        sp.setUserInteractionEnabled_(false);\n        sp.setBackgroundColor_(cls(\"UIColor\").clearColor());\n        sp.setTextAlignment_(1);\n        sp.setText_(String(pref(\"symbol\") || \"✨\"));\n        const size = num();\n        sp.setFont_(cls(\"UIFont\").systemFontOfSize_(size));\n        tv.addSubview_(sp);\n        const anim = cls(\"CAKeyframeAnimation\").animationWithKeyPath_(\"transform.scale\");\n        if (anim) {\n          anim.setValues_([0.5, 1.15, 0.5]);\n          anim.setKeyTimes_([0, 0.5, 1]);\n          anim.setDuration_(1.2);\n          anim.setRepeatCount_(1e9);\n          sp.layer().addAnimation_forKey_(anim, KEY);\n        }\n        const fade = cls(\"CAKeyframeAnimation\").animationWithKeyPath_(\"opacity\");\n        if (fade) {\n          fade.setValues_([0.4, 1, 0.4]);\n          fade.setKeyTimes_([0, 0.5, 1]);\n          fade.setDuration_(1.2);\n          fade.setRepeatCount_(1e9);\n          sp.layer().addAnimation_forKey_(fade, \"DiditClockSparkleFade\");\n        }\n      }\n      if (sp) {\n        const tf = tv.frame();\n        const size = num();\n        sp.setFont_(cls(\"UIFont\").systemFontOfSize_(size));\n        sp.setText_(String(pref(\"symbol\") || \"✨\"));\n        sp.setFrame_([Math.max(0, tf[2] - size * 0.4), -size * 0.5, size + 8, size + 10]);\n        sp.setHidden_(!on);\n      }\n    } catch (e) {}\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(2, apply);\n"
+}

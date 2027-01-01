@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.iconjiggle",
+  "name": "IconJiggle",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Makes an app icon jiggle when you tap it.",
+  "prefs": [
+    {
+      "key": "amount",
+      "title": "Jiggle amount",
+      "kind": "slider",
+      "default": 12,
+      "min": 3,
+      "max": 25,
+      "step": 1
+    }
+  ]
+}

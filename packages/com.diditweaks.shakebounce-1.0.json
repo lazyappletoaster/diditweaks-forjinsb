@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.shakebounce",
+ "name": "ShakeBounce",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Shake the device to make all app icons bounce.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "strength",
+   "title": "Bounce strength (%)",
+   "kind": "slider",
+   "default": 20,
+   "min": 5,
+   "max": 40,
+   "step": 5
+  }
+ ],
+ "script": "let on = true;\nlet last = 0;\nfunction strength() {\n  const v = Number(pref(\"strength\"));\n  return Math.max(5, Math.min(40, isFinite(v) ? v : 20)) / 100;\n}\nfunction bounce() {\n  const s = strength();\n  for (const icon of views(\"SBIconView\")) {\n    try {\n      const anim = cls(\"CAKeyframeAnimation\").animationWithKeyPath_(\"transform.scale\");\n      if (!anim) return;\n      anim.setValues_([1, 1 + s, 1 - s * 0.5, 1 + s * 0.3, 1]);\n      anim.setKeyTimes_([0, 0.25, 0.5, 0.75, 1]);\n      anim.setDuration_(0.55);\n      icon.layer().addAnimation_forKey_(anim, \"DiditShakeBounce\");\n    } catch (e) {}\n  }\n}\nhook(\"UIApplication\", \"motionEnded:withEvent:\", (self, orig, subtype, event) => {\n  orig(subtype, event);\n  if (!on || Number(subtype) !== 1) return;\n  const now = Date.now();\n  if (now - last < 600) return;\n  last = now;\n  try { bounce(); } catch (e) {}\n});\nonSwitch(s => { on = s; });\n"
+}

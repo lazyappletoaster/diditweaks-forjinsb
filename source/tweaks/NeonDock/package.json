@@ -1,0 +1,33 @@
+{
+  "id": "com.diditweaks.neondock",
+  "name": "NeonDock",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Adds a glowing neon border around the dock.",
+  "prefs": [
+    {
+      "key": "color",
+      "title": "Glow color",
+      "kind": "choice",
+      "default": "Blue",
+      "options": [
+        "Blue",
+        "Pink",
+        "Green",
+        "Purple",
+        "Orange",
+        "Cyan"
+      ]
+    },
+    {
+      "key": "thickness",
+      "title": "Border thickness",
+      "kind": "slider",
+      "default": 3,
+      "min": 1,
+      "max": 8,
+      "step": 1
+    }
+  ]
+}

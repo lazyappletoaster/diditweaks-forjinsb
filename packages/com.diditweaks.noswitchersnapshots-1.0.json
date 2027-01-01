@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.noswitchersnapshots",
+ "name": "NoSwitcherSnapshots",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Hides app preview pictures in the app switcher.",
+ "section": "Device Optimization",
+ "prefs": [],
+ "script": "let on = true;\nconst classes = [\"SBAppSwitcherSnapshotView\", \"SBAppSwitcherSnapshotViewContainer\", \"SBAppSwitcherSnapshotLockScreenView\"];\nfunction hideIn(root, depth) {\n  if (depth > 3) return;\n  for (const sub of root.subviews()) {\n    const n = String(sub.class());\n    if (/Snapshot|Preview/i.test(n)) {\n      try { sub.setHidden_(on); } catch (e) {}\n      continue;\n    }\n    hideIn(sub, depth + 1);\n  }\n}\nfunction apply() {\n  for (const c of classes) {\n    for (const v of views(c)) {\n      try { v.setHidden_(on); } catch (e) {}\n    }\n  }\n  for (const page of views(\"SBAppSwitcherPageView\")) hideIn(page, 0);\n}\napply();\nonSwitch(s => { on = s; apply(); });\nevery(1.5, () => { if (on) apply(); });\n"
+}

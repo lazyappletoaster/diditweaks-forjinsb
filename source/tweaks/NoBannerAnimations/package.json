@@ -1,0 +1,8 @@
+{
+  "id": "com.diditweaks.nobanneranimations",
+  "name": "NoBannerAnimations",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Device Optimization",
+  "description": "Makes notification banners appear without animation."
+}

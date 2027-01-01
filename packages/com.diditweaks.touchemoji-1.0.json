@@ -1,0 +1,26 @@
+{
+ "id": "com.diditweaks.touchemoji",
+ "name": "TouchEmoji",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Pops a random emoji where you tap the screen.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "text",
+   "title": "Emoji (space between)",
+   "kind": "text",
+   "default": "✨ 💖 🎉 ⭐ 🌈 🍀"
+  },
+  {
+   "key": "size",
+   "title": "Emoji size",
+   "kind": "slider",
+   "default": 26,
+   "min": 14,
+   "max": 48,
+   "step": 2
+  }
+ ],
+ "script": "let on = true;\nfunction num() {\n  const v = Number(pref(\"size\"));\n  return Math.max(14, Math.min(48, isFinite(v) ? v : 26));\n}\nfunction list() {\n  const s = String(pref(\"text\") || \"✨ 💖 🎉\");\n  const parts = s.split(/\\s+/).filter(Boolean);\n  return parts.length ? parts : [\"✨\"];\n}\nfunction spawn(win, x, y) {\n  try {\n    const emoji = list();\n    const s = num();\n    const label = cls(\"UILabel\").alloc().init();\n    label.setBackgroundColor_(cls(\"UIColor\").clearColor());\n    label.setUserInteractionEnabled_(false);\n    label.setTextAlignment_(1);\n    label.setText_(emoji[Math.floor(Math.random() * emoji.length)]);\n    label.setFont_(cls(\"UIFont\").systemFontOfSize_(s));\n    label.setFrame_([x - s / 2, y - s / 2, s + 10, s + 12]);\n    win.addSubview_(label);\n    const NSValue = cls(\"NSValue\");\n    const CAK = cls(\"CAKeyframeAnimation\");\n    if (NSValue && CAK) {\n      const scale = CAK.animationWithKeyPath_(\"transform.scale\");\n      scale.setValues_([0.2, 1.35, 1, 0.75]);\n      scale.setKeyTimes_([0, 0.4, 0.75, 1]);\n      scale.setDuration_(0.75);\n      label.layer().addAnimation_forKey_(scale, \"DiditTouchEmojiScale\");\n      const move = CAK.animationWithKeyPath_(\"transform.translation\");\n      move.setValues_([NSValue.valueWithCGPoint_([0, 0]), NSValue.valueWithCGPoint_([(Math.random() - 0.5) * 30, -60])]);\n      move.setKeyTimes_([0, 1]);\n      move.setDuration_(0.75);\n      label.layer().addAnimation_forKey_(move, \"DiditTouchEmojiMove\");\n    }\n    const fade = cls(\"CABasicAnimation\").animationWithKeyPath_(\"opacity\");\n    if (fade) {\n      fade.setFromValue_(1);\n      fade.setToValue_(0);\n      fade.setDuration_(0.75);\n      label.layer().addAnimation_forKey_(fade, \"DiditTouchEmojiFade\");\n    }\n    after(0.85, () => { try { label.layer().removeAllAnimations(); label.removeFromSuperview(); } catch (e) {} });\n  } catch (e) {}\n}\nhook(\"UIWindow\", \"sendEvent:\", (self, orig, event) => {\n  orig(event);\n  if (!on) return;\n  try {\n    const touches = event.allTouches();\n    if (!touches) return;\n    const list = touches.allObjects();\n    const count = Number(list.count());\n    for (let i = 0; i < count; i++) {\n      try {\n        const t = list.objectAtIndex_(i);\n        if (Number(t.phase()) !== 0) continue;\n        const p = t.locationInWindow();\n        if (p) spawn(self, p[0], p[1]);\n      } catch (e) {}\n    }\n  } catch (e) {}\n});\nonSwitch(s => { on = s; });\n"
+}

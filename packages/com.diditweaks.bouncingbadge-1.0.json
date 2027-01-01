@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.bouncingbadge",
+ "name": "BouncingBadge",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Makes notification badges gently pulse.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "amount",
+   "title": "Pulse size (%)",
+   "kind": "slider",
+   "default": 18,
+   "min": 5,
+   "max": 35,
+   "step": 5
+  }
+ ],
+ "script": "let on = true;\nconst KEY = \"DiditBadgePulse\";\nfunction num() {\n  const v = Number(pref(\"amount\"));\n  return Math.max(5, Math.min(35, isFinite(v) ? v : 18)) / 100;\n}\nfunction apply() {\n  for (const v of views(\"SBIconBadgeView\")) {\n    try {\n      const layer = v.layer();\n      if (!on) { layer.removeAnimationForKey_(KEY); continue; }\n      if (layer.animationForKey_(KEY)) continue;\n      const anim = cls(\"CABasicAnimation\").animationWithKeyPath_(\"transform.scale\");\n      if (!anim) return;\n      anim.setFromValue_(1);\n      anim.setToValue_(1 + num());\n      anim.setDuration_(0.65);\n      anim.setAutoreverses_(true);\n      anim.setRepeatCount_(1e9);\n      anim.setTimingFunction_(cls(\"CAMediaTimingFunction\").functionWithName_(\"easeInEaseOut\"));\n      layer.addAnimation_forKey_(anim, KEY);\n    } catch (e) {}\n  }\n}\napply();\nonPrefs(() => { if (on) apply(); });\nonSwitch(s => { on = s; apply(); });\nevery(2, apply);\n"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "com.diditweaks.cursortrail",
+  "name": "CursorTrail",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Leaves a small dot trail while you touch the screen.",
+  "prefs": [
+    {
+      "key": "size",
+      "title": "Dot size",
+      "kind": "slider",
+      "default": 9,
+      "min": 4,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "key": "color",
+      "title": "Dot color",
+      "kind": "choice",
+      "default": "White",
+      "options": [
+        "White",
+        "Blue",
+        "Pink",
+        "Yellow",
+        "Green"
+      ]
+    }
+  ]
+}

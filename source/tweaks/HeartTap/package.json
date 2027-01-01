@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.hearttap",
+  "name": "HeartTap",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Pops little hearts where you tap the screen.",
+  "prefs": [
+    {
+      "key": "size",
+      "title": "Heart size",
+      "kind": "slider",
+      "default": 28,
+      "min": 14,
+      "max": 50,
+      "step": 2
+    }
+  ]
+}

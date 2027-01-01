@@ -1,0 +1,8 @@
+{
+  "id": "com.diditweaks.lowpoweralways",
+  "name": "LowPowerAlways",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Device Optimization",
+  "description": "Keeps Low Power Mode on."
+}

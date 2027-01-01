@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.hearttap",
+ "name": "HeartTap",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Pops little hearts where you tap the screen.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "size",
+   "title": "Heart size",
+   "kind": "slider",
+   "default": 28,
+   "min": 14,
+   "max": 50,
+   "step": 2
+  }
+ ],
+ "script": "let on = true;\nfunction num() {\n  const v = Number(pref(\"size\"));\n  return Math.max(14, Math.min(50, isFinite(v) ? v : 28));\n}\nfunction spawn(win, x, y) {\n  const NSValue = cls(\"NSValue\");\n  const CAK = cls(\"CAKeyframeAnimation\");\n  if (!NSValue || !CAK) return;\n  const base = num();\n  for (let i = 0; i < 3; i++) {\n    try {\n      const s = base * (0.6 + Math.random() * 0.6);\n      const label = cls(\"UILabel\").alloc().init();\n      label.setBackgroundColor_(cls(\"UIColor\").clearColor());\n      label.setUserInteractionEnabled_(false);\n      label.setTextAlignment_(1);\n      label.setText_(i === 0 ? \"❤️\" : (i === 1 ? \"💕\" : \"💖\"));\n      label.setFont_(cls(\"UIFont\").systemFontOfSize_(s));\n      label.setFrame_([x + (Math.random() - 0.5) * 30 - s / 2, y, s + 10, s + 12]);\n      win.addSubview_(label);\n      const dx = (Math.random() - 0.5) * 50;\n      const move = CAK.animationWithKeyPath_(\"transform.translation\");\n      move.setValues_([NSValue.valueWithCGPoint_([0, 0]), NSValue.valueWithCGPoint_([dx, -60 - Math.random() * 40])]);\n      move.setKeyTimes_([0, 1]);\n      move.setDuration_(0.9);\n      label.layer().addAnimation_forKey_(move, \"DiditHeartMove\");\n      const scale = CAK.animationWithKeyPath_(\"transform.scale\");\n      scale.setValues_([0.3, 1.2, 1]);\n      scale.setKeyTimes_([0, 0.45, 1]);\n      scale.setDuration_(0.9);\n      label.layer().addAnimation_forKey_(scale, \"DiditHeartScale\");\n      const fade = cls(\"CABasicAnimation\").animationWithKeyPath_(\"opacity\");\n      if (fade) {\n        fade.setFromValue_(1);\n        fade.setToValue_(0);\n        fade.setDuration_(0.9);\n        label.layer().addAnimation_forKey_(fade, \"DiditHeartFade\");\n      }\n      after(1, () => { try { label.layer().removeAllAnimations(); label.removeFromSuperview(); } catch (e) {} });\n    } catch (e) {}\n  }\n}\nhook(\"UIWindow\", \"sendEvent:\", (self, orig, event) => {\n  orig(event);\n  if (!on) return;\n  try {\n    const touches = event.allTouches();\n    if (!touches) return;\n    const list = touches.allObjects();\n    const count = Number(list.count());\n    for (let i = 0; i < count; i++) {\n      try {\n        const t = list.objectAtIndex_(i);\n        if (Number(t.phase()) !== 0) continue;\n        const p = t.locationInWindow();\n        if (p) spawn(self, p[0], p[1]);\n      } catch (e) {}\n    }\n  } catch (e) {}\n});\nonSwitch(s => { on = s; });\n"
+}

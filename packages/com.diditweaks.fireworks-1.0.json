@@ -1,0 +1,31 @@
+{
+ "id": "com.diditweaks.fireworks",
+ "name": "Fireworks",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Shows small fireworks in the sky of the screen.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "bursts",
+   "title": "Number of bursts",
+   "kind": "slider",
+   "default": 5,
+   "min": 2,
+   "max": 8,
+   "step": 1
+  },
+  {
+   "key": "color",
+   "title": "Color style",
+   "kind": "choice",
+   "default": "Rainbow",
+   "options": [
+    "Rainbow",
+    "Warm",
+    "Cool"
+   ]
+  }
+ ],
+ "script": "let on = true;\nlet host = null;\nlet box = null;\nconst TAG = 3432447;\nconst styles = {\n  Rainbow: [[1, 0.3, 0.35], [1, 0.65, 0.2], [1, 0.95, 0.3], [0.3, 0.85, 0.45], [0.3, 0.65, 1], [0.75, 0.4, 1]],\n  Warm: [[1, 0.3, 0.2], [1, 0.55, 0.1], [1, 0.85, 0.3], [1, 0.45, 0.5]],\n  Cool: [[0.2, 0.65, 1], [0.3, 0.9, 0.95], [0.6, 0.5, 1], [0.4, 0.9, 0.55]],\n};\nfunction num(key, def, mn, mx) {\n  const v = Number(pref(key));\n  return Math.max(mn, Math.min(mx, isFinite(v) ? v : def));\n}\nfunction largestWindow() {\n  let best = null, area = 0;\n  for (const w of views(\"UIWindow\")) {\n    try {\n      if (w.isHidden()) continue;\n      const b = w.bounds();\n      const a = b[2] * b[3];\n      if (a > area) { area = a; best = w; }\n    } catch (e) {}\n  }\n  return best;\n}\nfunction clear() {\n  if (box) { try { box.removeFromSuperview(); } catch (e) {} }\n  box = null;\n  host = null;\n}\nfunction build() {\n  clear();\n  if (!on) return;\n  host = largestWindow();\n  if (!host) return;\n  let b;\n  try { b = host.bounds(); } catch (e) { host = null; return; }\n  const W = Math.max(1, b[2]);\n  const H = Math.max(1, b[3]);\n  const NSValue = cls(\"NSValue\");\n  const CAK = cls(\"CAKeyframeAnimation\");\n  if (!NSValue || !CAK) return;\n  try {\n    box = cls(\"UIView\").alloc().init();\n    box.setTag_(TAG);\n    box.setFrame_([0, 0, W, H]);\n    box.setUserInteractionEnabled_(false);\n    box.setBackgroundColor_(cls(\"UIColor\").clearColor());\n    host.addSubview_(box);\n  } catch (e) { box = null; host = null; return; }\n  const bursts = Math.round(num(\"bursts\", 5, 2, 8));\n  const palette = styles[pref(\"color\")] || styles.Rainbow;\n  for (let i = 0; i < bursts; i++) {\n    const cx = 40 + Math.random() * Math.max(1, W - 80);\n    const cy = 60 + Math.random() * Math.max(1, H * 0.55);\n    const duration = 3.2 + Math.random() * 2.2;\n    const offset = Math.random() * duration;\n    const dots = 10;\n    for (let k = 0; k < dots; k++) {\n      try {\n        const size = 4 + Math.random() * 3;\n        const dot = cls(\"UIView\").alloc().init();\n        dot.setFrame_([cx, cy, size, size]);\n        dot.setUserInteractionEnabled_(false);\n        const c = palette[Math.floor(Math.random() * palette.length)];\n        dot.setBackgroundColor_(cls(\"UIColor\").colorWithRed_green_blue_alpha_(c[0], c[1], c[2], 1));\n        dot.layer().setCornerRadius_(size / 2);\n        box.addSubview_(dot);\n        const ang = (Math.PI * 2 * k) / dots + Math.random() * 0.4;\n        const dist = 28 + Math.random() * 42;\n        const dx = Math.cos(ang) * dist;\n        const dy = Math.sin(ang) * dist + 12;\n        const move = CAK.animationWithKeyPath_(\"transform.translation\");\n        move.setValues_([NSValue.valueWithCGPoint_([0, 0]), NSValue.valueWithCGPoint_([0, 0]), NSValue.valueWithCGPoint_([dx, dy]), NSValue.valueWithCGPoint_([dx, dy])]);\n        move.setKeyTimes_([0, 0.1, 0.3, 1]);\n        move.setDuration_(duration);\n        move.setRepeatCount_(1e9);\n        move.setTimeOffset_(offset);\n        dot.layer().addAnimation_forKey_(move, \"DiditFireworkMove\");\n        const fade = CAK.animationWithKeyPath_(\"opacity\");\n        fade.setValues_([0, 0, 1, 1, 0, 0]);\n        fade.setKeyTimes_([0, 0.1, 0.14, 0.3, 0.34, 1]);\n        fade.setDuration_(duration);\n        fade.setRepeatCount_(1e9);\n        fade.setTimeOffset_(offset);\n        dot.layer().addAnimation_forKey_(fade, \"DiditFireworkFade\");\n      } catch (e) {}\n    }\n  }\n}\nfunction ensure() {\n  if (!on) return;\n  if (!box || !box.superview()) { build(); return; }\n  try {\n    const b = host && host.bounds ? host.bounds() : null;\n    const c = box.bounds();\n    if (!b || Math.abs(b[2] - c[2]) > 1 || Math.abs(b[3] - c[3]) > 1) build();\n  } catch (e) { build(); }\n}\nonPrefs(() => { if (on) build(); });\nonSwitch(s => { on = s; if (on) build(); else clear(); });\nbuild();\nevery(3, ensure);\n"
+}

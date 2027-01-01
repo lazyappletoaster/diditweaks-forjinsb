@@ -1,0 +1,25 @@
+{
+  "id": "com.diditweaks.touchemoji",
+  "name": "TouchEmoji",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Pops a random emoji where you tap the screen.",
+  "prefs": [
+    {
+      "key": "text",
+      "title": "Emoji (space between)",
+      "kind": "text",
+      "default": "✨ 💖 🎉 ⭐ 🌈 🍀"
+    },
+    {
+      "key": "size",
+      "title": "Emoji size",
+      "kind": "slider",
+      "default": 26,
+      "min": 14,
+      "max": 48,
+      "step": 2
+    }
+  ]
+}

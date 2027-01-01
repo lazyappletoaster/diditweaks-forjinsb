@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.jellydock",
+  "name": "JellyDock",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Makes the dock gently squish like jelly.",
+  "prefs": [
+    {
+      "key": "amount",
+      "title": "Squish (%)",
+      "kind": "slider",
+      "default": 3,
+      "min": 1,
+      "max": 8,
+      "step": 1
+    }
+  ]
+}

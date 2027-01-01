@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.noscrollbounce",
+ "name": "NoScrollBounce",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Stops scroll views from bouncing at the ends.",
+ "section": "Device Optimization",
+ "prefs": [],
+ "script": "let on = true;\nhook(\"UIScrollView\", \"setBounces:\", (self, orig, value) => orig(on ? false : value));\nhook(\"UIScrollView\", \"setAlwaysBounceVertical:\", (self, orig, value) => orig(on ? false : value));\nhook(\"UIScrollView\", \"setAlwaysBounceHorizontal:\", (self, orig, value) => orig(on ? false : value));\nfunction apply() {\n  if (!on) return;\n  for (const v of views(\"UIScrollView\")) {\n    try { v.setBounces_(false); } catch (e) {}\n  }\n}\napply();\nonSwitch(s => { on = s; if (on) apply(); });\nevery(3, apply);\n"
+}

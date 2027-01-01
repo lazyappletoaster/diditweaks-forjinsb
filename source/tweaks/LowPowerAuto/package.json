@@ -1,0 +1,25 @@
+{
+  "id": "com.diditweaks.lowpowerauto",
+  "name": "LowPowerAuto",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Device Optimization",
+  "description": "Turns on Low Power Mode when the battery gets low.",
+  "prefs": [
+    {
+      "key": "at",
+      "title": "Turn on at or below (%)",
+      "kind": "slider",
+      "default": 20,
+      "min": 5,
+      "max": 50,
+      "step": 5
+    },
+    {
+      "key": "chargingSkip",
+      "title": "Do not turn on while charging",
+      "kind": "switch",
+      "default": true
+    }
+  ]
+}

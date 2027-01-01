@@ -1,0 +1,8 @@
+{
+  "id": "com.diditweaks.noshadows",
+  "name": "NoShadows",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Device Optimization",
+  "description": "Turns off layer shadows to cut drawing work."
+}

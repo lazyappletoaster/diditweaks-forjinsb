@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.nohaptics",
+ "name": "NoHaptics",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Turns off haptic feedback to save a little battery.",
+ "section": "Device Optimization",
+ "prefs": [],
+ "script": "let on = true;\nhook(\"UIImpactFeedbackGenerator\", \"impactOccurred\", (self, orig) => {\n  if (on) return;\n  return orig();\n});\nhook(\"UIImpactFeedbackGenerator\", \"impactOccurredWithIntensity:\", (self, orig, intensity) => {\n  if (on) return;\n  return orig(intensity);\n});\nhook(\"UINotificationFeedbackGenerator\", \"notificationOccurred:\", (self, orig, type) => {\n  if (on) return;\n  return orig(type);\n});\nhook(\"UISelectionFeedbackGenerator\", \"selectionChanged\", (self, orig) => {\n  if (on) return;\n  return orig();\n});\nonSwitch(s => { on = s; });\n"
+}

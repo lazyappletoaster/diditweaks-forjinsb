@@ -1,0 +1,17 @@
+{
+ "id": "com.diditweaks.spinnerstatus",
+ "name": "SpinnerStatus",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Spins a small star next to the status bar clock.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "symbol",
+   "title": "Spin symbol",
+   "kind": "text",
+   "default": "✦"
+  }
+ ],
+ "script": "let on = true;\nconst TAG = 3432465;\nconst KEY = \"DiditSpinner\";\nfunction apply() {\n  for (const tv of views(\"UIStatusBarTimeItemView\")) {\n    try {\n      const parent = tv.superview();\n      if (!parent) continue;\n      let sp = null;\n      try { sp = parent.viewWithTag_(TAG); } catch (e) {}\n      if (!sp && on) {\n        sp = cls(\"UILabel\").alloc().init();\n        sp.setTag_(TAG);\n        sp.setUserInteractionEnabled_(false);\n        sp.setBackgroundColor_(cls(\"UIColor\").clearColor());\n        sp.setTextAlignment_(1);\n        sp.setTextColor_(cls(\"UIColor\").whiteColor());\n        sp.setFont_(cls(\"UIFont\").boldSystemFontOfSize_(13));\n        sp.setText_(String(pref(\"symbol\") || \"✦\"));\n        parent.addSubview_(sp);\n      }\n      if (sp) {\n        const tf = tv.frame();\n        sp.setFrame_([tf[0] + tf[2] + 3, tf[1] + (tf[3] - 18) / 2, 20, 18]);\n        sp.setHidden_(!on);\n        if (on && !sp.layer().animationForKey_(KEY)) {\n          const anim = cls(\"CABasicAnimation\").animationWithKeyPath_(\"transform.rotation.z\");\n          if (anim) {\n            anim.setFromValue_(0);\n            anim.setToValue_(Math.PI * 2);\n            anim.setDuration_(1.2);\n            anim.setRepeatCount_(1e9);\n            sp.layer().addAnimation_forKey_(anim, KEY);\n          }\n        }\n      }\n    } catch (e) {}\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(2, apply);\n"
+}

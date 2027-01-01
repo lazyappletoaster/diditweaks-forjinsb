@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.foldersparkle",
+ "name": "FolderSparkle",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Adds twinkling sparkles inside open folders.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "count",
+   "title": "Sparkles",
+   "kind": "slider",
+   "default": 5,
+   "min": 2,
+   "max": 10,
+   "step": 1
+  }
+ ],
+ "script": "let on = true;\nconst TAG = 3432473;\nfunction num() {\n  const v = Number(pref(\"count\"));\n  return Math.max(2, Math.min(10, isFinite(v) ? v : 5));\n}\nfunction clear() {\n  for (const folder of views(\"SBFolderView\")) {\n    try { const o = folder.viewWithTag_(TAG); if (o) o.removeFromSuperview(); } catch (e) {}\n  }\n}\nfunction build(folder) {\n  let box = null;\n  try { box = folder.viewWithTag_(TAG); } catch (e) {}\n  if (!box) {\n    box = cls(\"UIView\").alloc().init();\n    box.setTag_(TAG);\n    box.setUserInteractionEnabled_(false);\n    box.setBackgroundColor_(cls(\"UIColor\").clearColor());\n    box.setAutoresizingMask_(18);\n    folder.addSubview_(box);\n    const n = Math.round(num());\n    for (let i = 0; i < n; i++) {\n      try {\n        const size = 12 + Math.random() * 14;\n        const label = cls(\"UILabel\").alloc().init();\n        label.setBackgroundColor_(cls(\"UIColor\").clearColor());\n        label.setUserInteractionEnabled_(false);\n        label.setTextAlignment_(1);\n        label.setText_(i % 2 ? \"✨\" : \"✦\");\n        label.setFont_(cls(\"UIFont\").systemFontOfSize_(size));\n        label.setTextColor_(cls(\"UIColor\").colorWithRed_green_blue_alpha_(1, 0.95, 0.75, 0.95));\n        const b = folder.bounds();\n        label.setFrame_([40 + Math.random() * Math.max(1, b[2] - 100), 40 + Math.random() * Math.max(1, b[3] - 100), size + 8, size + 8]);\n        box.addSubview_(label);\n        const pulse = cls(\"CABasicAnimation\").animationWithKeyPath_(\"opacity\");\n        if (pulse) {\n          pulse.setFromValue_(0.15);\n          pulse.setToValue_(1);\n          pulse.setDuration_(0.9 + Math.random() * 1.2);\n          pulse.setAutoreverses_(true);\n          pulse.setRepeatCount_(1e9);\n          pulse.setTimeOffset_(Math.random() * 2);\n          label.layer().addAnimation_forKey_(pulse, \"DiditFolderSparkle\");\n        }\n      } catch (e) {}\n    }\n  }\n  try {\n    const b = folder.bounds();\n    box.setFrame_([0, 0, b[2], b[3]]);\n    box.setHidden_(false);\n  } catch (e) {}\n}\nfunction apply() {\n  if (!on) { clear(); return; }\n  for (const folder of views(\"SBFolderView\")) build(folder);\n}\napply();\nonPrefs(() => { clear(); if (on) apply(); });\nonSwitch(s => { on = s; apply(); });\nevery(2, apply);\n"
+}

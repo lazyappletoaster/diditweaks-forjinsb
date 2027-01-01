@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.novolumehud",
+ "name": "NoVolumeHUD",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Hides the normal volume pop-up. You can use Sonus Lite for a small pill.",
+ "section": "Mandatory",
+ "prefs": [],
+ "script": "let on = true;\nconst classes = [\"SBVolumeHUDView\", \"MPVolumeHUDView\", \"SBVolumeHUDViewControllerView\"];\nfor (const c of classes) {\n  hook(c, \"setAlpha:\", (self, orig, alpha) => orig(on ? 0 : alpha));\n  hook(c, \"setHidden:\", (self, orig, hidden) => orig(on ? 1 : hidden));\n}\nfunction apply() {\n  for (const c of classes) {\n    for (const v of views(c)) {\n      try {\n        v.setAlpha_(on ? 0 : 1);\n        v.setHidden_(on);\n      } catch (e) {}\n    }\n  }\n}\napply();\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

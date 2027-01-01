@@ -3,6 +3,16 @@
  "description": "Famous SpringBoard tweaks recreated as JavaScript tweaks for jinsb.",
  "packages": [
   {
+   "id": "com.diditweaks.alkalinelite",
+   "name": "AlkalineLite",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shows a battery bar and percent in the status bar.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.alkalinelite-1.0.json",
+   "sha256": "77a71e9fe2fe1794681f344a7f9ddb1ba44e7631951b3fe953704c20b66e0fa7"
+  },
+  {
    "id": "com.diditweaks.applibraryhide",
    "name": "AppLibraryHide",
    "version": "1.0",
@@ -23,6 +33,16 @@
    "sha256": "2829721a2f3441183591e5f84418a20f190402fedea81a4823eabde8d92933ab"
   },
   {
+   "id": "com.diditweaks.balloonrise",
+   "name": "BalloonRise",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Lets balloons float up the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.balloonrise-1.0.json",
+   "sha256": "0d0596f7aefeaff081c1af439342d3d1341cc2179f13a94ad48ce2cc21c2835d"
+  },
+  {
    "id": "com.diditweaks.bannerbounce",
    "name": "BannerBounce",
    "version": "1.1",
@@ -33,6 +53,16 @@
    "sha256": "30db93e1f802f1720966ebf45676a6aa1b7947785633df5292eba55c7cc08caf"
   },
   {
+   "id": "com.diditweaks.barrellite",
+   "name": "BarrelLite",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Adds a 3D cube or flip effect when you change home screen pages.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.barrellite-1.0.json",
+   "sha256": "7eefd46128faad3826822744dbbb0bcbd52ce489a6cc87eff55f2439bf3cc459"
+  },
+  {
    "id": "com.diditweaks.batterycolor",
    "name": "BatteryColor",
    "version": "1.0",
@@ -41,6 +71,16 @@
    "section": "Status Bar",
    "file": "packages/com.diditweaks.batterycolor-1.0.json",
    "sha256": "3182b23a2fef942659aa9bd0dcf413426e9973f71814975064388a4b70eff0ea"
+  },
+  {
+   "id": "com.diditweaks.batterydance",
+   "name": "BatteryDance",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes the status bar battery icon wiggle.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.batterydance-1.0.json",
+   "sha256": "2ae4a03f73950291570e3787066a5e9e55ebb5054a2ef508df804163e97afaaa"
   },
   {
    "id": "com.diditweaks.batteryemoji",
@@ -63,6 +103,16 @@
    "sha256": "a167e9d2535be5a1efc2bb4b075fcb604eeaa4abfc0ec511a7b0b367e14afaa0"
   },
   {
+   "id": "com.diditweaks.birdfly",
+   "name": "BirdFly",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Lets birds fly across the sky of the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.birdfly-1.0.json",
+   "sha256": "bf47f8bfb256836bfa39cdac5c12728cb2c9abf6c6578239a017edd41cfe08d4"
+  },
+  {
    "id": "com.diditweaks.blacklockwallpaper",
    "name": "BlackLockWallpaper",
    "version": "1.0",
@@ -73,6 +123,36 @@
    "sha256": "46c142e2ea94fffaa3861e37ee7c15d08b10cfc7a46fc55651e66d91572febf3"
   },
   {
+   "id": "com.diditweaks.blackwallpaper",
+   "name": "BlackWallpaper",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Turns the wallpaper black to save battery on OLED screens.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.blackwallpaper-1.0.json",
+   "sha256": "c23607bf82b191fe02ada523498e873761b75b35fb306ad39eff2b916626ed67"
+  },
+  {
+   "id": "com.diditweaks.boldtime",
+   "name": "BoldTime",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes the status bar clock bold.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.boldtime-1.0.json",
+   "sha256": "dd14592c1f3f5fea799807e6cb5c5a951e1ad964f01dc8f09e2376c10fef6ed9"
+  },
+  {
+   "id": "com.diditweaks.bouncingbadge",
+   "name": "BouncingBadge",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes notification badges gently pulse.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.bouncingbadge-1.0.json",
+   "sha256": "a4cf0a695d58ba6113d7170f1995181976e127845b7387d4ea857fe34f745709"
+  },
+  {
    "id": "com.diditweaks.boxy",
    "name": "Boxy",
    "version": "1.0",
@@ -81,6 +161,66 @@
    "section": "Home Screen",
    "file": "packages/com.diditweaks.boxy-1.0.json",
    "sha256": "1667a779da78161d5d16fdaa065669fc42c9c06e013eebb75320661a94539555"
+  },
+  {
+   "id": "com.diditweaks.breathingclock",
+   "name": "BreathingClock",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes the lock screen clock gently breathe in and out.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.breathingclock-1.0.json",
+   "sha256": "7e26320cda121ab0044cce5f9e24fdad8a43f3a35fdfae55abbacc5008c2cec6"
+  },
+  {
+   "id": "com.diditweaks.bubblerise",
+   "name": "BubbleRise",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Lets bubbles float up the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.bubblerise-1.0.json",
+   "sha256": "86a4c6f2aeaa818072e7f47db0177fbeba38684ca986420b07c7693ebb64089f"
+  },
+  {
+   "id": "com.diditweaks.butterflyfly",
+   "name": "ButterflyFly",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Lets butterflies flutter across the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.butterflyfly-1.0.json",
+   "sha256": "a57328c36bd0125376b315724a04935d700eef0475c7ec9a8ac7f0e8c1373c49"
+  },
+  {
+   "id": "com.diditweaks.ccbounce",
+   "name": "CCBounce",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes Control Center bounce in when you open it.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.ccbounce-1.0.json",
+   "sha256": "cc6962e559ed795efca0aee4e3982df8bbacf342858f1980d4f7b1548cdeb9a2"
+  },
+  {
+   "id": "com.diditweaks.cccleandots",
+   "name": "CCCleanDots",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the page dots in the Control Center.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.cccleandots-1.0.json",
+   "sha256": "18f97ff57ebcba749417b96fdc9798488fdf6ac89643a88271e23bfdce1b2876"
+  },
+  {
+   "id": "com.diditweaks.cchidelabels",
+   "name": "CCHideLabels",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the text labels in the Control Center.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.cchidelabels-1.0.json",
+   "sha256": "81417541fed25352aef9a02889ce19173be2f59f0fc2ced98541389e908bf01d"
   },
   {
    "id": "com.diditweaks.cctint",
@@ -103,6 +243,36 @@
    "sha256": "42681c3eaf653d3c914aedde4ae75ada7d9f0fc5716e1f442a6bc768cafa4183"
   },
   {
+   "id": "com.diditweaks.cacheclear",
+   "name": "CacheClear",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Clears app and web caches on a timer.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.cacheclear-1.0.json",
+   "sha256": "ee307e0c88b4b1c69ba551c76fa546135b2696a0b51f9e7ca067367e3f95d3f8"
+  },
+  {
+   "id": "com.diditweaks.catwalk",
+   "name": "CatWalk",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Lets a cat walk along the top of the dock.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.catwalk-1.0.json",
+   "sha256": "53f3a16e6f729e2dc81c80c7ead1671903d916cd51a13bdd5e9af744e70cfc69"
+  },
+  {
+   "id": "com.diditweaks.chargelimit",
+   "name": "ChargeLimit",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shows a reminder to unplug the charger at a set battery level.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.chargelimit-1.0.json",
+   "sha256": "828ad3deba41ddda9a71193106d24550c191248be9d385cacc95e65a20175d48"
+  },
+  {
    "id": "com.diditweaks.chargingbolt",
    "name": "ChargingBolt",
    "version": "1.1",
@@ -111,6 +281,16 @@
    "section": "Fun",
    "file": "packages/com.diditweaks.chargingbolt-1.1.json",
    "sha256": "6d0444842fe4cbb2c2200edad038bec1b8a019c6fe33715ee1bd5b75d03448ca"
+  },
+  {
+   "id": "com.diditweaks.chargingsparkle",
+   "name": "ChargingSparkle",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shows little sparkles around the battery icon while charging.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.chargingsparkle-1.0.json",
+   "sha256": "d56c56eecaa34660bafafb34f4732370fa3ea5af8b3c1ce8d4c30890bc7e24b0"
   },
   {
    "id": "com.diditweaks.cleanstatusbar",
@@ -143,6 +323,16 @@
    "sha256": "0854957bd5da88c4dac2cc481153c6d98e34128d291e53e71dfaef5622197604"
   },
   {
+   "id": "com.diditweaks.clearncbackground",
+   "name": "ClearNCBackground",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Removes or fades the Notification Center background.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.clearncbackground-1.0.json",
+   "sha256": "446406f7f61e82486176d43a2258fd3125f53d7c8d1b9f375242830b756496f7"
+  },
+  {
    "id": "com.diditweaks.clearswitcherbackground",
    "name": "ClearSwitcherBackground",
    "version": "1.0",
@@ -151,6 +341,46 @@
    "section": "App Switcher",
    "file": "packages/com.diditweaks.clearswitcherbackground-1.0.json",
    "sha256": "c7feeaa3f1b67c94d94307e154bff44e13bc23dc5d3abfe527a4de0b41d4f44f"
+  },
+  {
+   "id": "com.diditweaks.clockbounce",
+   "name": "ClockBounce",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes the status bar clock bounce a little when the time changes.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.clockbounce-1.0.json",
+   "sha256": "ae30022c4eb7f4707a4dfb8f33765c8ce23901fcd28d5515f37fbad11b38dbe7"
+  },
+  {
+   "id": "com.diditweaks.clockseconds",
+   "name": "ClockSeconds",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shows seconds in the status bar clock.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.clockseconds-1.0.json",
+   "sha256": "ac75a3210bf7789b1e1b576b589439d4005f003e1b486a246796304854ea9ac2"
+  },
+  {
+   "id": "com.diditweaks.clocksparkle",
+   "name": "ClockSparkle",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Adds a twinkling sparkle on the status bar clock.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.clocksparkle-1.0.json",
+   "sha256": "b423ace961dfd4009853a7a3610490099f0c845d27d446f4a87a5ca0bca2f290"
+  },
+  {
+   "id": "com.diditweaks.clouddrift",
+   "name": "CloudDrift",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Lets soft clouds drift slowly across the top of the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.clouddrift-1.0.json",
+   "sha256": "fefba5a4b22ba6affd17a6fe2470122b3296d2b8e81529b869f1f8dcf9d100a4"
   },
   {
    "id": "com.diditweaks.colorbadges",
@@ -193,6 +423,36 @@
    "sha256": "678c82fca93bacdb656004ef1cab98e009cf455b146cd56ca88cd0eb07e39d1b"
   },
   {
+   "id": "com.diditweaks.colorlockclock",
+   "name": "ColorLockClock",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Colors the time and date on the lock screen.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.colorlockclock-1.0.json",
+   "sha256": "05150e694b9d22faf5ed16ec0c7d9b8cac96fedcbcc811d0196d808b29725a5f"
+  },
+  {
+   "id": "com.diditweaks.colortime",
+   "name": "ColorTime",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Colors the status bar clock text.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.colortime-1.0.json",
+   "sha256": "3951ce0421e01a5aee7c4f4f33fe2ac63c2ef23ca1b7156bdd7a529d98cfeb82"
+  },
+  {
+   "id": "com.diditweaks.confettitap",
+   "name": "ConfettiTap",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shoots a small burst of confetti when you tap the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.confettitap-1.0.json",
+   "sha256": "c1697f49dbe4f9ec79972c85e547856c586ad760f1bf0fe6ad0d36521e1eedc7"
+  },
+  {
    "id": "com.diditweaks.coverflow",
    "name": "CoverFlow",
    "version": "1.1",
@@ -201,6 +461,36 @@
    "section": "Fun",
    "file": "packages/com.diditweaks.coverflow-1.1.json",
    "sha256": "fe22663fd0ebd43521012636a5c38111cbba8fe603ab9528d98b72fa086aeeec"
+  },
+  {
+   "id": "com.diditweaks.cursortrail",
+   "name": "CursorTrail",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Leaves a small dot trail while you touch the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.cursortrail-1.0.json",
+   "sha256": "0afcfabaabfe2cd718238d84728046e78d6c416dc5d066cdc9aa73ac8a907b24"
+  },
+  {
+   "id": "com.diditweaks.dim",
+   "name": "Dim",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Adds a dark layer over the screen to dim it more than normal.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.dim-1.0.json",
+   "sha256": "ef06fd91bea69a69f4e765f2a5056645ed604b1e0a7704462a67c480d17f095e"
+  },
+  {
+   "id": "com.diditweaks.discolights",
+   "name": "DiscoLights",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Adds soft colored lights that pulse at the edges of the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.discolights-1.0.json",
+   "sha256": "3fcf58019b67f54d822b83657d64d828ec640711cba90bebdeeb34bcadd4e459"
   },
   {
    "id": "com.diditweaks.dockbounce",
@@ -213,6 +503,26 @@
    "sha256": "7080dac5b65dfde504fc980f2852b8cf56b3abf6f18c6936ba340ea7bd71f508"
   },
   {
+   "id": "com.diditweaks.dockshadow",
+   "name": "DockShadow",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Adds a soft shadow behind the dock.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.dockshadow-1.0.json",
+   "sha256": "2cc4efc8298accdfaa4d1b286d5c669cf3f6ff1ef54a784080e399006c8f96b4"
+  },
+  {
+   "id": "com.diditweaks.dockwave",
+   "name": "DockWave",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes dock icons bob in a wave.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.dockwave-1.0.json",
+   "sha256": "86b24e2527fe1820438daf4e1b706f9e1eac5cc812a90e241448fd16d4397064"
+  },
+  {
    "id": "com.diditweaks.emojiclock",
    "name": "EmojiClock",
    "version": "1.0",
@@ -221,6 +531,16 @@
    "section": "Fun",
    "file": "packages/com.diditweaks.emojiclock-1.0.json",
    "sha256": "4b121974fdf93c80c73ada8c3f63dcc7f3b5ee6272d699e890b9e7e9adb3357e"
+  },
+  {
+   "id": "com.diditweaks.emojirain",
+   "name": "EmojiRain",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Lets emoji fall from the top of the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.emojirain-1.0.json",
+   "sha256": "b8df551d50f378ba89cb875339d387666bda79248c632d6535f2a72b611103ff"
   },
   {
    "id": "com.diditweaks.fastanimations",
@@ -233,6 +553,36 @@
    "sha256": "fa81ad04a41a586a20687a2b4d2c779ac44ec7d20e92e63c7b9444d8998adf2a"
   },
   {
+   "id": "com.diditweaks.fireworks",
+   "name": "Fireworks",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shows small fireworks in the sky of the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.fireworks-1.0.json",
+   "sha256": "c6cfeb59776b6004d573745865b0eec21796b2a7f24437bf46e6b77687b81ccd"
+  },
+  {
+   "id": "com.diditweaks.fishswim",
+   "name": "FishSwim",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Lets little fish swim across the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.fishswim-1.0.json",
+   "sha256": "02416393ee77dc1d00ee6f38e24df54e80b64fef7881b1cc6b5956a6adff6d5f"
+  },
+  {
+   "id": "com.diditweaks.fluxlite",
+   "name": "FluxLite",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Adds a warm orange tint to the screen. Good at night.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.fluxlite-1.0.json",
+   "sha256": "31036772a0b6436f9befe639e09ab8cf4be023dc339d30655ab6466c9825fab0"
+  },
+  {
    "id": "com.diditweaks.folderenhancer",
    "name": "FolderEnhancer",
    "version": "1.0",
@@ -241,6 +591,36 @@
    "section": "Home Screen",
    "file": "packages/com.diditweaks.folderenhancer-1.0.json",
    "sha256": "6a7edd27b9a0968ae7cdd03f1f349fda2e1eee9d6cc69b13e7cd19e04d2f21e8"
+  },
+  {
+   "id": "com.diditweaks.foldersparkle",
+   "name": "FolderSparkle",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Adds twinkling sparkles inside open folders.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.foldersparkle-1.0.json",
+   "sha256": "40853ad5a58d26d96abb117b8139a323bdae00cd264b5dfc98299558cfe30708"
+  },
+  {
+   "id": "com.diditweaks.fullchargealert",
+   "name": "FullChargeAlert",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shows a note when the battery is full so you can unplug it.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.fullchargealert-1.0.json",
+   "sha256": "22524a232bef75b0601e3fc4c1e829932b7c54103f3be9bed7530809e0279fba"
+  },
+  {
+   "id": "com.diditweaks.ghostfloat",
+   "name": "GhostFloat",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Lets a friendly ghost float across the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.ghostfloat-1.0.json",
+   "sha256": "4d502d9933c6ee86d9fece8aaa57ce36622ce8da6ff5bb7988da3532c89850b8"
   },
   {
    "id": "com.diditweaks.graviboardlite",
@@ -263,6 +643,16 @@
    "sha256": "cbdc378579823bbcb0e8071a6951dcf0f2af90beb11bc6a207092e48123b01e8"
   },
   {
+   "id": "com.diditweaks.growicons",
+   "name": "GrowIcons",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes home screen icons a little bigger.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.growicons-1.0.json",
+   "sha256": "270ad9c4e36a9b89c283e49d204904829295c52751558f55acf39e173a7e5af4"
+  },
+  {
    "id": "com.diditweaks.hapticionics",
    "name": "HapticIcons",
    "version": "1.0",
@@ -271,6 +661,46 @@
    "section": "Fun",
    "file": "packages/com.diditweaks.hapticionics-1.0.json",
    "sha256": "6aa382b3e54434a5c9a1c188cb6abdd6a254ee981887f6f75780301553f54aff"
+  },
+  {
+   "id": "com.diditweaks.heartfloat",
+   "name": "HeartFloat",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Lets hearts float up the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.heartfloat-1.0.json",
+   "sha256": "088ab009e6d042c10417308f294af08895a83b6c41fdbfc780e011059b964ee2"
+  },
+  {
+   "id": "com.diditweaks.hearttap",
+   "name": "HeartTap",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Pops little hearts where you tap the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.hearttap-1.0.json",
+   "sha256": "6ae9105d57cf5d89070522dd0b58e68fe59986bebf7540a053b57c2a627a6962"
+  },
+  {
+   "id": "com.diditweaks.hideairplaneicon",
+   "name": "HideAirplaneIcon",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the airplane mode symbol in the status bar.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.hideairplaneicon-1.0.json",
+   "sha256": "1496d366d33a5f2aab5b279487a7506131caecafcf412b3faff1906282f01fad"
+  },
+  {
+   "id": "com.diditweaks.hidealarmicon",
+   "name": "HideAlarmIcon",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the alarm clock symbol in the status bar.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.hidealarmicon-1.0.json",
+   "sha256": "928bf463bfa060817b8f6ac72beacc3d18af61ca6af62d649bc9d0b7c6cf3a08"
   },
   {
    "id": "com.diditweaks.hidebadges",
@@ -293,6 +723,16 @@
    "sha256": "0d78cb357b201924ac2964a944761abadb13e9ee80ce0b4a0d85865d10a75a2c"
   },
   {
+   "id": "com.diditweaks.hidebluetoothicon",
+   "name": "HideBluetoothIcon",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the Bluetooth symbol in the status bar.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.hidebluetoothicon-1.0.json",
+   "sha256": "f119ecf542e20bd2fc9f2b9563bc0adb3077925a9c8aaee2bdd8c8622829130c"
+  },
+  {
    "id": "com.diditweaks.hidecarrier",
    "name": "HideCarrier",
    "version": "1.0",
@@ -311,6 +751,16 @@
    "section": "Home Screen",
    "file": "packages/com.diditweaks.hidehomebar-1.0.json",
    "sha256": "3e9617ace01634690013b57b2aa60bf387042f64ad8bd4b05e093e459e5e3cd4"
+  },
+  {
+   "id": "com.diditweaks.hidelocationicon",
+   "name": "HideLocationIcon",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the location arrow in the status bar.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.hidelocationicon-1.0.json",
+   "sha256": "8dc0021f4ab8339095cb4d21cd0876be93bba974bd194dfb86e0417db7217a22"
   },
   {
    "id": "com.diditweaks.hidelockclock",
@@ -333,6 +783,26 @@
    "sha256": "06b277f432a1a6b38c314e431d75468fda262ce5304757f0160628c414692067"
   },
   {
+   "id": "com.diditweaks.hidelockstatusbar",
+   "name": "HideLockStatusBar",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the status bar only on the lock screen.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.hidelockstatusbar-1.0.json",
+   "sha256": "11492dec0cc580ac33dd44dffd57652c41642dbe6f02f9a5f5e087929cabe74b"
+  },
+  {
+   "id": "com.diditweaks.hiderotationlockicon",
+   "name": "HideRotationLockIcon",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the orientation lock symbol in the status bar.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.hiderotationlockicon-1.0.json",
+   "sha256": "d57bfadce8559c9ac311bf8c7c9ecef51423aaf41b72ee77e45d3c58a3300417"
+  },
+  {
    "id": "com.diditweaks.hidesearchpill",
    "name": "HideSearchPill",
    "version": "1.0",
@@ -341,6 +811,16 @@
    "section": "Home Screen",
    "file": "packages/com.diditweaks.hidesearchpill-1.0.json",
    "sha256": "4580113865477db4fa8bebd874b1f3d8fec2fec89de06d64633bdea828108af7"
+  },
+  {
+   "id": "com.diditweaks.hidesignalbars",
+   "name": "HideSignalBars",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the cell signal bars in the status bar.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.hidesignalbars-1.0.json",
+   "sha256": "2e11bd6eecb52978ef1bee57ba05bd052ae8e84cda1f209a3de1f5920630c369"
   },
   {
    "id": "com.diditweaks.hidetime",
@@ -353,6 +833,26 @@
    "sha256": "c754c7285bc66b42e488e9aa521f2204632c111b4f89bf100d910b7b90a16aab"
   },
   {
+   "id": "com.diditweaks.hidevpnicon",
+   "name": "HideVPNIcon",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the VPN symbol in the status bar.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.hidevpnicon-1.0.json",
+   "sha256": "6f56e3dba491013f17417235369baf641d7b917c77fd4df4fe8a38ac2ce1b930"
+  },
+  {
+   "id": "com.diditweaks.hidewifiicon",
+   "name": "HideWiFiIcon",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the Wi-Fi symbol in the status bar.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.hidewifiicon-1.0.json",
+   "sha256": "30a557fdd21a19aa1157e9cad9f6e5320c4b8c462bc6682c857cbb81bd789a36"
+  },
+  {
    "id": "com.diditweaks.iconbounce",
    "name": "IconBounce",
    "version": "1.1",
@@ -363,6 +863,16 @@
    "sha256": "273fb40ad881065af1f35660a7b17f3acdade31a6e0f955709910d62eb3ccd7d"
   },
   {
+   "id": "com.diditweaks.iconjiggle",
+   "name": "IconJiggle",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes an app icon jiggle when you tap it.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.iconjiggle-1.0.json",
+   "sha256": "e62dd7d8e9c6056ae6bed5c7a9969cd81e30108da0b57af18b85b2ce229c252b"
+  },
+  {
    "id": "com.diditweaks.iconrenamer",
    "name": "IconRenamer",
    "version": "1.0",
@@ -371,6 +881,26 @@
    "section": "Home Screen",
    "file": "packages/com.diditweaks.iconrenamer-1.0.json",
    "sha256": "67db24cebcd49fbbc170850848ff91e6e36fc1b3f340ae24acc67553268d6022"
+  },
+  {
+   "id": "com.diditweaks.icontwinkle",
+   "name": "IconTwinkle",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes app icons shine softly with a slow twinkle.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.icontwinkle-1.0.json",
+   "sha256": "7c8fd14a3bed6954534256a468411061f9383ad4acc5f9dbd8a498e8e50b70e4"
+  },
+  {
+   "id": "com.diditweaks.iconwave",
+   "name": "IconWave",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes home screen icons move in a gentle wave.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.iconwave-1.0.json",
+   "sha256": "96a4a34f3c4433aae570870ac4260a3ad0dafd835d18f7866ab48705d2c79ca7"
   },
   {
    "id": "com.diditweaks.iconoclasm",
@@ -403,6 +933,76 @@
    "sha256": "a27f4a8f9550cec920d373827ee5879ef813d19d99c97e0044a618b539dd4d3a"
   },
   {
+   "id": "com.diditweaks.insomnialite",
+   "name": "InsomniaLite",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Keeps the screen awake. You can limit it to charging only.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.insomnialite-1.0.json",
+   "sha256": "7ddea808e097658095736f07f02d9c0c1f817b4f9cad52fc44329cb78a297cc9"
+  },
+  {
+   "id": "com.diditweaks.instantanimation",
+   "name": "InstantAnimations",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes most SpringBoard animations instant.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.instantanimation-1.0.json",
+   "sha256": "9c3853a18a63ad13e2e81cfd9901485790ad0cd5cec52efd2b8f678814d88630"
+  },
+  {
+   "id": "com.diditweaks.jellydock",
+   "name": "JellyDock",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes the dock gently squish like jelly.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.jellydock-1.0.json",
+   "sha256": "52c7e6a01cfa47665e666e1d47701c38d6215a1c62620d48d14619425fff7737"
+  },
+  {
+   "id": "com.diditweaks.leaffall",
+   "name": "LeafFall",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Lets autumn leaves fall over the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.leaffall-1.0.json",
+   "sha256": "b4720660d8fa4e717d376d6a31e6946e65c2a4971890471a4bbc5998aa7a693b"
+  },
+  {
+   "id": "com.diditweaks.lockbattery",
+   "name": "LockBattery",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shows the battery percent on the lock screen.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.lockbattery-1.0.json",
+   "sha256": "28c310d042b2510a5a0411d8c5f99140431f76833f43149c57afa178589386e4"
+  },
+  {
+   "id": "com.diditweaks.lockconfetti",
+   "name": "LockConfetti",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shoots confetti when you unlock the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.lockconfetti-1.0.json",
+   "sha256": "3a23ab2b49f62cb426a97e44b19134e6581ac613429d6b043c61620946a1acdd"
+  },
+  {
+   "id": "com.diditweaks.lockemoji",
+   "name": "LockEmoji",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shows a bouncing emoji on the lock screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.lockemoji-1.0.json",
+   "sha256": "87de6be6eca2a3aaf59186a47ebd02735221a680c9baa5c2215c4c2f05a77450"
+  },
+  {
    "id": "com.diditweaks.lockglyphlite",
    "name": "LockGlyphLite",
    "version": "1.1",
@@ -423,6 +1023,136 @@
    "sha256": "301b3f742cd41503d2bea3e99dbf7ab34e935c71271adf7f15128dff092f08d0"
   },
   {
+   "id": "com.diditweaks.lowbrightness",
+   "name": "LowBrightness",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Caps the screen brightness to save battery.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.lowbrightness-1.0.json",
+   "sha256": "dbfad757f77841c2a81e3d4642dbda7a255a68c799474bdea5b133dd1e0cc3cb"
+  },
+  {
+   "id": "com.diditweaks.lowpoweralways",
+   "name": "LowPowerAlways",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Keeps Low Power Mode on.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.lowpoweralways-1.0.json",
+   "sha256": "56c9dc5f472f5fdb867dc8d109e019e8a6a37ae32e09ef848497b868013cd482"
+  },
+  {
+   "id": "com.diditweaks.lowpowerauto",
+   "name": "LowPowerAuto",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Turns on Low Power Mode when the battery gets low.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.lowpowerauto-1.0.json",
+   "sha256": "4549b96bf92df650dea952fcde70e1cda2a34d18201acab00b6cf2847f72e8b1"
+  },
+  {
+   "id": "com.diditweaks.lowpoweronlock",
+   "name": "LowPowerOnLock",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Turns on Low Power Mode while the screen is locked.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.lowpoweronlock-1.0.json",
+   "sha256": "36178dd06ec75cf177aebdd87c883dce3611833775d184e6eebf5ecc04be8acf"
+  },
+  {
+   "id": "com.diditweaks.lowstoragealert",
+   "name": "LowStorageAlert",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shows a note when free storage gets low.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.lowstoragealert-1.0.json",
+   "sha256": "555edb5c41e6e30f1589f76f18a25589e0e02c831c6d66e502c14df348c8b09d"
+  },
+  {
+   "id": "com.diditweaks.matrixrain",
+   "name": "MatrixRain",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Lets green code characters rain down the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.matrixrain-1.0.json",
+   "sha256": "cf11709809a5b12ab573f43c6833e267ccb9ebe5965d9725d7b14bfb7e8164e3"
+  },
+  {
+   "id": "com.diditweaks.memoryclean",
+   "name": "MemoryClean",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Sends a memory warning and clears URL caches every 2 minutes.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.memoryclean-1.0.json",
+   "sha256": "8e6cf29f417e56e3ad30eb1b9bf3443a26a06d78000410be1483db9baf9e73f1"
+  },
+  {
+   "id": "com.diditweaks.neondock",
+   "name": "NeonDock",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Adds a glowing neon border around the dock.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.neondock-1.0.json",
+   "sha256": "f94d1496bb39e4bb0bfc7f5a093fdf15b2af7e615b340b6e809a00919261e380"
+  },
+  {
+   "id": "com.diditweaks.neonedge",
+   "name": "NeonEdge",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Adds a pulsing neon glow around the screen edges.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.neonedge-1.0.json",
+   "sha256": "493fe658d6848a16de148681fe62288e9c78393a39b9d316ec6d584a3890b028"
+  },
+  {
+   "id": "com.diditweaks.nightdim",
+   "name": "NightDim",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Adds a dark layer at night to lower brightness and save battery.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.nightdim-1.0.json",
+   "sha256": "25aea2cd6e7a12290eeba5ea8f998ff885ffeac3559805bf785c1de146e016bf"
+  },
+  {
+   "id": "com.diditweaks.noalertanimations",
+   "name": "NoAlertAnimations",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes alert dialogs appear without animation.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.noalertanimations-1.0.json",
+   "sha256": "5744ea220d3c8b2424e2b4936b37ecb2668b7caa30b77fd8d7fc54cb441a49e8"
+  },
+  {
+   "id": "com.diditweaks.nobanneranimations",
+   "name": "NoBannerAnimations",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes notification banners appear without animation.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.nobanneranimations-1.0.json",
+   "sha256": "7570708035107fc2d92c21d1c29da09f33c5f4d6c9d5d7d1cd63dcccd9a92d81"
+  },
+  {
+   "id": "com.diditweaks.nobanners",
+   "name": "NoBanners",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides notification banners while they come in.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.nobanners-1.0.json",
+   "sha256": "8d6d48b4f8b46923e87fdec0faed479e0bf84f42e6f81b833baa5b7d16b45154"
+  },
+  {
    "id": "com.diditweaks.noblur",
    "name": "NoBlur",
    "version": "1.0",
@@ -433,6 +1163,26 @@
    "sha256": "d5450918bd2c3978a2b6eef44e69c187e0fb9073d1e7567be43e4a4fc9c04848"
   },
   {
+   "id": "com.diditweaks.nocharginganimation",
+   "name": "NoChargingAnimation",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the charging bolt animation in the status bar battery.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.nocharginganimation-1.0.json",
+   "sha256": "534abb749db71e664e5561425d804e5285744f53b214846dfd308459fdfb2506"
+  },
+  {
+   "id": "com.diditweaks.nocorners",
+   "name": "NoCorners",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Turns off layer corner rounding to cut drawing work.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.nocorners-1.0.json",
+   "sha256": "34fbebc0d6e6c4ce780f6f2a0f4c5b4442212481a8396bc025b62d314889240e"
+  },
+  {
    "id": "com.diditweaks.nodock",
    "name": "NoDock",
    "version": "1.0",
@@ -441,6 +1191,56 @@
    "section": "Home Screen",
    "file": "packages/com.diditweaks.nodock-1.0.json",
    "sha256": "99e90f10c6a823c64b0bd7bb22a13a2cdad6667a2de1e9a0ce4a813c1ff04b08"
+  },
+  {
+   "id": "com.diditweaks.nodockdots",
+   "name": "NoDockDots",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the page dots in the dock.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.nodockdots-1.0.json",
+   "sha256": "b7544d9797f9dba2f5780cd58044461a72a24780891c7712ac7bc77ffdffd113"
+  },
+  {
+   "id": "com.diditweaks.nofolderanimations",
+   "name": "NoFolderAnimations",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes folder open and close animations instant.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.nofolderanimations-1.0.json",
+   "sha256": "470818f306c8d4115dd7cf00a4ca9fefd05f52f384943a0725446d3f21f89263"
+  },
+  {
+   "id": "com.diditweaks.nofolderdots",
+   "name": "NoFolderDots",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the page dots in folders.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.nofolderdots-1.0.json",
+   "sha256": "bf4d4a39f048686dca50726576604a7e09477cb87756bd911cf268ee711defa1"
+  },
+  {
+   "id": "com.diditweaks.nohaptics",
+   "name": "NoHaptics",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Turns off haptic feedback to save a little battery.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.nohaptics-1.0.json",
+   "sha256": "6c121651d404b4f2ff1623471ee42c6455a62729e1e72752ae0607eea0cb9ebc"
+  },
+  {
+   "id": "com.diditweaks.noiconanimations",
+   "name": "NoIconAnimations",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes home screen icon animations instant.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.noiconanimations-1.0.json",
+   "sha256": "59d8e4dcaf508b0b0c65c4ebf3b8b158735e66c59301f34dc79a3a99d7932d5c"
   },
   {
    "id": "com.diditweaks.noiconlabels",
@@ -473,6 +1273,16 @@
    "sha256": "0381688cd0d9dfd7b853eee1b8bee9d5d758a418a573f5ae797f93ef9d401ce2"
   },
   {
+   "id": "com.diditweaks.nolockanimations",
+   "name": "NoLockAnimations",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes lock screen animations instant.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.nolockanimations-1.0.json",
+   "sha256": "c8e5ae1fcc749a4b2b54773bc2517f72dda3bf1f0985dbaa85ffe89903237975"
+  },
+  {
    "id": "com.diditweaks.nolockcamera",
    "name": "NoLockCamera",
    "version": "1.0",
@@ -483,6 +1293,36 @@
    "sha256": "eb2d489206d9db1dc00084f2d635fdbd6490ea6e051dea1ffdeba65e4295ef51"
   },
   {
+   "id": "com.diditweaks.nolockdots",
+   "name": "NoLockDots",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides page dots on the lock screen.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.nolockdots-1.0.json",
+   "sha256": "bebd93428a66c4e291bee3ec5b62fd53501fb9b17be07af89cf205488b370498"
+  },
+  {
+   "id": "com.diditweaks.nolockmedia",
+   "name": "NoLockMedia",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the media player on the lock screen.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.nolockmedia-1.0.json",
+   "sha256": "e5686c1f34a6c0a306c25e31384c56e60b2c6c5d92432ae6676912fbc0b3ede3"
+  },
+  {
+   "id": "com.diditweaks.nolocknotifications",
+   "name": "NoLockNotifications",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides notifications on the lock screen. They come back when you unlock.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.nolocknotifications-1.0.json",
+   "sha256": "196c8c7e21541ffd3d3afdbd77c6b2487c275dbf2870e18ef45d68f7ce10e47f"
+  },
+  {
    "id": "com.diditweaks.nolowbatteryalert",
    "name": "NoLowBatteryAlert",
    "version": "1.0",
@@ -491,6 +1331,26 @@
    "section": "System",
    "file": "packages/com.diditweaks.nolowbatteryalert-1.0.json",
    "sha256": "f379a621978075f4588e55f6dd333681b41edb1f56b6c87cb1376a4049e4650b"
+  },
+  {
+   "id": "com.diditweaks.noparticles",
+   "name": "NoParticles",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Stops new particle effects to save graphics work.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.noparticles-1.0.json",
+   "sha256": "dea559e161a78d16bbc2b8e55c49502081e6f282a194e4560f9469815dc71f2e"
+  },
+  {
+   "id": "com.diditweaks.nopasscodeanimations",
+   "name": "NoPasscodeAnimations",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes passcode screen animations instant.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.nopasscodeanimations-1.0.json",
+   "sha256": "f62b30bf934afd12a1827af9cd1057d13ec20ec4c0efc42b30fc0d290851d8c5"
   },
   {
    "id": "com.diditweaks.nopasscodedots",
@@ -513,6 +1373,46 @@
    "sha256": "dd9938e63189067e1763859a5da8b63ed58a7d312f1ae7b923c05533f288177e"
   },
   {
+   "id": "com.diditweaks.noscrollbounce",
+   "name": "NoScrollBounce",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Stops scroll views from bouncing at the ends.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.noscrollbounce-1.0.json",
+   "sha256": "1dedf56a5bd2647f644d441b686ab2a6fc0f426c3cb7f95a89764ef8a24fca47"
+  },
+  {
+   "id": "com.diditweaks.noscrollindicators",
+   "name": "NoScrollIndicators",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides scroll bars in scroll views.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.noscrollindicators-1.0.json",
+   "sha256": "8e5e5b173e9af1d39d35c89261e47964264c227af6b26e68e59592d1deb639fe"
+  },
+  {
+   "id": "com.diditweaks.noshadows",
+   "name": "NoShadows",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Turns off layer shadows to cut drawing work.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.noshadows-1.0.json",
+   "sha256": "aae543601cb3883fbec13d24ea5df8490a659edbf34eb446427857deb5b6f71d"
+  },
+  {
+   "id": "com.diditweaks.nosirisuggestions",
+   "name": "NoSiriSuggestions",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides Siri app suggestions on the lock screen and home screen.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.nosirisuggestions-1.0.json",
+   "sha256": "16620be4f137452f4d140774b952d70caf4f560687536306ef6dc06b7f46a9fc"
+  },
+  {
    "id": "com.diditweaks.nospotlight",
    "name": "NoSpotlight",
    "version": "1.0",
@@ -521,6 +1421,46 @@
    "section": "Home Screen",
    "file": "packages/com.diditweaks.nospotlight-1.0.json",
    "sha256": "c201ef1ee906141ecd871e6e13d37b4a1e643d52b3beaa5027a1047b16b8e934"
+  },
+  {
+   "id": "com.diditweaks.nostatusbar",
+   "name": "NoStatusBar",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the whole status bar.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.nostatusbar-1.0.json",
+   "sha256": "e7f7460c977a68bba7e0b539d2fc97b2f10545d5900030517458fce643b95e09"
+  },
+  {
+   "id": "com.diditweaks.nostatusbaranimations",
+   "name": "NoStatusBarAnimations",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes status bar changes instant.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.nostatusbaranimations-1.0.json",
+   "sha256": "74df548a79021b2dcc5449be43e1296354a072864cd5413f757025dd9cb6a4bd"
+  },
+  {
+   "id": "com.diditweaks.noswitcheranimations",
+   "name": "NoSwitcherAnimations",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes app switcher animations instant.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.noswitcheranimations-1.0.json",
+   "sha256": "707b57fe2ebd3016ce37efdfba2eee086c3ea347b395f274a1aed706b28b3c11"
+  },
+  {
+   "id": "com.diditweaks.noswitcherdots",
+   "name": "NoSwitcherDots",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the page dots in the app switcher.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.noswitcherdots-1.0.json",
+   "sha256": "82d462f072d682a196a2a72ca0c410c931d854b75f566d8fe62a98160dffe9e0"
   },
   {
    "id": "com.diditweaks.noswitcherlabels",
@@ -533,6 +1473,46 @@
    "sha256": "1a0a648184c8c2cefa431251df65236f6412d58c45877a04a71b6efc8b1cf13e"
   },
   {
+   "id": "com.diditweaks.noswitchersnapshots",
+   "name": "NoSwitcherSnapshots",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides app preview pictures in the app switcher.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.noswitchersnapshots-1.0.json",
+   "sha256": "bc4b88b5d7f13959ef074abd10727fc058ad6c2b6d6008087c8e478cc2fdd00d"
+  },
+  {
+   "id": "com.diditweaks.notextshadows",
+   "name": "NoTextShadows",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Removes text shadows from labels.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.notextshadows-1.0.json",
+   "sha256": "7f8fa10759047b2fd15731834ab87a03c254c09f317d375c127c67ef937db50e"
+  },
+  {
+   "id": "com.diditweaks.notodayview",
+   "name": "NoTodayView",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the Today View and its widgets.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.notodayview-1.0.json",
+   "sha256": "969f06d94b5e82edf685f4f070e8491263ab22badb3995f7574cebffa80d521b"
+  },
+  {
+   "id": "com.diditweaks.novolumehud",
+   "name": "NoVolumeHUD",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the normal volume pop-up. You can use Sonus Lite for a small pill.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.novolumehud-1.0.json",
+   "sha256": "0d445d532073700f586ff269d07719d2792494e2d29be92d2139d5d273ab81aa"
+  },
+  {
    "id": "com.diditweaks.nowallpaperzoom",
    "name": "NoWallpaperZoom",
    "version": "1.0",
@@ -541,6 +1521,26 @@
    "section": "System",
    "file": "packages/com.diditweaks.nowallpaperzoom-1.0.json",
    "sha256": "cf30365b81829442ac8529ad3524bed94b7d9cf70d66251aaf86fda20b1f858b"
+  },
+  {
+   "id": "com.diditweaks.nowidgets",
+   "name": "NoWidgets",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides home screen and lock screen widgets to save memory and battery.",
+   "section": "Device Optimization",
+   "file": "packages/com.diditweaks.nowidgets-1.0.json",
+   "sha256": "edf7dc7b1120e2f4bf3dd3bd0a28dbd1a65fca53aadd5138a06187680a3e89d1"
+  },
+  {
+   "id": "com.diditweaks.notificationprivacy",
+   "name": "NotificationPrivacy",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides notification text on the lock screen for privacy.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.notificationprivacy-1.0.json",
+   "sha256": "e2b407829111452ac2537e603fdd745e75aa182439665c8e8f7c340b4a18a07b"
   },
   {
    "id": "com.diditweaks.nyancat",
@@ -563,6 +1563,66 @@
    "sha256": "4142a5f88ae9c98ace68cef44e329a68dab76c1ea09c3ff1a593ccee239d7b10"
   },
   {
+   "id": "com.diditweaks.passcodeemoji",
+   "name": "PasscodeEmoji",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shows a bouncing emoji at the top of the passcode screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.passcodeemoji-1.0.json",
+   "sha256": "851405742ead14bf5af8844ce9ba2f5448778175c47221f032a7774797158d58"
+  },
+  {
+   "id": "com.diditweaks.petalfall",
+   "name": "PetalFall",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Lets soft pink petals fall over the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.petalfall-1.0.json",
+   "sha256": "eb9bc1668904b00a67c8152dac5cd2efc817e3fcefa4abc2f41c20da4904e573"
+  },
+  {
+   "id": "com.diditweaks.rainbowborder",
+   "name": "RainbowBorder",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Adds a glowing rainbow border around the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.rainbowborder-1.0.json",
+   "sha256": "ca4788fa0b9af7c5fb5835258d54e62ab50f1387bbe7ca74cbe2cf4e58e8af4d"
+  },
+  {
+   "id": "com.diditweaks.rainbowdock",
+   "name": "RainbowDock",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Paints the dock with slowly changing rainbow colors.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.rainbowdock-1.0.json",
+   "sha256": "0060482b0653d912d55c3c82c275d1ac552f88654bc505b25705c52c1c7670cc"
+  },
+  {
+   "id": "com.diditweaks.rainbowfolders",
+   "name": "RainbowFolders",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Paints folder backgrounds with slowly changing rainbow colors.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.rainbowfolders-1.0.json",
+   "sha256": "981002e57d7dbc30fc50aa060ded0fe5a8f67621af00a5a65c2b9aaf58f7b184"
+  },
+  {
+   "id": "com.diditweaks.rainbowstatus",
+   "name": "RainbowStatus",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Adds a thin rainbow bar at the bottom of the status bar.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.rainbowstatus-1.0.json",
+   "sha256": "495168c50485b70eec3225cc13351b7701d42c33ff7a2cdede7e311c74134d8b"
+  },
+  {
    "id": "com.diditweaks.reducemotion",
    "name": "ReduceMotion",
    "version": "1.0",
@@ -571,6 +1631,86 @@
    "section": "System",
    "file": "packages/com.diditweaks.reducemotion-1.0.json",
    "sha256": "f2e8a6f64b6503bbe484ea72022e534b6058285a1947e6a15c3bad33e0c8b2b0"
+  },
+  {
+   "id": "com.diditweaks.rocketfly",
+   "name": "RocketFly",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Lets a rocket fly up across the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.rocketfly-1.0.json",
+   "sha256": "e18390c16afedc16bed9ad3680249b1e753305401a6313bd56d4bbe53a09f221"
+  },
+  {
+   "id": "com.diditweaks.rotationinhibitor",
+   "name": "RotationInhibitor",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Locks the screen to portrait orientation.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.rotationinhibitor-1.0.json",
+   "sha256": "c52c793686ee5cd4a76eab9ef26f870ce326a193e02d315f10896afb5d490e88"
+  },
+  {
+   "id": "com.diditweaks.screenflash",
+   "name": "ScreenFlash",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Flashes the screen softly when you tap an app icon.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.screenflash-1.0.json",
+   "sha256": "744b295cd8e396838d0e2c86c4d11c6be2078ee5eecc646a9517d12b1f4e9733"
+  },
+  {
+   "id": "com.diditweaks.screenglow",
+   "name": "ScreenGlow",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Adds a soft glow that slowly fades in and out over the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.screenglow-1.0.json",
+   "sha256": "78423c310b1f20810448cbe0734fc2214e874f592083ba532dee368a9694d4c7"
+  },
+  {
+   "id": "com.diditweaks.shakebounce",
+   "name": "ShakeBounce",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shake the device to make all app icons bounce.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.shakebounce-1.0.json",
+   "sha256": "8e6209d66daef39168654f75e1165b1cd82fccda5259659a2386d6a3444ffed3"
+  },
+  {
+   "id": "com.diditweaks.shakeconfetti",
+   "name": "ShakeConfetti",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shake the device to shoot confetti on the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.shakeconfetti-1.0.json",
+   "sha256": "f7c0c6832d8353c3a1a18af0fa49ee3f1cdbb142cc76223758674cd9b8c52f54"
+  },
+  {
+   "id": "com.diditweaks.shakerainbow",
+   "name": "ShakeRainbow",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shake the device to flash the screen with rainbow colors.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.shakerainbow-1.0.json",
+   "sha256": "f045094dc002b83b09f5b8fb6f68eb5915b38ad928b046ca3d1ee3cc039c5d9a"
+  },
+  {
+   "id": "com.diditweaks.shootingstars",
+   "name": "ShootingStars",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shows shooting stars across the screen now and then.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.shootingstars-1.0.json",
+   "sha256": "b759529dccae013649037934e797527754ad93fb5a23aca68ecb47a701e5583d"
   },
   {
    "id": "com.diditweaks.shrinkicons",
@@ -633,6 +1773,16 @@
    "sha256": "a4d75402568a1139acd6fe7760c2d703b39fde9839be31f643e842df9f7b0534"
   },
   {
+   "id": "com.diditweaks.spinnerstatus",
+   "name": "SpinnerStatus",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Spins a small star next to the status bar clock.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.spinnerstatus-1.0.json",
+   "sha256": "3bd78838c879c9a36292db42613e9254a19b987d090709e2ca5836f3bc82d587"
+  },
+  {
    "id": "com.diditweaks.springtomizelite",
    "name": "SpringtomizeLite",
    "version": "1.0",
@@ -643,6 +1793,26 @@
    "sha256": "1f78478be1670ad9de36b75c3484a8aa284662f3f943a1cb5c8d7ef543362496"
   },
   {
+   "id": "com.diditweaks.starorbit",
+   "name": "StarOrbit",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Lets stars orbit on the lock screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.starorbit-1.0.json",
+   "sha256": "1ac2b59f048c81dc0c47be067430917a13785cc0f57ea3da0e415eecd58b8a9b"
+  },
+  {
+   "id": "com.diditweaks.startwinkle",
+   "name": "StarTwinkle",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Puts twinkling stars over the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.startwinkle-1.0.json",
+   "sha256": "4ae97e8b3cc89a4abfd3e86ffe33d325f884073b3b55ba22402069f91b530197"
+  },
+  {
    "id": "com.diditweaks.statusbarcolor",
    "name": "StatusBarColor",
    "version": "1.0",
@@ -651,6 +1821,16 @@
    "section": "Status Bar",
    "file": "packages/com.diditweaks.statusbarcolor-1.0.json",
    "sha256": "8486264f045b170ebe83be154efcb426f00054b136482152ab0763bd5a7df728"
+  },
+  {
+   "id": "com.diditweaks.statusbardate",
+   "name": "StatusBarDate",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shows the date with the clock in the status bar.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.statusbardate-1.0.json",
+   "sha256": "dc67611cf9c78e42bfa5140c4bf661fd19be3f7f9b61717d3980a70a06c6a0fe"
   },
   {
    "id": "com.diditweaks.statusbarlock",
@@ -673,6 +1853,46 @@
    "sha256": "47760be64c1ae1cc239a14a70de76ab7429e1a29d4905a1503c0856e9f95e18a"
   },
   {
+   "id": "com.diditweaks.switchercorners",
+   "name": "SwitcherCorners",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Rounds the corners of app switcher cards.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.switchercorners-1.0.json",
+   "sha256": "197e9cd0bf2df4fd514410aa9d3d3b6294d2c7717b397caf5baf7eb9ab2eb744"
+  },
+  {
+   "id": "com.diditweaks.switchershadow",
+   "name": "SwitcherShadow",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Adds a soft shadow behind app switcher cards.",
+   "section": "Mandatory",
+   "file": "packages/com.diditweaks.switchershadow-1.0.json",
+   "sha256": "fc0aee2d8931180c9f9eb968888b3a1d98187e4745f7e4d437862e427e871bf1"
+  },
+  {
+   "id": "com.diditweaks.tamagotchi",
+   "name": "Tamagotchi",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Adds a small pet emoji that hops on the home screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.tamagotchi-1.0.json",
+   "sha256": "83b091cc3912054bd2cbb3b88a9386606f8c498a8aedef82272575a4ba95c58e"
+  },
+  {
+   "id": "com.diditweaks.tapspin",
+   "name": "TapSpin",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Spin an app icon when you tap it.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.tapspin-1.0.json",
+   "sha256": "4451b8cade6e6516be5667cce73816d1eaeb5e73062e29cd5f7c035c3c29e84b"
+  },
+  {
    "id": "com.diditweaks.tinybar",
    "name": "TinyBar",
    "version": "1.0",
@@ -681,6 +1901,46 @@
    "section": "System",
    "file": "packages/com.diditweaks.tinybar-1.0.json",
    "sha256": "a3a204adc327a801f683000ae9e939da137fd5619e94aea0b2cf7bbdadff91cf"
+  },
+  {
+   "id": "com.diditweaks.touchbubble",
+   "name": "TouchBubble",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shows a soft bubble that floats up where you tap.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.touchbubble-1.0.json",
+   "sha256": "2c1ff303e1d6b68661ea85948107487eca8f417d5095aba6adf3ff5974928f57"
+  },
+  {
+   "id": "com.diditweaks.touchemoji",
+   "name": "TouchEmoji",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Pops a random emoji where you tap the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.touchemoji-1.0.json",
+   "sha256": "ec1adb65409c944331efe1200c9aa0d8f2c9f3aa96b240be084ccf45621b7a6b"
+  },
+  {
+   "id": "com.diditweaks.touchripple",
+   "name": "TouchRipple",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shows a ring that grows where you tap the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.touchripple-1.0.json",
+   "sha256": "da16269f19fe23f89882cdf214bce422b58eb832f88556d4c229247a7eb5b741"
+  },
+  {
+   "id": "com.diditweaks.touchsparkle",
+   "name": "TouchSparkle",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shows sparkles where you tap the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.touchsparkle-1.0.json",
+   "sha256": "39b0886bae8d3317f33d509c4b2ae39f02289d8a7c99c4269d169d76e8d12151"
   },
   {
    "id": "com.diditweaks.touchvisualizer",
@@ -693,6 +1953,36 @@
    "sha256": "909e024caee818d8e139eb861f5151509ae5ae5e1417ed80320c3e9ab35f41ff"
   },
   {
+   "id": "com.diditweaks.ufofly",
+   "name": "UFOFly",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Lets a UFO fly across the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.ufofly-1.0.json",
+   "sha256": "dd1f60d7df6b9d5fdfae4f96a183ae98cb9beef85e755ac4bd7c72a34b078f9a"
+  },
+  {
+   "id": "com.diditweaks.wifipulse",
+   "name": "WiFiPulse",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes the Wi-Fi icon pulse in the status bar.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.wifipulse-1.0.json",
+   "sha256": "ba8aa1846b16ed048a34fcc02867254d945ab6d5b4820a1352d38802af77e92c"
+  },
+  {
+   "id": "com.diditweaks.wobbleicons",
+   "name": "WobbleIcons",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes home screen icons wobble gently all the time.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.wobbleicons-1.0.json",
+   "sha256": "e301edfacbeb91b540080b653a2fd143aecfd89884e7b1c47ec4004cb2de7dae"
+  },
+  {
    "id": "com.diditweaks.zeppelin",
    "name": "Zeppelin",
    "version": "1.0",
@@ -701,6 +1991,16 @@
    "section": "Status Bar",
    "file": "packages/com.diditweaks.zeppelin-1.0.json",
    "sha256": "7512e0eb03dea5e7e6e519647d92da562f7f48ca117250e3ca8349682b3cfb3b"
+  },
+  {
+   "id": "com.diditweaks.zzzsleep",
+   "name": "ZzzSleep",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Floats little Zzz on the lock screen. Cute while charging or resting.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.zzzsleep-1.0.json",
+   "sha256": "1fa1795fd69a1172b6bc3497a122dd0fcb2e4bf87e4405ea6a39e864a6df3ec4"
   }
  ]
 }

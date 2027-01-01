@@ -1,0 +1,28 @@
+{
+  "id": "com.diditweaks.birdfly",
+  "name": "BirdFly",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Lets birds fly across the sky of the screen.",
+  "prefs": [
+    {
+      "key": "count",
+      "title": "Number of birds",
+      "kind": "slider",
+      "default": 3,
+      "min": 1,
+      "max": 7,
+      "step": 1
+    },
+    {
+      "key": "speed",
+      "title": "Speed",
+      "kind": "slider",
+      "default": 1.2,
+      "min": 0.4,
+      "max": 2.5,
+      "step": 0.1
+    }
+  ]
+}

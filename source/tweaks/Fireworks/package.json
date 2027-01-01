@@ -1,0 +1,30 @@
+{
+  "id": "com.diditweaks.fireworks",
+  "name": "Fireworks",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Shows small fireworks in the sky of the screen.",
+  "prefs": [
+    {
+      "key": "bursts",
+      "title": "Number of bursts",
+      "kind": "slider",
+      "default": 5,
+      "min": 2,
+      "max": 8,
+      "step": 1
+    },
+    {
+      "key": "color",
+      "title": "Color style",
+      "kind": "choice",
+      "default": "Rainbow",
+      "options": [
+        "Rainbow",
+        "Warm",
+        "Cool"
+      ]
+    }
+  ]
+}

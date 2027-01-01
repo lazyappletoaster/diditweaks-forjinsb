@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.boldtime",
+  "name": "BoldTime",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Mandatory",
+  "description": "Makes the status bar clock bold.",
+  "prefs": [
+    {
+      "key": "size",
+      "title": "Clock size",
+      "kind": "slider",
+      "default": 15,
+      "min": 10,
+      "max": 20,
+      "step": 1
+    }
+  ]
+}

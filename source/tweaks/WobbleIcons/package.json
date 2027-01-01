@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.wobbleicons",
+  "name": "WobbleIcons",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Makes home screen icons wobble gently all the time.",
+  "prefs": [
+    {
+      "key": "amount",
+      "title": "Wobble amount",
+      "kind": "slider",
+      "default": 4,
+      "min": 1,
+      "max": 10,
+      "step": 1
+    }
+  ]
+}

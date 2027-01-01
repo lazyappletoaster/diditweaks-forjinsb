@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.screenflash",
+  "name": "ScreenFlash",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Flashes the screen softly when you tap an app icon.",
+  "prefs": [
+    {
+      "key": "strength",
+      "title": "Flash strength (%)",
+      "kind": "slider",
+      "default": 30,
+      "min": 10,
+      "max": 60,
+      "step": 5
+    }
+  ]
+}

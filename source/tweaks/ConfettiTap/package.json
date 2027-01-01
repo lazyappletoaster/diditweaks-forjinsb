@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.confettitap",
+  "name": "ConfettiTap",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Shoots a small burst of confetti when you tap the screen.",
+  "prefs": [
+    {
+      "key": "amount",
+      "title": "Pieces",
+      "kind": "slider",
+      "default": 14,
+      "min": 6,
+      "max": 30,
+      "step": 1
+    }
+  ]
+}

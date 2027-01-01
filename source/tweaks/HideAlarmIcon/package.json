@@ -1,0 +1,8 @@
+{
+  "id": "com.diditweaks.hidealarmicon",
+  "name": "HideAlarmIcon",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Mandatory",
+  "description": "Hides the alarm clock symbol in the status bar."
+}

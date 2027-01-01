@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.noswitcheranimations",
+ "name": "NoSwitcherAnimations",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Makes app switcher animations instant.",
+ "section": "Device Optimization",
+ "prefs": [],
+ "script": "let on = true;\nconst methods = [\n  [\"SBAppSwitcherViewController\", \"animationDuration\"],\n  [\"SBAppSwitcherController\", \"animationDuration\"],\n  [\"SBAppSwitcherPageView\", \"animationDuration\"],\n  [\"SBAppSwitcherView\", \"animationDuration\"]\n];\nfor (const [c, s] of methods) {\n  try { hook(c, s, (self, orig) => (on ? 0 : orig())); } catch (e) {}\n}\nonSwitch(s => { on = s; });\n"
+}

@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.nobanneranimations",
+ "name": "NoBannerAnimations",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Makes notification banners appear without animation.",
+ "section": "Device Optimization",
+ "prefs": [],
+ "script": "let on = true;\nconst methods = [\n  [\"NCNotificationBannerView\", \"animationDuration\"],\n  [\"BNBannerView\", \"animationDuration\"],\n  [\"SBNotificationBannerView\", \"animationDuration\"],\n  [\"SBBannerController\", \"animationDuration\"],\n  [\"NCNotificationBannerView\", \"bannerAnimationDuration\"]\n];\nfor (const [c, s] of methods) {\n  try { hook(c, s, (self, orig) => (on ? 0 : orig())); } catch (e) {}\n}\nonSwitch(s => { on = s; });\n"
+}

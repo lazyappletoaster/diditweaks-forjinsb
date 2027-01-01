@@ -1,0 +1,28 @@
+{
+  "id": "com.diditweaks.clouddrift",
+  "name": "CloudDrift",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Lets soft clouds drift slowly across the top of the screen.",
+  "prefs": [
+    {
+      "key": "count",
+      "title": "Number of clouds",
+      "kind": "slider",
+      "default": 5,
+      "min": 1,
+      "max": 8,
+      "step": 1
+    },
+    {
+      "key": "speed",
+      "title": "Speed",
+      "kind": "slider",
+      "default": 1,
+      "min": 0.4,
+      "max": 2,
+      "step": 0.1
+    }
+  ]
+}

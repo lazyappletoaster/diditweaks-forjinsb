@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.nocharginganimation",
+ "name": "NoChargingAnimation",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Hides the charging bolt animation in the status bar battery.",
+ "section": "Device Optimization",
+ "prefs": [],
+ "script": "let on = true;\nfunction hideIn(root, depth) {\n  if (depth > 3) return;\n  for (const sub of root.subviews()) {\n    const n = String(sub.class());\n    if (/Bolt|Charging|Lightning/i.test(n)) {\n      try { sub.setHidden_(on); } catch (e) {}\n      continue;\n    }\n    hideIn(sub, depth + 1);\n  }\n}\nfunction apply() {\n  for (const c of [\"UIStatusBarBatteryView\", \"UIStatusBarBatteryItemView\", \"UIStatusBarBatteryPercentItemView\"]) {\n    for (const root of views(c)) hideIn(root, 0);\n  }\n}\napply();\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

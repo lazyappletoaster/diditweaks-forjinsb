@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.rainbowstatus",
+  "name": "RainbowStatus",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Adds a thin rainbow bar at the bottom of the status bar.",
+  "prefs": [
+    {
+      "key": "thickness",
+      "title": "Bar thickness",
+      "kind": "slider",
+      "default": 3,
+      "min": 2,
+      "max": 8,
+      "step": 1
+    }
+  ]
+}

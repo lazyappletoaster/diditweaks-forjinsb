@@ -1,0 +1,17 @@
+{
+ "id": "com.diditweaks.lockbattery",
+ "name": "LockBattery",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Shows the battery percent on the lock screen.",
+ "section": "Mandatory",
+ "prefs": [
+  {
+   "key": "showCharging",
+   "title": "Show a charging symbol",
+   "kind": "switch",
+   "default": true
+  }
+ ],
+ "script": "let on = true;\nconst TAG = 3432423;\nfunction removeAll() {\n  for (const lock of views(\"SBLockScreenView\")) {\n    try { const l = lock.viewWithTag_(TAG); if (l) l.removeFromSuperview(); } catch (e) {}\n  }\n}\nfunction level() {\n  try {\n    const d = cls(\"UIDevice\").currentDevice();\n    d.setBatteryMonitoringEnabled_(true);\n    const v = Number(d.batteryLevel());\n    return v >= 0 && v <= 1 ? Math.round(v * 100) : -1;\n  } catch (e) { return -1; }\n}\nfunction charging() {\n  try {\n    const d = cls(\"UIDevice\").currentDevice();\n    d.setBatteryMonitoringEnabled_(true);\n    return Number(d.batteryState()) === 2;\n  } catch (e) { return false; }\n}\nfunction apply() {\n  if (!on) { removeAll(); return; }\n  const pct = level();\n  if (pct < 0) return;\n  const text = \"🔋 \" + pct + \"%\" + (charging() && pref(\"showCharging\") ? \" ⚡\" : \"\");\n  for (const lock of views(\"SBLockScreenView\")) {\n    try {\n      let label = lock.viewWithTag_(TAG);\n      if (!label) {\n        label = cls(\"UILabel\").alloc().init();\n        label.setTag_(TAG);\n        label.setUserInteractionEnabled_(false);\n        label.setBackgroundColor_(cls(\"UIColor\").clearColor());\n        label.setTextColor_(cls(\"UIColor\").whiteColor());\n        label.setTextAlignment_(1);\n        lock.addSubview_(label);\n      }\n      const b = lock.bounds();\n      label.setFont_(cls(\"UIFont\").boldSystemFontOfSize_(16));\n      label.setFrame_([0, Math.max(60, b[3] - 108), b[2], 24]);\n      label.setText_(text);\n      label.setHidden_(false);\n    } catch (e) {}\n  }\n}\napply();\nonSwitch(s => { on = s; apply(); });\nevery(3, apply);\n"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "com.diditweaks.noswitchersnapshots",
+  "name": "NoSwitcherSnapshots",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Device Optimization",
+  "description": "Hides app preview pictures in the app switcher."
+}

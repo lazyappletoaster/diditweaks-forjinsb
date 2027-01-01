@@ -1,0 +1,16 @@
+{
+  "id": "com.diditweaks.clockseconds",
+  "name": "ClockSeconds",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Mandatory",
+  "description": "Shows seconds in the status bar clock.",
+  "prefs": [
+    {
+      "key": "twentyFour",
+      "title": "24-hour clock",
+      "kind": "switch",
+      "default": true
+    }
+  ]
+}

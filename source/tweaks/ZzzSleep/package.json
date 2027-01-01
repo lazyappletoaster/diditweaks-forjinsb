@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.zzzsleep",
+  "name": "ZzzSleep",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Floats little Zzz on the lock screen. Cute while charging or resting.",
+  "prefs": [
+    {
+      "key": "size",
+      "title": "Size",
+      "kind": "slider",
+      "default": 24,
+      "min": 14,
+      "max": 44,
+      "step": 2
+    }
+  ]
+}

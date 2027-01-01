@@ -1,0 +1,33 @@
+{
+ "id": "com.diditweaks.cursortrail",
+ "name": "CursorTrail",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Leaves a small dot trail while you touch the screen.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "size",
+   "title": "Dot size",
+   "kind": "slider",
+   "default": 9,
+   "min": 4,
+   "max": 20,
+   "step": 1
+  },
+  {
+   "key": "color",
+   "title": "Dot color",
+   "kind": "choice",
+   "default": "White",
+   "options": [
+    "White",
+    "Blue",
+    "Pink",
+    "Yellow",
+    "Green"
+   ]
+  }
+ ],
+ "script": "let on = true;\nlet last = 0;\nconst colors = {\n  White: [1, 1, 1], Blue: [0.35, 0.7, 1], Pink: [1, 0.45, 0.75],\n  Yellow: [1, 0.9, 0.3], Green: [0.35, 0.9, 0.5],\n};\nfunction num() {\n  const v = Number(pref(\"size\"));\n  return Math.max(4, Math.min(20, isFinite(v) ? v : 9));\n}\nfunction drop(win, x, y) {\n  try {\n    const s = num();\n    const c = colors[pref(\"color\")] || colors.White;\n    const dot = cls(\"UIView\").alloc().init();\n    dot.setFrame_([x - s / 2, y - s / 2, s, s]);\n    dot.setUserInteractionEnabled_(false);\n    dot.setBackgroundColor_(cls(\"UIColor\").colorWithRed_green_blue_alpha_(c[0], c[1], c[2], 0.8));\n    dot.layer().setCornerRadius_(s / 2);\n    win.addSubview_(dot);\n    const fade = cls(\"CABasicAnimation\").animationWithKeyPath_(\"opacity\");\n    if (fade) {\n      fade.setFromValue_(0.8);\n      fade.setToValue_(0);\n      fade.setDuration_(0.5);\n      dot.layer().addAnimation_forKey_(fade, \"DiditTrailFade\");\n    }\n    const scale = cls(\"CABasicAnimation\").animationWithKeyPath_(\"transform.scale\");\n    if (scale) {\n      scale.setFromValue_(1);\n      scale.setToValue_(0.3);\n      scale.setDuration_(0.5);\n      dot.layer().addAnimation_forKey_(scale, \"DiditTrailScale\");\n    }\n    after(0.55, () => { try { dot.layer().removeAllAnimations(); dot.removeFromSuperview(); } catch (e) {} });\n  } catch (e) {}\n}\nhook(\"UIWindow\", \"sendEvent:\", (self, orig, event) => {\n  orig(event);\n  if (!on) return;\n  try {\n    const touches = event.allTouches();\n    if (!touches) return;\n    const list = touches.allObjects();\n    const count = Number(list.count());\n    for (let i = 0; i < count; i++) {\n      try {\n        const t = list.objectAtIndex_(i);\n        const phase = Number(t.phase());\n        if (phase !== 0 && phase !== 1) continue;\n        const p = t.locationInWindow();\n        if (!p) continue;\n        const now = Date.now();\n        if (now - last < 30) continue;\n        last = now;\n        drop(self, p[0], p[1]);\n      } catch (e) {}\n    }\n  } catch (e) {}\n});\nonPrefs(() => {});\nonSwitch(s => { on = s; });\n"
+}

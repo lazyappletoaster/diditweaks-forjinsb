@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.noparticles",
+ "name": "NoParticles",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Stops new particle effects to save graphics work.",
+ "section": "Device Optimization",
+ "prefs": [],
+ "script": "let on = true;\nhook(\"CAEmitterLayer\", \"setBirthRate:\", (self, orig, rate) => orig(on ? 0 : rate));\nhook(\"CAEmitterLayer\", \"setEmitterCells:\", (self, orig, cells) => orig(on ? null : cells));\nonSwitch(s => { on = s; });\n"
+}

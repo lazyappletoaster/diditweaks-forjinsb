@@ -1,0 +1,37 @@
+{
+  "id": "com.diditweaks.nightdim",
+  "name": "NightDim",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Device Optimization",
+  "description": "Adds a dark layer at night to lower brightness and save battery.",
+  "prefs": [
+    {
+      "key": "strength",
+      "title": "Dim strength (%)",
+      "kind": "slider",
+      "default": 25,
+      "min": 5,
+      "max": 60,
+      "step": 5
+    },
+    {
+      "key": "start",
+      "title": "Start hour",
+      "kind": "slider",
+      "default": 22,
+      "min": 18,
+      "max": 23,
+      "step": 1
+    },
+    {
+      "key": "end",
+      "title": "End hour",
+      "kind": "slider",
+      "default": 7,
+      "min": 4,
+      "max": 10,
+      "step": 1
+    }
+  ]
+}

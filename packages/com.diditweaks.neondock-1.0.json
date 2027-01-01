@@ -1,0 +1,34 @@
+{
+ "id": "com.diditweaks.neondock",
+ "name": "NeonDock",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Adds a glowing neon border around the dock.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "color",
+   "title": "Glow color",
+   "kind": "choice",
+   "default": "Blue",
+   "options": [
+    "Blue",
+    "Pink",
+    "Green",
+    "Purple",
+    "Orange",
+    "Cyan"
+   ]
+  },
+  {
+   "key": "thickness",
+   "title": "Border thickness",
+   "kind": "slider",
+   "default": 3,
+   "min": 1,
+   "max": 8,
+   "step": 1
+  }
+ ],
+ "script": "let on = true;\nconst TAG = 3432472;\nconst colors = {\n  Blue: [0.25, 0.6, 1], Pink: [1, 0.3, 0.7], Green: [0.25, 0.95, 0.5],\n  Purple: [0.65, 0.35, 1], Orange: [1, 0.55, 0.15], Cyan: [0.25, 0.9, 0.95],\n};\nfunction num() {\n  const v = Number(pref(\"thickness\"));\n  return Math.max(1, Math.min(8, isFinite(v) ? v : 3));\n}\nfunction apply() {\n  if (!on) {\n    for (const c of [\"SBDockView\", \"SBFloatingDockView\"]) {\n      for (const dock of views(c)) {\n        try { const o = dock.viewWithTag_(TAG); if (o) o.removeFromSuperview(); } catch (e) {}\n      }\n    }\n    return;\n  }\n  const col = colors[pref(\"color\")] || colors.Blue;\n  for (const c of [\"SBDockView\", \"SBFloatingDockView\"]) {\n    for (const dock of views(c)) {\n      try {\n        let o = dock.viewWithTag_(TAG);\n        if (!o) {\n          o = cls(\"UIView\").alloc().init();\n          o.setTag_(TAG);\n          o.setUserInteractionEnabled_(false);\n          o.setBackgroundColor_(cls(\"UIColor\").clearColor());\n          o.setAutoresizingMask_(18);\n          try { o.layer().setCornerRadius_(30); } catch (e) {}\n          const b = dock.bounds();\n          o.setFrame_([0, 0, b[2], b[3]]);\n          dock.addSubview_(o);\n          const anim = cls(\"CABasicAnimation\").animationWithKeyPath_(\"opacity\");\n          if (anim) {\n            anim.setFromValue_(0.45);\n            anim.setToValue_(1);\n            anim.setDuration_(1.4);\n            anim.setAutoreverses_(true);\n            anim.setRepeatCount_(1e9);\n            anim.setTimingFunction_(cls(\"CAMediaTimingFunction\").functionWithName_(\"easeInEaseOut\"));\n            o.layer().addAnimation_forKey_(anim, \"DiditNeonDockPulse\");\n          }\n        }\n        const b = dock.bounds();\n        o.setFrame_([0, 0, b[2], b[3]]);\n        const layer = o.layer();\n        layer.setBorderWidth_(num());\n        layer.setBorderColor_(cls(\"UIColor\").colorWithRed_green_blue_alpha_(col[0], col[1], col[2], 1).CGColor());\n        o.setHidden_(false);\n      } catch (e) {}\n    }\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(2, apply);\n"
+}

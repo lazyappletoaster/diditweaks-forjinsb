@@ -1,0 +1,8 @@
+{
+  "id": "com.diditweaks.noparticles",
+  "name": "NoParticles",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Device Optimization",
+  "description": "Stops new particle effects to save graphics work."
+}

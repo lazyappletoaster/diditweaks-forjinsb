@@ -1,0 +1,17 @@
+{
+ "id": "com.diditweaks.blackwallpaper",
+ "name": "BlackWallpaper",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Turns the wallpaper black to save battery on OLED screens.",
+ "section": "Device Optimization",
+ "prefs": [
+  {
+   "key": "keepHome",
+   "title": "Keep the home screen wallpaper",
+   "kind": "switch",
+   "default": false
+  }
+ ],
+ "script": "let on = true;\nconst lockClasses = [\"SBWallpaperView\", \"SBLockScreenWallpaperView\", \"SBLockScreenWallpaperParallaxView\"];\nconst homeClasses = [\"SBHomeScreenWallpaperView\"];\nfunction apply() {\n  for (const c of lockClasses) {\n    for (const v of views(c)) {\n      try { v.setHidden_(on); } catch (e) {}\n    }\n  }\n  const hideHome = on && !pref(\"keepHome\");\n  for (const c of homeClasses) {\n    for (const v of views(c)) {\n      try { v.setHidden_(hideHome); } catch (e) {}\n    }\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(1.5, apply);\n"
+}

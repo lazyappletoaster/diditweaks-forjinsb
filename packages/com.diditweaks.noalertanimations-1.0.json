@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.noalertanimations",
+ "name": "NoAlertAnimations",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Makes alert dialogs appear without animation.",
+ "section": "Device Optimization",
+ "prefs": [],
+ "script": "let on = true;\nconst methods = [\n  [\"UIAlertController\", \"animationDuration\"],\n  [\"SBAlertItem\", \"animationDuration\"],\n  [\"SBAlertItemsController\", \"animationDuration\"],\n  [\"SBAlertController\", \"animationDuration\"]\n];\nfor (const [c, s] of methods) {\n  try { hook(c, s, (self, orig) => (on ? 0 : orig())); } catch (e) {}\n}\nonSwitch(s => { on = s; });\n"
+}

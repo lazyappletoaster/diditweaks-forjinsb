@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.breathingclock",
+  "name": "BreathingClock",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Makes the lock screen clock gently breathe in and out.",
+  "prefs": [
+    {
+      "key": "amount",
+      "title": "Amount (%)",
+      "kind": "slider",
+      "default": 6,
+      "min": 2,
+      "max": 15,
+      "step": 1
+    }
+  ]
+}

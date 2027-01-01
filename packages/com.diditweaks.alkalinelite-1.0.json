@@ -1,0 +1,17 @@
+{
+ "id": "com.diditweaks.alkalinelite",
+ "name": "AlkalineLite",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Shows a battery bar and percent in the status bar.",
+ "section": "Mandatory",
+ "prefs": [
+  {
+   "key": "showPercent",
+   "title": "Show percent",
+   "kind": "switch",
+   "default": true
+  }
+ ],
+ "script": "let on = true;\nconst TAG = 3432421;\nconst stock = [\"UIStatusBarBatteryView\", \"UIStatusBarBatteryItemView\"];\nfunction level() {\n  try {\n    const d = cls(\"UIDevice\").currentDevice();\n    d.setBatteryMonitoringEnabled_(true);\n    const v = Number(d.batteryLevel());\n    return v >= 0 && v <= 1 ? Math.round(v * 100) : -1;\n  } catch (e) { return -1; }\n}\nfunction barText() {\n  const pct = level();\n  if (pct < 0) return null;\n  const full = Math.round(pct / 20);\n  let bar = \"\";\n  for (let i = 0; i < 5; i++) bar += i < full ? \"▰\" : \"▱\";\n  return bar + \" \" + pct + (pref(\"showPercent\") === false ? \"\" : \"%\");\n}\nfunction apply() {\n  for (const c of stock) {\n    for (const v of views(c)) {\n      try { v.setAlpha_(on ? 0 : 1); } catch (e) {}\n    }\n  }\n  for (const bar of views(\"UIStatusBar\")) {\n    let label = null;\n    try { label = bar.viewWithTag_(TAG); } catch (e) {}\n    if (!label) {\n      try {\n        label = cls(\"UILabel\").alloc().init();\n        label.setTag_(TAG);\n        label.setUserInteractionEnabled_(false);\n        label.setBackgroundColor_(cls(\"UIColor\").clearColor());\n        label.setTextColor_(cls(\"UIColor\").whiteColor());\n        label.setTextAlignment_(2);\n        label.setFont_(cls(\"UIFont\").monospacedDigitSystemFontOfSize_weight_(12, 0.4));\n        const f = bar.bounds();\n        label.setFrame_([f[2] - 104, (f[3] - 18) / 2, 92, 18]);\n        bar.addSubview_(label);\n      } catch (e) { label = null; }\n    }\n    if (label) {\n      try {\n        const s = barText();\n        label.setText_(s || \"\");\n        label.setHidden_(!on || !s);\n      } catch (e) {}\n    }\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(3, apply);\n"
+}

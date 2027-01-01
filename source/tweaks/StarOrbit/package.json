@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.starorbit",
+  "name": "StarOrbit",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Lets stars orbit on the lock screen.",
+  "prefs": [
+    {
+      "key": "speed",
+      "title": "Orbit time (seconds)",
+      "kind": "slider",
+      "default": 8,
+      "min": 3,
+      "max": 20,
+      "step": 1
+    }
+  ]
+}

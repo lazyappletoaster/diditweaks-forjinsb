@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.growicons",
+  "name": "GrowIcons",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Mandatory",
+  "description": "Makes home screen icons a little bigger.",
+  "prefs": [
+    {
+      "key": "scale",
+      "title": "Icon size (%)",
+      "kind": "slider",
+      "default": 110,
+      "min": 100,
+      "max": 130,
+      "step": 5
+    }
+  ]
+}

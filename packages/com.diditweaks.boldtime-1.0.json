@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.boldtime",
+ "name": "BoldTime",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Makes the status bar clock bold.",
+ "section": "Mandatory",
+ "prefs": [
+  {
+   "key": "size",
+   "title": "Clock size",
+   "kind": "slider",
+   "default": 15,
+   "min": 10,
+   "max": 20,
+   "step": 1
+  }
+ ],
+ "script": "let on = true;\nfunction num() {\n  const v = Number(pref(\"size\"));\n  return Math.max(10, Math.min(20, isFinite(v) ? v : 15));\n}\nfunction apply() {\n  for (const c of [\"UIStatusBarTimeItemView\", \"SBStatusBarTimeItemView\"]) {\n    for (const v of views(c)) {\n      try { v.setFont_(cls(\"UIFont\").boldSystemFontOfSize_(num())); } catch (e) {}\n    }\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

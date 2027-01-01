@@ -1,0 +1,17 @@
+{
+ "id": "com.diditweaks.clockseconds",
+ "name": "ClockSeconds",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Shows seconds in the status bar clock.",
+ "section": "Mandatory",
+ "prefs": [
+  {
+   "key": "twentyFour",
+   "title": "24-hour clock",
+   "kind": "switch",
+   "default": true
+  }
+ ],
+ "script": "let on = true;\nlet fmt = null;\nfunction format() { return pref(\"twentyFour\") === false ? \"h:mm:ss a\" : \"HH:mm:ss\"; }\nfunction rebuild() {\n  try {\n    fmt = cls(\"NSDateFormatter\").alloc().init();\n    fmt.setDateFormat_(format());\n  } catch (e) { fmt = null; }\n}\nfunction text() {\n  try { return fmt ? String(fmt.stringFromDate_(cls(\"NSDate\").date())) : null; } catch (e) { return null; }\n}\nhook(\"UIStatusBarTimeItemView\", \"setText:\", (self, orig, value) => {\n  if (on) {\n    const s = text();\n    if (s) return orig(s);\n  }\n  return orig(value);\n});\nfunction refresh() {\n  if (!on) return;\n  const s = text();\n  if (!s) return;\n  for (const v of views(\"UIStatusBarTimeItemView\")) {\n    try { v.setText_(s); } catch (e) {}\n  }\n}\nrebuild();\nrefresh();\nonPrefs(() => { rebuild(); refresh(); });\nonSwitch(s => { on = s; if (s) refresh(); });\nevery(1, () => { if (on) refresh(); });\n"
+}

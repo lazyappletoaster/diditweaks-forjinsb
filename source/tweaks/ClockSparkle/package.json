@@ -1,0 +1,25 @@
+{
+  "id": "com.diditweaks.clocksparkle",
+  "name": "ClockSparkle",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Adds a twinkling sparkle on the status bar clock.",
+  "prefs": [
+    {
+      "key": "symbol",
+      "title": "Sparkle symbol",
+      "kind": "text",
+      "default": "✨"
+    },
+    {
+      "key": "size",
+      "title": "Size",
+      "kind": "slider",
+      "default": 14,
+      "min": 8,
+      "max": 24,
+      "step": 1
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.touchbubble",
+  "name": "TouchBubble",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Shows a soft bubble that floats up where you tap.",
+  "prefs": [
+    {
+      "key": "size",
+      "title": "Bubble size",
+      "kind": "slider",
+      "default": 44,
+      "min": 20,
+      "max": 90,
+      "step": 4
+    }
+  ]
+}

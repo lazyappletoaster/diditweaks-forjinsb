@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.nolockanimations",
+ "name": "NoLockAnimations",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Makes lock screen animations instant.",
+ "section": "Device Optimization",
+ "prefs": [],
+ "script": "let on = true;\nconst methods = [\n  [\"SBLockScreenViewController\", \"animationDuration\"],\n  [\"SBLockScreenViewController\", \"unlockAnimationDuration\"],\n  [\"SBLockScreenViewControllerBase\", \"animationDuration\"],\n  [\"SBLockScreenManager\", \"lockAnimationDuration\"],\n  [\"SBLockScreenManager\", \"unlockAnimationDuration\"]\n];\nfor (const [c, s] of methods) {\n  try { hook(c, s, (self, orig) => (on ? 0 : orig())); } catch (e) {}\n}\nonSwitch(s => { on = s; });\n"
+}

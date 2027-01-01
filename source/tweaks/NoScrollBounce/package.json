@@ -1,0 +1,8 @@
+{
+  "id": "com.diditweaks.noscrollbounce",
+  "name": "NoScrollBounce",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Device Optimization",
+  "description": "Stops scroll views from bouncing at the ends."
+}

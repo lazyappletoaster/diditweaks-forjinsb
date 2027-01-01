@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.notodayview",
+ "name": "NoTodayView",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Hides the Today View and its widgets.",
+ "section": "Mandatory",
+ "prefs": [],
+ "script": "let on = true;\nconst classes = [\"SBTodayView\", \"SBTodayViewControllerView\", \"SBTodayWidgetView\", \"WGWidgetViewControllerView\"];\nfunction apply() {\n  for (const c of classes) {\n    for (const v of views(c)) {\n      try {\n        v.setHidden_(on);\n        v.setAlpha_(on ? 0 : 1);\n      } catch (e) {}\n    }\n  }\n}\napply();\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "com.diditweaks.passcodeemoji",
+  "name": "PasscodeEmoji",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Shows a bouncing emoji at the top of the passcode screen.",
+  "prefs": [
+    {
+      "key": "emoji",
+      "title": "Emoji",
+      "kind": "text",
+      "default": "🔐"
+    },
+    {
+      "key": "size",
+      "title": "Size",
+      "kind": "slider",
+      "default": 38,
+      "min": 20,
+      "max": 72,
+      "step": 2
+    }
+  ]
+}

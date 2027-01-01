@@ -1,0 +1,8 @@
+{
+  "id": "com.diditweaks.chargingsparkle",
+  "name": "ChargingSparkle",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Shows little sparkles around the battery icon while charging."
+}

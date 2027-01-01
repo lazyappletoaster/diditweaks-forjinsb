@@ -1,0 +1,26 @@
+{
+ "id": "com.diditweaks.fluxlite",
+ "name": "FluxLite",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Adds a warm orange tint to the screen. Good at night.",
+ "section": "Mandatory",
+ "prefs": [
+  {
+   "key": "strength",
+   "title": "Warmth (%)",
+   "kind": "slider",
+   "default": 25,
+   "min": 5,
+   "max": 60,
+   "step": 5
+  },
+  {
+   "key": "nightOnly",
+   "title": "Only at night (20:00 to 07:00)",
+   "kind": "switch",
+   "default": true
+  }
+ ],
+ "script": "let on = true;\nconst TAG = 3432422;\nfunction num(key, def, mn, mx) {\n  const v = Number(pref(key));\n  return Math.max(mn, Math.min(mx, isFinite(v) ? v : def));\n}\nfunction night() {\n  const h = new Date().getHours();\n  return h >= 20 || h < 7;\n}\nfunction clear() {\n  for (const w of views(\"UIWindow\")) {\n    try { const v = w.viewWithTag_(TAG); if (v) v.removeFromSuperview(); } catch (e) {}\n  }\n}\nfunction apply() {\n  if (!on || (pref(\"nightOnly\") && !night())) { clear(); return; }\n  let best = null, area = 0;\n  for (const w of views(\"UIWindow\")) {\n    try {\n      if (w.isHidden()) continue;\n      const b = w.bounds();\n      const a = b[2] * b[3];\n      if (a > area) { area = a; best = w; }\n    } catch (e) {}\n  }\n  if (!best) return;\n  let v = null;\n  try { v = best.viewWithTag_(TAG); } catch (e) {}\n  if (!v) {\n    try {\n      v = cls(\"UIView\").alloc().init();\n      v.setTag_(TAG);\n      v.setUserInteractionEnabled_(false);\n      v.setBackgroundColor_(cls(\"UIColor\").colorWithRed_green_blue_alpha_(1, 0.55, 0.15, 1));\n      best.addSubview_(v);\n    } catch (e) { return; }\n  }\n  try {\n    const b = best.bounds();\n    v.setFrame_([0, 0, b[2], b[3]]);\n    v.setAlpha_(num(\"strength\", 25, 5, 60) / 100);\n  } catch (e) {}\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(5, () => { if (on) apply(); });\n"
+}

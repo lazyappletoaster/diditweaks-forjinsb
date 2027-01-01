@@ -1,0 +1,26 @@
+{
+ "id": "com.diditweaks.passcodeemoji",
+ "name": "PasscodeEmoji",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Shows a bouncing emoji at the top of the passcode screen.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "emoji",
+   "title": "Emoji",
+   "kind": "text",
+   "default": "🔐"
+  },
+  {
+   "key": "size",
+   "title": "Size",
+   "kind": "slider",
+   "default": 38,
+   "min": 20,
+   "max": 72,
+   "step": 2
+  }
+ ],
+ "script": "let on = true;\nconst TAG = 3432468;\nconst KEY = \"DiditPasscodeEmoji\";\nconst roots = [\n  \"SBUIPasscodeLockView\", \"SBUIPasscodeLockViewLongNumericKeypad\",\n  \"SBUIPasscodeLockViewSimpleFixedDigitKeypad\", \"SBLockScreenPasscodeView\",\n  \"SBPasscodeEntryView\",\n];\nfunction num() {\n  const v = Number(pref(\"size\"));\n  return Math.max(20, Math.min(72, isFinite(v) ? v : 38));\n}\nfunction removeAll() {\n  for (const c of roots) {\n    for (const root of views(c)) {\n      try { const l = root.viewWithTag_(TAG); if (l) l.removeFromSuperview(); } catch (e) {}\n    }\n  }\n}\nfunction apply() {\n  if (!on) { removeAll(); return; }\n  const size = num();\n  const emoji = String(pref(\"emoji\") || \"🔐\");\n  for (const c of roots) {\n    for (const root of views(c)) {\n      try {\n        let label = root.viewWithTag_(TAG);\n        if (!label) {\n          label = cls(\"UILabel\").alloc().init();\n          label.setTag_(TAG);\n          label.setUserInteractionEnabled_(false);\n          label.setBackgroundColor_(cls(\"UIColor\").clearColor());\n          label.setTextAlignment_(1);\n          root.addSubview_(label);\n        }\n        const b = root.bounds();\n        label.setFont_(cls(\"UIFont\").systemFontOfSize_(size));\n        label.setText_(emoji);\n        label.setFrame_([0, 40, b[2], size + 14]);\n        label.setHidden_(false);\n        if (!label.layer().animationForKey_(KEY)) {\n          const anim = cls(\"CABasicAnimation\").animationWithKeyPath_(\"transform.scale\");\n          if (anim) {\n            anim.setFromValue_(1);\n            anim.setToValue_(1.1);\n            anim.setDuration_(0.85);\n            anim.setAutoreverses_(true);\n            anim.setRepeatCount_(1e9);\n            anim.setTimingFunction_(cls(\"CAMediaTimingFunction\").functionWithName_(\"easeInEaseOut\"));\n            label.layer().addAnimation_forKey_(anim, KEY);\n          }\n        }\n      } catch (e) {}\n    }\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(2, apply);\n"
+}

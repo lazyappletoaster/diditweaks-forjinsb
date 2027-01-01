@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.iconwave",
+ "name": "IconWave",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Makes home screen icons move in a gentle wave.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "height",
+   "title": "Wave height",
+   "kind": "slider",
+   "default": 6,
+   "min": 1,
+   "max": 16,
+   "step": 1
+  }
+ ],
+ "script": "let on = true;\nconst KEY = \"DiditIconWave\";\nfunction num() {\n  const v = Number(pref(\"height\"));\n  return Math.max(1, Math.min(16, isFinite(v) ? v : 6));\n}\nfunction clear() {\n  for (const icon of views(\"SBIconView\")) {\n    try { icon.layer().removeAnimationForKey_(KEY); } catch (e) {}\n  }\n}\nfunction apply() {\n  if (!on) { clear(); return; }\n  const h = num();\n  let idx = 0;\n  for (const icon of views(\"SBIconView\")) {\n    try {\n      const layer = icon.layer();\n      if (layer.animationForKey_(KEY)) { idx++; continue; }\n      const anim = cls(\"CAKeyframeAnimation\").animationWithKeyPath_(\"transform.translation.y\");\n      if (!anim) return;\n      anim.setValues_([0, -h, 0]);\n      anim.setKeyTimes_([0, 0.5, 1]);\n      anim.setDuration_(2.1);\n      anim.setRepeatCount_(1e9);\n      anim.setTimeOffset_(idx * 0.07);\n      layer.addAnimation_forKey_(anim, KEY);\n      idx++;\n    } catch (e) {}\n  }\n}\napply();\nonPrefs(() => { clear(); if (on) apply(); });\nonSwitch(s => { on = s; apply(); });\nevery(3, apply);\n"
+}

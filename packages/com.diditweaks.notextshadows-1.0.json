@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.notextshadows",
+ "name": "NoTextShadows",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Removes text shadows from labels.",
+ "section": "Device Optimization",
+ "prefs": [],
+ "script": "let on = true;\nhook(\"UILabel\", \"setShadowColor:\", (self, orig, color) => orig(on ? null : color));\nhook(\"UILabel\", \"setShadowOffset:\", (self, orig, offset) => orig(on ? [0, -1] : offset));\nfunction apply() {\n  if (!on) return;\n  for (const v of views(\"UILabel\")) {\n    try { v.setShadowColor_(null); } catch (e) {}\n  }\n}\napply();\nonSwitch(s => { on = s; if (on) apply(); });\nevery(3, apply);\n"
+}

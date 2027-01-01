@@ -1,0 +1,27 @@
+{
+  "id": "com.diditweaks.barrellite",
+  "name": "BarrelLite",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Mandatory",
+  "description": "Adds a 3D cube or flip effect when you change home screen pages.",
+  "prefs": [
+    {
+      "key": "effect",
+      "title": "Effect",
+      "kind": "choice",
+      "default": "Cube",
+      "options": [
+        "Cube",
+        "Flip",
+        "Page Curl",
+        "Fade",
+        "Ripple"
+      ]
+    },
+    {
+      "kind": "note",
+      "title": "Swipes between home screen pages use this effect."
+    }
+  ]
+}

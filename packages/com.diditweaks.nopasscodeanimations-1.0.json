@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.nopasscodeanimations",
+ "name": "NoPasscodeAnimations",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Makes passcode screen animations instant.",
+ "section": "Device Optimization",
+ "prefs": [],
+ "script": "let on = true;\nconst methods = [\n  [\"SBPasscodeController\", \"animationDuration\"],\n  [\"SBLockScreenPasscodeViewController\", \"animationDuration\"],\n  [\"SBUIPasscodeLockView\", \"animationDuration\"],\n  [\"SBPasscodeNumberPadButton\", \"animationDuration\"],\n  [\"SBPasscodeNumberPadButton\", \"highlightAnimationDuration\"]\n];\nfor (const [c, s] of methods) {\n  try { hook(c, s, (self, orig) => (on ? 0 : orig())); } catch (e) {}\n}\nonSwitch(s => { on = s; });\n"
+}

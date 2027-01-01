@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.breathingclock",
+ "name": "BreathingClock",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Makes the lock screen clock gently breathe in and out.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "amount",
+   "title": "Amount (%)",
+   "kind": "slider",
+   "default": 6,
+   "min": 2,
+   "max": 15,
+   "step": 1
+  }
+ ],
+ "script": "let on = true;\nconst KEY = \"DiditBreath\";\nfunction num() {\n  const v = Number(pref(\"amount\"));\n  return Math.max(2, Math.min(15, isFinite(v) ? v : 6)) / 100;\n}\nfunction isTimeLabel(sub) {\n  try {\n    const t = String(sub.text() || \"\");\n    return /^\\s*\\d{1,2}\\s*[:.]\\s*\\d{2}/.test(t);\n  } catch (e) { return false; }\n}\nfunction collect(root, depth, out) {\n  if (depth > 4) return;\n  for (const sub of root.subviews()) {\n    const n = String(sub.class());\n    if (n.indexOf(\"Label\") >= 0) {\n      if (isTimeLabel(sub)) out.push(sub);\n      continue;\n    }\n    collect(sub, depth + 1, out);\n  }\n}\nfunction pulse(v) {\n  try {\n    const layer = v.layer();\n    if (layer.animationForKey_(KEY)) return;\n    const anim = cls(\"CABasicAnimation\").animationWithKeyPath_(\"transform.scale\");\n    if (!anim) return;\n    anim.setFromValue_(1);\n    anim.setToValue_(1 + num());\n    anim.setDuration_(2.5);\n    anim.setAutoreverses_(true);\n    anim.setRepeatCount_(1e9);\n    anim.setTimingFunction_(cls(\"CAMediaTimingFunction\").functionWithName_(\"easeInEaseOut\"));\n    layer.addAnimation_forKey_(anim, KEY);\n  } catch (e) {}\n}\nfunction apply() {\n  const targets = [];\n  for (const c of [\"SBFLockScreenClockView\", \"SBLockScreenClockView\"]) {\n    for (const v of views(c)) targets.push(v);\n  }\n  for (const c of [\"SBFLockScreenDateView\", \"SBLockScreenDateView\"]) {\n    for (const v of views(c)) collect(v, 0, targets);\n  }\n  for (const v of targets) {\n    if (on) pulse(v);\n    else { try { v.layer().removeAnimationForKey_(KEY); } catch (e) {} }\n  }\n}\napply();\nonPrefs(() => { if (on) apply(); });\nonSwitch(s => { on = s; apply(); });\nevery(2, apply);\n"
+}

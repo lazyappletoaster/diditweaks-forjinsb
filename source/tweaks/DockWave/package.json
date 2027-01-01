@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.dockwave",
+  "name": "DockWave",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Makes dock icons bob in a wave.",
+  "prefs": [
+    {
+      "key": "height",
+      "title": "Bob height",
+      "kind": "slider",
+      "default": 8,
+      "min": 2,
+      "max": 18,
+      "step": 1
+    }
+  ]
+}

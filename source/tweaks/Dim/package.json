@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.dim",
+  "name": "Dim",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Mandatory",
+  "description": "Adds a dark layer over the screen to dim it more than normal.",
+  "prefs": [
+    {
+      "key": "level",
+      "title": "Dim level (%)",
+      "kind": "slider",
+      "default": 25,
+      "min": 0,
+      "max": 70,
+      "step": 5
+    }
+  ]
+}

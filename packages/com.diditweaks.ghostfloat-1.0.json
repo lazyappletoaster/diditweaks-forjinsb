@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.ghostfloat",
+ "name": "GhostFloat",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Lets a friendly ghost float across the screen.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "speed",
+   "title": "Speed",
+   "kind": "slider",
+   "default": 1,
+   "min": 0.4,
+   "max": 2.5,
+   "step": 0.1
+  }
+ ],
+ "script": "let on = true;\nlet host = null;\nlet box = null;\nconst TAG = 3432458;\nfunction num() {\n  const v = Number(pref(\"speed\"));\n  return Math.max(0.4, Math.min(2.5, isFinite(v) ? v : 1));\n}\nfunction largestWindow() {\n  let best = null, area = 0;\n  for (const w of views(\"UIWindow\")) {\n    try {\n      if (w.isHidden()) continue;\n      const b = w.bounds();\n      const a = b[2] * b[3];\n      if (a > area) { area = a; best = w; }\n    } catch (e) {}\n  }\n  return best;\n}\nfunction clear() {\n  if (box) { try { box.removeFromSuperview(); } catch (e) {} }\n  box = null;\n  host = null;\n}\nfunction build() {\n  clear();\n  if (!on) return;\n  host = largestWindow();\n  if (!host) return;\n  let b;\n  try { b = host.bounds(); } catch (e) { host = null; return; }\n  const W = Math.max(1, b[2]);\n  const H = Math.max(1, b[3]);\n  const NSValue = cls(\"NSValue\");\n  const CAK = cls(\"CAKeyframeAnimation\");\n  if (!NSValue || !CAK) return;\n  try {\n    box = cls(\"UIView\").alloc().init();\n    box.setTag_(TAG);\n    box.setFrame_([0, 0, W, H]);\n    box.setUserInteractionEnabled_(false);\n    box.setBackgroundColor_(cls(\"UIColor\").clearColor());\n    host.addSubview_(box);\n    const size = 38;\n    const label = cls(\"UILabel\").alloc().init();\n    label.setBackgroundColor_(cls(\"UIColor\").clearColor());\n    label.setUserInteractionEnabled_(false);\n    label.setTextAlignment_(1);\n    label.setText_(\"👻\");\n    label.setFont_(cls(\"UIFont\").systemFontOfSize_(size));\n    label.setFrame_([W + size, H * 0.55, size * 1.4, size * 1.4]);\n    box.addSubview_(label);\n    const dist = W + size * 3;\n    const duration = (dist / 36) / num();\n    const steps = 14;\n    const vals = [], times = [];\n    const phase = Math.random() * Math.PI * 2;\n    for (let k = 0; k <= steps; k++) {\n      const t = k / steps;\n      vals.push(NSValue.valueWithCGPoint_([-dist * t, Math.sin(phase + t * Math.PI * 5) * 18 - t * 80]));\n      times.push(t);\n    }\n    const anim = CAK.animationWithKeyPath_(\"transform.translation\");\n    anim.setValues_(vals);\n    anim.setKeyTimes_(times);\n    anim.setDuration_(duration);\n    anim.setCalculationMode_(\"linear\");\n    anim.setRepeatCount_(1e9);\n    anim.setTimeOffset_(Math.random() * duration);\n    label.layer().addAnimation_forKey_(anim, \"DiditGhost\");\n  } catch (e) { box = null; host = null; }\n}\nfunction ensure() {\n  if (!on) return;\n  if (!box || !box.superview()) { build(); return; }\n  try {\n    const b = host && host.bounds ? host.bounds() : null;\n    const c = box.bounds();\n    if (!b || Math.abs(b[2] - c[2]) > 1 || Math.abs(b[3] - c[3]) > 1) build();\n  } catch (e) { build(); }\n}\nonPrefs(() => { if (on) build(); });\nonSwitch(s => { on = s; if (on) build(); else clear(); });\nbuild();\nevery(2, ensure);\n"
+}

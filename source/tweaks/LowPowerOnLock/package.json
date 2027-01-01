@@ -1,0 +1,8 @@
+{
+  "id": "com.diditweaks.lowpoweronlock",
+  "name": "LowPowerOnLock",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Device Optimization",
+  "description": "Turns on Low Power Mode while the screen is locked."
+}

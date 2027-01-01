@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.nostatusbar",
+ "name": "NoStatusBar",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Hides the whole status bar.",
+ "section": "Mandatory",
+ "prefs": [],
+ "script": "let on = true;\nhook(\"UIStatusBar\", \"setAlpha:\", (self, orig, alpha) => orig(on ? 0 : alpha));\nhook(\"UIStatusBar\", \"setHidden:\", (self, orig, hidden) => orig(on ? 1 : hidden));\nfunction apply() {\n  for (const v of views(\"UIStatusBar\")) {\n    try {\n      v.setAlpha_(on ? 0 : 1);\n      v.setHidden_(on);\n    } catch (e) {}\n  }\n}\napply();\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

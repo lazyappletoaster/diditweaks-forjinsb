@@ -1,0 +1,26 @@
+{
+ "id": "com.diditweaks.lowpowerauto",
+ "name": "LowPowerAuto",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Turns on Low Power Mode when the battery gets low.",
+ "section": "Device Optimization",
+ "prefs": [
+  {
+   "key": "at",
+   "title": "Turn on at or below (%)",
+   "kind": "slider",
+   "default": 20,
+   "min": 5,
+   "max": 50,
+   "step": 5
+  },
+  {
+   "key": "chargingSkip",
+   "title": "Do not turn on while charging",
+   "kind": "switch",
+   "default": true
+  }
+ ],
+ "script": "let on = true;\nlet weSet = false;\n\nfunction battery() {\n  try {\n    const d = cls(\"UIDevice\").currentDevice();\n    if (!d) return { pct: -1, charging: false };\n    d.setBatteryMonitoringEnabled_(true);\n    const l = Number(d.batteryLevel());\n    const pct = l >= 0 && l <= 1 ? Math.round(l * 100) : -1;\n    const st = Number(d.batteryState());\n    return { pct, charging: st === 2 || st === 3 };\n  } catch (e) { return { pct: -1, charging: false }; }\n}\n\nfunction threshold() {\n  const v = Number(pref(\"at\"));\n  return Math.max(5, Math.min(50, isFinite(v) ? v : 20));\n}\nfunction setLPM(state) {\n  try { cls(\"NSProcessInfo\").processInfo().setLowPowerModeEnabled_(state); } catch (e) {}\n}\nfunction apply() {\n  if (!on) return;\n  const b = battery();\n  if (b.pct < 0) return;\n  const t = threshold();\n  if (b.pct <= t && !(pref(\"chargingSkip\") && b.charging)) {\n    if (!weSet) {\n      setLPM(true);\n      weSet = true;\n    }\n  } else if (b.pct > t + 5 && weSet) {\n    setLPM(false);\n    weSet = false;\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => {\n  on = s;\n  if (!on && weSet) { setLPM(false); weSet = false; }\n  if (on) apply();\n});\nevery(10, apply);\n"
+}
