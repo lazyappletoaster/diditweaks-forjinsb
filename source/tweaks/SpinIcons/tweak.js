@@ -1,5 +1,4 @@
 let on = true;
-let active = null;
 let lastSpin = 0;
 function num(key, def, mn, mx, step) {
   const v = Number(pref(key));
@@ -7,17 +6,8 @@ function num(key, def, mn, mx, step) {
   if (step) n = Math.round(n / step) * step;
   return n;
 }
-function finish() {
-  if (!active) return;
-  const a = active;
-  active = null;
-  try { a.stop(); } catch (e) {}
-  for (const icon of a.icons) {
-    try { icon.setTransform_([1, 0, 0, 1, 0, 0]); } catch (e) {}
-  }
-}
 function spin() {
-  if (!on || active) return;
+  if (!on) return;
   const now = Date.now();
   if (now - lastSpin < 1000) return;
   lastSpin = now;
@@ -25,25 +15,24 @@ function spin() {
   if (!icons.length) return;
   const turns = Math.round(num("turns", 1, 1, 5));
   const duration = num("duration", 1.2, 0.5, 3, 0.5);
-  const start = Date.now();
-  const stop = every(0.03, () => {
-    if (!on) { finish(); return; }
-    const p = Math.min(1, (Date.now() - start) / (duration * 1000));
-    const eased = p * p * (3 - 2 * p);
-    const a = turns * Math.PI * 2 * eased;
-    const c = Math.cos(a);
-    const s = Math.sin(a);
-    for (const icon of icons) {
-      try { icon.setTransform_([c, s, -s, c, 0, 0]); } catch (e) {}
-    }
-    if (p >= 1) finish();
-  });
-  active = { stop, icons };
+  let timing = null;
+  try { timing = cls("CAMediaTimingFunction").functionWithName_("easeInEaseOut"); } catch (e) {}
+  for (const icon of icons) {
+    try {
+      const anim = cls("CABasicAnimation").animationWithKeyPath_("transform.rotation.z");
+      if (!anim) return;
+      anim.setFromValue_(0);
+      anim.setToValue_(turns * Math.PI * 2);
+      anim.setDuration_(duration);
+      if (timing) anim.setTimingFunction_(timing);
+      icon.layer().addAnimation_forKey_(anim, "DiditSpin");
+    } catch (e) {}
+  }
 }
-for (const c of ["UIApplication", "UIWindow", "SBHomeScreenViewController"]) {
-  hook(c, "motionEnded:withEvent:", (self, orig, subtype, event) => {
-    orig(subtype, event);
-    if (on && Number(subtype) === 1) spin();
-  });
-}
-onSwitch(s => { on = s; if (!s) finish(); });
+hook("UIApplication", "motionEnded:withEvent:", (self, orig, subtype, event) => {
+  orig(subtype, event);
+  if (on && Number(subtype) === 1) {
+    try { spin(); } catch (e) { log("SpinIcons: " + e); }
+  }
+});
+onSwitch(s => { on = s; });

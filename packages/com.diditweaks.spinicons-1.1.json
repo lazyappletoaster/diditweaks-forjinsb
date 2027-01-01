@@ -1,0 +1,33 @@
+{
+ "id": "com.diditweaks.spinicons",
+ "name": "SpinIcons",
+ "version": "1.1",
+ "author": "Didi Tweaks",
+ "description": "Shake the device to spin all home screen icons.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "turns",
+   "title": "Number of turns",
+   "kind": "slider",
+   "default": 1,
+   "min": 1,
+   "max": 5,
+   "step": 1
+  },
+  {
+   "key": "duration",
+   "title": "Spin time (seconds)",
+   "kind": "slider",
+   "default": 1.2,
+   "min": 0.5,
+   "max": 3,
+   "step": 0.5
+  },
+  {
+   "kind": "note",
+   "title": "Shake the device to start the spin."
+  }
+ ],
+ "script": "let on = true;\nlet lastSpin = 0;\nfunction num(key, def, mn, mx, step) {\n  const v = Number(pref(key));\n  let n = Math.max(mn, Math.min(mx, isFinite(v) ? v : def));\n  if (step) n = Math.round(n / step) * step;\n  return n;\n}\nfunction spin() {\n  if (!on) return;\n  const now = Date.now();\n  if (now - lastSpin < 1000) return;\n  lastSpin = now;\n  const icons = views(\"SBIconView\");\n  if (!icons.length) return;\n  const turns = Math.round(num(\"turns\", 1, 1, 5));\n  const duration = num(\"duration\", 1.2, 0.5, 3, 0.5);\n  let timing = null;\n  try { timing = cls(\"CAMediaTimingFunction\").functionWithName_(\"easeInEaseOut\"); } catch (e) {}\n  for (const icon of icons) {\n    try {\n      const anim = cls(\"CABasicAnimation\").animationWithKeyPath_(\"transform.rotation.z\");\n      if (!anim) return;\n      anim.setFromValue_(0);\n      anim.setToValue_(turns * Math.PI * 2);\n      anim.setDuration_(duration);\n      if (timing) anim.setTimingFunction_(timing);\n      icon.layer().addAnimation_forKey_(anim, \"DiditSpin\");\n    } catch (e) {}\n  }\n}\nhook(\"UIApplication\", \"motionEnded:withEvent:\", (self, orig, subtype, event) => {\n  orig(subtype, event);\n  if (on && Number(subtype) === 1) {\n    try { spin(); } catch (e) { log(\"SpinIcons: \" + e); }\n  }\n});\nonSwitch(s => { on = s; });\n"
+}

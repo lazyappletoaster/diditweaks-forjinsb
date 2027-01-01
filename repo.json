@@ -245,12 +245,12 @@
   {
    "id": "com.diditweaks.graviboardlite",
    "name": "GraviboardLite",
-   "version": "1.0",
+   "version": "1.1",
    "author": "Didi Tweaks",
    "description": "Shake the device to drop the icons with gravity, then put them back.",
    "section": "Fun",
-   "file": "packages/com.diditweaks.graviboardlite-1.0.json",
-   "sha256": "6b42915ee8aaae777a099da89907fbe9390f05ced11afd3a8e15546361992373"
+   "file": "packages/com.diditweaks.graviboardlite-1.1.json",
+   "sha256": "b013a733f9453e67bd5ef5108f682d1a11a4025ba65cfeb0992c374d8f677a04"
   },
   {
    "id": "com.diditweaks.gridswitcher",
@@ -625,12 +625,12 @@
   {
    "id": "com.diditweaks.spinicons",
    "name": "SpinIcons",
-   "version": "1.0",
+   "version": "1.1",
    "author": "Didi Tweaks",
    "description": "Shake the device to spin all home screen icons.",
    "section": "Fun",
-   "file": "packages/com.diditweaks.spinicons-1.0.json",
-   "sha256": "603aa2d080953348c26235895b7bb070b22d59c293b217557babbf9678dd49fb"
+   "file": "packages/com.diditweaks.spinicons-1.1.json",
+   "sha256": "a4d75402568a1139acd6fe7760c2d703b39fde9839be31f643e842df9f7b0534"
   },
   {
    "id": "com.diditweaks.springtomizelite",

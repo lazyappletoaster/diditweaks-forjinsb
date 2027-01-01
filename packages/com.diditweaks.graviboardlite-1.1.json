@@ -1,0 +1,33 @@
+{
+ "id": "com.diditweaks.graviboardlite",
+ "name": "GraviboardLite",
+ "version": "1.1",
+ "author": "Didi Tweaks",
+ "description": "Shake the device to drop the icons with gravity, then put them back.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "duration",
+   "title": "Drop for (seconds)",
+   "kind": "slider",
+   "default": 6,
+   "min": 3,
+   "max": 10,
+   "step": 0.5
+  },
+  {
+   "key": "bounce",
+   "title": "Bounce (%)",
+   "kind": "slider",
+   "default": 55,
+   "min": 0,
+   "max": 80,
+   "step": 5
+  },
+  {
+   "kind": "note",
+   "title": "Shake the device to start the drop."
+  }
+ ],
+ "script": "let on = true;\nlet lastDrop = 0;\nfunction num(key, def, mn, mx) {\n  const v = Number(pref(key));\n  return Math.max(mn, Math.min(mx, isFinite(v) ? v : def));\n}\nfunction drop() {\n  const now = Date.now();\n  if (now - lastDrop < 1000) return;\n  lastDrop = now;\n  let screen;\n  try { screen = cls(\"UIScreen\").mainScreen().bounds(); } catch (e) { return; }\n  const W = screen[2];\n  const H = screen[3];\n  const duration = num(\"duration\", 6, 3, 10);\n  const bounce = num(\"bounce\", 55, 0, 80) / 100;\n  const grav = 1500;\n  const dt = 0.05;\n  const steps = Math.max(1, Math.ceil(duration / dt));\n  const NSValue = cls(\"NSValue\");\n  if (!NSValue) return;\n  let count = 0;\n  for (const icon of views(\"SBIconView\")) {\n    try {\n      if (!on) break;\n      const win = icon.window();\n      if (!win) continue;\n      const c0 = icon.center();\n      if (!c0) continue;\n      const p = icon.convertPoint_toView_(c0, win);\n      const sx = p[0];\n      const sy = p[1];\n      if (sy < -40 || sy > H + 40) continue;\n      const b = icon.bounds();\n      const w = b[2] || 58;\n      const h = b[3] || 58;\n      const floor = H - h / 2;\n      const minX = w / 2;\n      const maxX = W - w / 2;\n      let x = sx;\n      let y = sy;\n      let vx = (Math.random() - 0.5) * 120;\n      let vy = Math.random() * 80;\n      const vals = [NSValue.valueWithCGPoint_([0, 0])];\n      const times = [0];\n      for (let i = 1; i <= steps; i++) {\n        vy += grav * dt;\n        x += vx * dt;\n        y += vy * dt;\n        if (y > floor) {\n          y = floor;\n          vy = -vy * bounce;\n          if (Math.abs(vy) < 50) vy = 0;\n          vx *= 0.9;\n        }\n        if (x < minX) { x = minX; vx = -vx * 0.5; }\n        if (x > maxX) { x = maxX; vx = -vx * 0.5; }\n        vals.push(NSValue.valueWithCGPoint_([x - sx, y - sy]));\n        times.push(i / steps);\n      }\n      const anim = cls(\"CAKeyframeAnimation\").animationWithKeyPath_(\"transform.translation\");\n      if (!anim) return;\n      anim.setValues_(vals);\n      anim.setKeyTimes_(times);\n      anim.setDuration_(duration);\n      anim.setCalculationMode_(\"linear\");\n      icon.layer().addAnimation_forKey_(anim, \"DiditGravity\");\n      count++;\n    } catch (e) {}\n  }\n  if (count) log(\"GraviboardLite: dropped \" + count + \" icon(s)\");\n}\nhook(\"UIApplication\", \"motionEnded:withEvent:\", (self, orig, subtype, event) => {\n  orig(subtype, event);\n  if (on && Number(subtype) === 1) {\n    try { drop(); } catch (e) { log(\"GraviboardLite: \" + e); }\n  }\n});\nonSwitch(s => { on = s; });\n"
+}
