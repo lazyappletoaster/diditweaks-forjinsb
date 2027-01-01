@@ -1,11 +1,13 @@
 # Didi Tweaks
 
-70 famous SpringBoard tweaks recreated as JavaScript tweaks for [jinsb](https://github.com/34306/jinsb).
+70 famous SpringBoard tweaks recreated as JavaScript tweaks for [jinsb](https://github.com/34306/jinsb). Aiming for more than a thousand tweaks in the future until Dopamine 4.
 They use the jinsb source format (`source.json`, `tweaks/<Name>/package.json`, `tweaks/<Name>/tweak.js`).
 
 No tweak here repeats a tweak that jinsb already has. The built-in native tweaks (NetHUD, 2nd, MilkyWay,
 Atria, Dock5, DuoMirror, Cylinder, Themes, Fonts, KeyboardStyle, ClipLog, RealActionButton), the built-in
 source tweaks (ClearDock, LabelFade, NoPageDots) and the app tweaks are not included.
+
+Note: Closing jinsb app may stop the tweaks.
 
 ## Add the source to jinsb
 
