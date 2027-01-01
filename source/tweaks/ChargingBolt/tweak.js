@@ -7,6 +7,25 @@ function charging() {
     return Number(d.batteryState()) === 2;
   } catch (e) { return false; }
 }
+function pulse(label, show, onPulse) {
+  try {
+    const layer = label.layer();
+    if (!show || !onPulse) {
+      layer.removeAnimationForKey_("DiditBolt");
+      return;
+    }
+    if (layer.animationForKey_("DiditBolt")) return;
+    const anim = cls("CABasicAnimation").animationWithKeyPath_("transform.scale");
+    if (!anim) return;
+    anim.setFromValue_(1);
+    anim.setToValue_(1.12);
+    anim.setDuration_(0.55);
+    anim.setAutoreverses_(true);
+    anim.setRepeatCount_(1e9);
+    anim.setTimingFunction_(cls("CAMediaTimingFunction").functionWithName_("easeInEaseOut"));
+    layer.addAnimation_forKey_(anim, "DiditBolt");
+  } catch (e) {}
+}
 function apply() {
   const bars = views("UIStatusBar");
   if (!bars.length) return;
@@ -14,6 +33,7 @@ function apply() {
   const symbol = String(pref("symbol") || "⚡");
   const raw = Number(pref("size"));
   const size = Math.max(8, Math.min(20, isFinite(raw) ? raw : 12));
+  const onPulse = on && !!pref("pulse");
   for (const bar of bars) {
     let label = null;
     try { label = bar.viewWithTag_(TAG); } catch (e) {}
@@ -35,21 +55,11 @@ function apply() {
         label.setText_(symbol);
         label.setHidden_(!show);
       } catch (e) {}
+      pulse(label, show, onPulse);
     }
-  }
-}
-function pulse() {
-  if (!on || !pref("pulse")) return;
-  const s = 1 + Math.sin(Date.now() / 280) * 0.12;
-  for (const bar of views("UIStatusBar")) {
-    try {
-      const label = bar.viewWithTag_(TAG);
-      if (label && !label.isHidden()) label.setTransform_([s, 0, 0, s, 0, 0]);
-    } catch (e) {}
   }
 }
 apply();
 onPrefs(apply);
 onSwitch(s => { on = s; apply(); });
 every(1.5, apply);
-every(0.15, pulse);

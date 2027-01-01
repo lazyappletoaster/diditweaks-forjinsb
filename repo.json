@@ -25,12 +25,12 @@
   {
    "id": "com.diditweaks.bannerbounce",
    "name": "BannerBounce",
-   "version": "1.0",
+   "version": "1.1",
    "author": "Didi Tweaks",
    "description": "Makes notification banners pop and bounce when they appear.",
    "section": "Fun",
-   "file": "packages/com.diditweaks.bannerbounce-1.0.json",
-   "sha256": "6bcbb6cbfb3ed783af202d20afa5fd3303a3a725f0884c1152563cb5ec05b7d8"
+   "file": "packages/com.diditweaks.bannerbounce-1.1.json",
+   "sha256": "30db93e1f802f1720966ebf45676a6aa1b7947785633df5292eba55c7cc08caf"
   },
   {
    "id": "com.diditweaks.batterycolor",
@@ -105,12 +105,12 @@
   {
    "id": "com.diditweaks.chargingbolt",
    "name": "ChargingBolt",
-   "version": "1.0",
+   "version": "1.1",
    "author": "Didi Tweaks",
    "description": "Shows a pulsing bolt in the status bar while the device charges.",
    "section": "Fun",
-   "file": "packages/com.diditweaks.chargingbolt-1.0.json",
-   "sha256": "1fa371b4f32a525042103d60fad9b37203d4448ffb2d9321fbb303d464415c5f"
+   "file": "packages/com.diditweaks.chargingbolt-1.1.json",
+   "sha256": "6d0444842fe4cbb2c2200edad038bec1b8a019c6fe33715ee1bd5b75d03448ca"
   },
   {
    "id": "com.diditweaks.cleanstatusbar",
@@ -195,22 +195,22 @@
   {
    "id": "com.diditweaks.coverflow",
    "name": "CoverFlow",
-   "version": "1.0",
+   "version": "1.1",
    "author": "Didi Tweaks",
    "description": "Tilts the app switcher cards like a cover flow.",
    "section": "Fun",
-   "file": "packages/com.diditweaks.coverflow-1.0.json",
-   "sha256": "c80cc8d3ed2a5be2ade58cefbf03b138a04b0102b17947ad759b62cb84941977"
+   "file": "packages/com.diditweaks.coverflow-1.1.json",
+   "sha256": "fe22663fd0ebd43521012636a5c38111cbba8fe603ab9528d98b72fa086aeeec"
   },
   {
    "id": "com.diditweaks.dockbounce",
    "name": "DockBounce",
-   "version": "1.0",
+   "version": "1.1",
    "author": "Didi Tweaks",
    "description": "Makes icons in the dock bounce when you tap them.",
    "section": "Fun",
-   "file": "packages/com.diditweaks.dockbounce-1.0.json",
-   "sha256": "0dfd2455105ea29e646e025d1611234d1e9f4e851778baf5fa4f68dbe78dda51"
+   "file": "packages/com.diditweaks.dockbounce-1.1.json",
+   "sha256": "7080dac5b65dfde504fc980f2852b8cf56b3abf6f18c6936ba340ea7bd71f508"
   },
   {
    "id": "com.diditweaks.emojiclock",
@@ -355,12 +355,12 @@
   {
    "id": "com.diditweaks.iconbounce",
    "name": "IconBounce",
-   "version": "1.0",
+   "version": "1.1",
    "author": "Didi Tweaks",
    "description": "Makes app icons bounce when you tap them.",
    "section": "Fun",
-   "file": "packages/com.diditweaks.iconbounce-1.0.json",
-   "sha256": "73af0460071495226eb1dd24112dcec4c91ed077164f56e38097ba759ece629c"
+   "file": "packages/com.diditweaks.iconbounce-1.1.json",
+   "sha256": "273fb40ad881065af1f35660a7b17f3acdade31a6e0f955709910d62eb3ccd7d"
   },
   {
    "id": "com.diditweaks.iconrenamer",
@@ -405,12 +405,12 @@
   {
    "id": "com.diditweaks.lockglyphlite",
    "name": "LockGlyphLite",
-   "version": "1.0",
+   "version": "1.1",
    "author": "Didi Tweaks",
    "description": "Shows a glowing ring at the bottom of the lock screen.",
    "section": "Fun",
-   "file": "packages/com.diditweaks.lockglyphlite-1.0.json",
-   "sha256": "9462421859e20cfb509913dd732be18239068c3a4ada5e991b6c1e70795e8051"
+   "file": "packages/com.diditweaks.lockglyphlite-1.1.json",
+   "sha256": "48d5aec00fce0fd684cad42d529ada955650996434e3a0c2c2717768e7227423"
   },
   {
    "id": "com.diditweaks.locknote",
@@ -545,22 +545,22 @@
   {
    "id": "com.diditweaks.nyancat",
    "name": "NyanCat",
-   "version": "1.0",
+   "version": "1.1",
    "author": "Didi Tweaks",
    "description": "Moves a small Nyan Cat (or your own text) across the top of the screen.",
    "section": "Fun",
-   "file": "packages/com.diditweaks.nyancat-1.0.json",
-   "sha256": "7ba6362c5bf22151aae7a050fbcfc8e6374928ae8b692fa3c8157a87c1d154e3"
+   "file": "packages/com.diditweaks.nyancat-1.1.json",
+   "sha256": "f76595eaa79487ebab43d59080d5637faa1770141a45b1c252482f5a041782bd"
   },
   {
    "id": "com.diditweaks.passcodebounce",
    "name": "PasscodeBounce",
-   "version": "1.0",
+   "version": "1.1",
    "author": "Didi Tweaks",
    "description": "Makes passcode keypad buttons bounce when you press them.",
    "section": "Fun",
-   "file": "packages/com.diditweaks.passcodebounce-1.0.json",
-   "sha256": "ec3bc85f79f6d06f01e81387a238347bc3a856421a99680e5bf436e018329a0b"
+   "file": "packages/com.diditweaks.passcodebounce-1.1.json",
+   "sha256": "4142a5f88ae9c98ace68cef44e329a68dab76c1ea09c3ff1a593ccee239d7b10"
   },
   {
    "id": "com.diditweaks.reducemotion",
@@ -605,12 +605,12 @@
   {
    "id": "com.diditweaks.snowfall",
    "name": "SnowFall",
-   "version": "1.0",
+   "version": "1.1",
    "author": "Didi Tweaks",
    "description": "Lets snow fall over the home screen.",
    "section": "Fun",
-   "file": "packages/com.diditweaks.snowfall-1.0.json",
-   "sha256": "5f8302d245e39205fbd0d98ce98dcdcd53cbdacd691852ec88f30f31c6abbfaa"
+   "file": "packages/com.diditweaks.snowfall-1.1.json",
+   "sha256": "55ce8a3fe17e103c73366ad93fbe219ffd561c4d91b39e11e86cc34c52aec9b0"
   },
   {
    "id": "com.diditweaks.sonuslite",

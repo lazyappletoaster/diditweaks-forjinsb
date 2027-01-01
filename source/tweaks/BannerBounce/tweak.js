@@ -7,9 +7,14 @@ function peak() {
 function bounce(view) {
   if (!on) return;
   const p = peak();
-  try { view.setTransform_([0.86, 0, 0, 0.86, 0, 0]); } catch (e) {}
-  after(0.08, () => { if (on) { try { view.setTransform_([p, 0, 0, p, 0, 0]); } catch (e) {} } });
-  after(0.18, () => { try { view.setTransform_([1, 0, 0, 1, 0, 0]); } catch (e) {} });
+  try {
+    const anim = cls("CAKeyframeAnimation").animationWithKeyPath_("transform.scale");
+    if (!anim) return;
+    anim.setValues_([1, 0.86, p, 1]);
+    anim.setKeyTimes_([0, 0.35, 0.7, 1]);
+    anim.setDuration_(0.32);
+    view.layer().addAnimation_forKey_(anim, "DiditBannerBounce");
+  } catch (e) {}
 }
 for (const c of classes) {
   hook(c, "didMoveToWindow", (self, orig) => {
@@ -17,11 +22,4 @@ for (const c of classes) {
     bounce(self);
   });
 }
-function reset() {
-  for (const c of classes) {
-    for (const v of views(c)) {
-      try { v.setTransform_([1, 0, 0, 1, 0, 0]); } catch (e) {}
-    }
-  }
-}
-onSwitch(s => { on = s; if (!s) reset(); });
+onSwitch(s => { on = s; });

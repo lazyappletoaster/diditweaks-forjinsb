@@ -131,3 +131,7 @@ Or build it again:
 
 These are recreations written for the jinsb JavaScript runtime. iOS class names can change between iOS
 versions. If a class or method is not there, the script logs a line in jinsb's log and keeps going where it can.
+
+Moving tweaks (SnowFall, NyanCat, pulses and bounces) use Core Animation, so they run at screen refresh rate
+and keep moving after jinsb is closed. Other tweaks keep running after jinsb is closed when jinsb 2.4.0 or
+later is used and "Stay without jinsb" is on. Check the log for `[STAY] ... did not start there` lines.

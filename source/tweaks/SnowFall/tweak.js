@@ -1,6 +1,8 @@
 let on = true;
-let flakes = [];
 let host = null;
+let box = null;
+let flakes = [];
+const TAG = 3432412;
 const colors = {
   White: [1, 1, 1], Blue: [0.75, 0.88, 1], Pink: [1, 0.8, 0.9], Yellow: [1, 0.95, 0.7],
 };
@@ -22,62 +24,80 @@ function largestWindow() {
 }
 function clear() {
   for (const f of flakes) {
-    try { f.view.removeFromSuperview(); } catch (e) {}
+    try { f.layer().removeAllAnimations(); } catch (e) {}
   }
   flakes = [];
+  if (box) { try { box.removeFromSuperview(); } catch (e) {} }
+  box = null;
+  host = null;
 }
 function build() {
   clear();
+  if (!on) return;
   host = largestWindow();
   if (!host) return;
-  const b = host.bounds();
+  let b;
+  try { b = host.bounds(); } catch (e) { host = null; return; }
+  const W = Math.max(1, b[2]);
+  const H = Math.max(1, b[3]);
   const n = Math.round(num("count", 30, 10, 60));
   const c = colors[pref("color")] || colors.White;
+  const speed = num("speed", 1.5, 1, 3);
+  const NSValue = cls("NSValue");
+  const CAK = cls("CAKeyframeAnimation");
+  if (!NSValue || !CAK) return;
+  try {
+    box = cls("UIView").alloc().init();
+    box.setTag_(TAG);
+    box.setFrame_([0, 0, W, H]);
+    box.setUserInteractionEnabled_(false);
+    box.setBackgroundColor_(cls("UIColor").clearColor());
+    host.addSubview_(box);
+  } catch (e) { box = null; host = null; return; }
   for (let i = 0; i < n; i++) {
     try {
       const size = 3 + Math.random() * 5;
+      const x = Math.random() * W;
       const view = cls("UIView").alloc().init();
-      const x = Math.random() * Math.max(1, b[2]);
-      const y = Math.random() * Math.max(1, b[3]);
-      view.setFrame_([x, y, size, size]);
+      view.setFrame_([x, -size, size, size]);
       view.setUserInteractionEnabled_(false);
       view.setBackgroundColor_(cls("UIColor").colorWithRed_green_blue_alpha_(c[0], c[1], c[2], 0.85));
       view.layer().setCornerRadius_(size / 2);
-      host.addSubview_(view);
-      flakes.push({
-        view, x, y, size,
-        vy: 20 + Math.random() * 35,
-        drift: (Math.random() - 0.5) * 18,
-        phase: Math.random() * 6.28,
-      });
+      box.addSubview_(view);
+      const vy = 22 + Math.random() * 38;
+      const duration = (H + 2 * size) / (vy * speed);
+      const amp = 8 + Math.random() * 14;
+      const phase = Math.random() * Math.PI * 2;
+      const drift = (Math.random() - 0.5) * 60;
+      const base = Math.sin(phase);
+      const vals = [], times = [];
+      const steps = 10;
+      for (let k = 0; k <= steps; k++) {
+        const t = k / steps;
+        const dx = drift * t + amp * (Math.sin(phase + t * Math.PI * 2) - base);
+        vals.push(NSValue.valueWithCGPoint_([dx, (H + 2 * size) * t]));
+        times.push(t);
+      }
+      const anim = CAK.animationWithKeyPath_("transform.translation");
+      anim.setValues_(vals);
+      anim.setKeyTimes_(times);
+      anim.setDuration_(duration);
+      anim.setCalculationMode_("linear");
+      anim.setRepeatCount_(1e9);
+      anim.setTimeOffset_(Math.random() * duration);
+      view.layer().addAnimation_forKey_(anim, "DiditSnow");
+      flakes.push(view);
     } catch (e) {}
   }
 }
-function tick() {
+function ensure() {
   if (!on) return;
-  if (!flakes.length) {
-    build();
-    if (!flakes.length) return;
-  }
+  if (!box || !box.superview()) { build(); return; }
   try {
-    if (!flakes[0].view.superview()) { build(); return; }
-  } catch (e) { build(); return; }
-  const b = host && host.bounds ? host.bounds() : null;
-  if (!b) return;
-  const speed = num("speed", 1.5, 1, 3);
-  const dt = 0.05;
-  const t = Date.now() / 400;
-  for (const f of flakes) {
-    f.y += f.vy * speed * dt;
-    f.x += (f.drift + Math.sin(t + f.phase) * 12) * dt;
-    if (f.y > b[3] + f.size) {
-      f.y = -f.size;
-      f.x = Math.random() * Math.max(1, b[2]);
-    }
-    if (f.x < -f.size) f.x = b[2] + f.size;
-    if (f.x > b[2] + f.size) f.x = -f.size;
-    try { f.view.setFrame_([f.x, f.y, f.size, f.size]); } catch (e) {}
-  }
+    const b = host && host.bounds ? host.bounds() : null;
+    const c = box.bounds();
+    if (!b || Math.abs(b[2] - c[2]) > 1 || Math.abs(b[3] - c[3]) > 1) build();
+  } catch (e) { build(); }
 }
 function refresh() {
   if (on) build();
@@ -85,4 +105,5 @@ function refresh() {
 }
 onPrefs(refresh);
 onSwitch(s => { on = s; refresh(); });
-every(0.05, tick);
+build();
+every(2, ensure);

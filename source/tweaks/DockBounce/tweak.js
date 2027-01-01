@@ -22,9 +22,14 @@ function bounce(icon) {
   const s = num();
   const dip = 1 - s;
   const up = 1 + s;
-  try { icon.setTransform_([dip, 0, 0, dip, 0, 0]); } catch (e) {}
-  after(0.07, () => { if (on) { try { icon.setTransform_([up, 0, 0, up, 0, 0]); } catch (e) {} } });
-  after(0.16, () => { try { icon.setTransform_([1, 0, 0, 1, 0, 0]); } catch (e) {} });
+  try {
+    const anim = cls("CAKeyframeAnimation").animationWithKeyPath_("transform.scale");
+    if (!anim) return;
+    anim.setValues_([1, dip, up, 1]);
+    anim.setKeyTimes_([0, 0.35, 0.7, 1]);
+    anim.setDuration_(0.22);
+    icon.layer().addAnimation_forKey_(anim, "DiditDockBounce");
+  } catch (e) {}
 }
 hook("SBIconView", "setHighlighted:", (self, orig, highlighted) => {
   orig(highlighted);

@@ -34,4 +34,4 @@ function apply() {
 apply();
 onPrefs(apply);
 onSwitch(s => { on = s; apply(); });
-every(0.4, () => { if (on) apply(); });
+every(0.1, () => { if (on) apply(); });

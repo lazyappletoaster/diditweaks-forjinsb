@@ -1,0 +1,41 @@
+{
+ "id": "com.diditweaks.snowfall",
+ "name": "SnowFall",
+ "version": "1.1",
+ "author": "Didi Tweaks",
+ "description": "Lets snow fall over the home screen.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "count",
+   "title": "Snowflakes",
+   "kind": "slider",
+   "default": 30,
+   "min": 10,
+   "max": 60,
+   "step": 5
+  },
+  {
+   "key": "speed",
+   "title": "Fall speed",
+   "kind": "slider",
+   "default": 1.5,
+   "min": 1,
+   "max": 3,
+   "step": 0.5
+  },
+  {
+   "key": "color",
+   "title": "Snowflake color",
+   "kind": "choice",
+   "default": "White",
+   "options": [
+    "White",
+    "Blue",
+    "Pink",
+    "Yellow"
+   ]
+  }
+ ],
+ "script": "let on = true;\nlet host = null;\nlet box = null;\nlet flakes = [];\nconst TAG = 3432412;\nconst colors = {\n  White: [1, 1, 1], Blue: [0.75, 0.88, 1], Pink: [1, 0.8, 0.9], Yellow: [1, 0.95, 0.7],\n};\nfunction num(key, def, mn, mx) {\n  const v = Number(pref(key));\n  return Math.max(mn, Math.min(mx, isFinite(v) ? v : def));\n}\nfunction largestWindow() {\n  let best = null, area = 0;\n  for (const w of views(\"UIWindow\")) {\n    try {\n      if (w.isHidden()) continue;\n      const b = w.bounds();\n      const a = b[2] * b[3];\n      if (a > area) { area = a; best = w; }\n    } catch (e) {}\n  }\n  return best;\n}\nfunction clear() {\n  for (const f of flakes) {\n    try { f.layer().removeAllAnimations(); } catch (e) {}\n  }\n  flakes = [];\n  if (box) { try { box.removeFromSuperview(); } catch (e) {} }\n  box = null;\n  host = null;\n}\nfunction build() {\n  clear();\n  if (!on) return;\n  host = largestWindow();\n  if (!host) return;\n  let b;\n  try { b = host.bounds(); } catch (e) { host = null; return; }\n  const W = Math.max(1, b[2]);\n  const H = Math.max(1, b[3]);\n  const n = Math.round(num(\"count\", 30, 10, 60));\n  const c = colors[pref(\"color\")] || colors.White;\n  const speed = num(\"speed\", 1.5, 1, 3);\n  const NSValue = cls(\"NSValue\");\n  const CAK = cls(\"CAKeyframeAnimation\");\n  if (!NSValue || !CAK) return;\n  try {\n    box = cls(\"UIView\").alloc().init();\n    box.setTag_(TAG);\n    box.setFrame_([0, 0, W, H]);\n    box.setUserInteractionEnabled_(false);\n    box.setBackgroundColor_(cls(\"UIColor\").clearColor());\n    host.addSubview_(box);\n  } catch (e) { box = null; host = null; return; }\n  for (let i = 0; i < n; i++) {\n    try {\n      const size = 3 + Math.random() * 5;\n      const x = Math.random() * W;\n      const view = cls(\"UIView\").alloc().init();\n      view.setFrame_([x, -size, size, size]);\n      view.setUserInteractionEnabled_(false);\n      view.setBackgroundColor_(cls(\"UIColor\").colorWithRed_green_blue_alpha_(c[0], c[1], c[2], 0.85));\n      view.layer().setCornerRadius_(size / 2);\n      box.addSubview_(view);\n      const vy = 22 + Math.random() * 38;\n      const duration = (H + 2 * size) / (vy * speed);\n      const amp = 8 + Math.random() * 14;\n      const phase = Math.random() * Math.PI * 2;\n      const drift = (Math.random() - 0.5) * 60;\n      const base = Math.sin(phase);\n      const vals = [], times = [];\n      const steps = 10;\n      for (let k = 0; k <= steps; k++) {\n        const t = k / steps;\n        const dx = drift * t + amp * (Math.sin(phase + t * Math.PI * 2) - base);\n        vals.push(NSValue.valueWithCGPoint_([dx, (H + 2 * size) * t]));\n        times.push(t);\n      }\n      const anim = CAK.animationWithKeyPath_(\"transform.translation\");\n      anim.setValues_(vals);\n      anim.setKeyTimes_(times);\n      anim.setDuration_(duration);\n      anim.setCalculationMode_(\"linear\");\n      anim.setRepeatCount_(1e9);\n      anim.setTimeOffset_(Math.random() * duration);\n      view.layer().addAnimation_forKey_(anim, \"DiditSnow\");\n      flakes.push(view);\n    } catch (e) {}\n  }\n}\nfunction ensure() {\n  if (!on) return;\n  if (!box || !box.superview()) { build(); return; }\n  try {\n    const b = host && host.bounds ? host.bounds() : null;\n    const c = box.bounds();\n    if (!b || Math.abs(b[2] - c[2]) > 1 || Math.abs(b[3] - c[3]) > 1) build();\n  } catch (e) { build(); }\n}\nfunction refresh() {\n  if (on) build();\n  else clear();\n}\nonPrefs(refresh);\nonSwitch(s => { on = s; refresh(); });\nbuild();\nevery(2, ensure);\n"
+}

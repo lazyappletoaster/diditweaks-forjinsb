@@ -13,9 +13,14 @@ function bounce(button) {
   const s = num();
   const dip = 1 - s;
   const up = 1 + s;
-  try { button.setTransform_([dip, 0, 0, dip, 0, 0]); } catch (e) {}
-  after(0.06, () => { if (on) { try { button.setTransform_([up, 0, 0, up, 0, 0]); } catch (e) {} } });
-  after(0.14, () => { try { button.setTransform_([1, 0, 0, 1, 0, 0]); } catch (e) {} });
+  try {
+    const anim = cls("CAKeyframeAnimation").animationWithKeyPath_("transform.scale");
+    if (!anim) return;
+    anim.setValues_([1, dip, up, 1]);
+    anim.setKeyTimes_([0, 0.35, 0.7, 1]);
+    anim.setDuration_(0.2);
+    button.layer().addAnimation_forKey_(anim, "DiditPasscodeBounce");
+  } catch (e) {}
 }
 for (const c of classes) {
   hook(c, "setHighlighted:", (self, orig, highlighted) => {

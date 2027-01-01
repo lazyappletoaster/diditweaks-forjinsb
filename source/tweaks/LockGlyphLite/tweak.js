@@ -32,14 +32,35 @@ function color() {
 }
 function clearRings() {
   for (const r of rings) {
+    try { r.layer().removeAllAnimations(); } catch (e) {}
     try { r.removeFromSuperview(); } catch (e) {}
   }
   rings = [];
+}
+function pulse(ring, onPulse) {
+  try {
+    const layer = ring.layer();
+    if (!onPulse) {
+      layer.removeAnimationForKey_("DiditPulse");
+      return;
+    }
+    if (layer.animationForKey_("DiditPulse")) return;
+    const anim = cls("CABasicAnimation").animationWithKeyPath_("transform.scale");
+    if (!anim) return;
+    anim.setFromValue_(1);
+    anim.setToValue_(1.06);
+    anim.setDuration_(0.7);
+    anim.setAutoreverses_(true);
+    anim.setRepeatCount_(1e9);
+    anim.setTimingFunction_(cls("CAMediaTimingFunction").functionWithName_("easeInEaseOut"));
+    layer.addAnimation_forKey_(anim, "DiditPulse");
+  } catch (e) {}
 }
 function apply() {
   const show = on && locked();
   if (!show) { clearRings(); return; }
   const size = num("size", 72, 40, 120);
+  const onPulse = on && !!pref("pulse");
   const next = [];
   for (const lock of views("SBLockScreenView")) {
     try {
@@ -58,24 +79,13 @@ function apply() {
       try { ring.layer().setBorderColor_(color().CGColor()); } catch (e) {}
       const b = lock.bounds();
       ring.setFrame_([(b[2] - size) / 2, b[3] - size - 90, size, size]);
+      pulse(ring, onPulse);
       next.push(ring);
     } catch (e) {}
   }
   rings = next;
 }
-function pulse() {
-  if (!on || !rings.length) return;
-  if (!pref("pulse")) {
-    for (const r of rings) { try { r.setTransform_([1, 0, 0, 1, 0, 0]); } catch (e) {} }
-    return;
-  }
-  const s = 1 + Math.sin(Date.now() / 350) * 0.06;
-  for (const r of rings) {
-    try { r.setTransform_([s, 0, 0, s, 0, 0]); } catch (e) {}
-  }
-}
 apply();
 onPrefs(apply);
 onSwitch(s => { on = s; apply(); });
 every(1, apply);
-every(0.05, pulse);

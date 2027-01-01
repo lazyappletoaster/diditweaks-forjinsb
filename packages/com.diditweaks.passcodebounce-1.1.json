@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.passcodebounce",
+ "name": "PasscodeBounce",
+ "version": "1.1",
+ "author": "Didi Tweaks",
+ "description": "Makes passcode keypad buttons bounce when you press them.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "strength",
+   "title": "Bounce strength (%)",
+   "kind": "slider",
+   "default": 20,
+   "min": 5,
+   "max": 40,
+   "step": 5
+  }
+ ],
+ "script": "let on = true;\nconst classes = [\"SBPasscodeNumberPadButton\", \"SBUIPasscodeNumberPadButton\", \"SBNumberPadButton\", \"SBPasscodeKeypadButton\"];\nconst last = new WeakMap();\nfunction num() {\n  const v = Number(pref(\"strength\"));\n  return Math.max(5, Math.min(40, isFinite(v) ? v : 20)) / 100;\n}\nfunction bounce(button) {\n  if (!on) return;\n  const now = Date.now();\n  if (last.has(button) && now - last.get(button) < 100) return;\n  last.set(button, now);\n  const s = num();\n  const dip = 1 - s;\n  const up = 1 + s;\n  try {\n    const anim = cls(\"CAKeyframeAnimation\").animationWithKeyPath_(\"transform.scale\");\n    if (!anim) return;\n    anim.setValues_([1, dip, up, 1]);\n    anim.setKeyTimes_([0, 0.35, 0.7, 1]);\n    anim.setDuration_(0.2);\n    button.layer().addAnimation_forKey_(anim, \"DiditPasscodeBounce\");\n  } catch (e) {}\n}\nfor (const c of classes) {\n  hook(c, \"setHighlighted:\", (self, orig, highlighted) => {\n    orig(highlighted);\n    if (highlighted) bounce(self);\n  });\n}\nonSwitch(s => { on = s; });\n"
+}
