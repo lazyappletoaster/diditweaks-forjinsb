@@ -4,7 +4,7 @@
  "version": "1.0",
  "author": "Didi Tweaks",
  "description": "Locks the screen to portrait orientation.",
- "section": "Mandatory",
+ "section": "System",
  "prefs": [],
  "script": "let on = true;\nconst classes = [\"UIViewController\", \"SBHomeScreenViewController\", \"SBLockScreenViewController\", \"SBApplication\"];\nfor (const c of classes) {\n  try { hook(c, \"supportedInterfaceOrientations\", (self, orig) => (on ? 2 : orig())); } catch (e) {}\n}\nfunction apply() {\n  if (!on) return;\n  for (const c of classes) {\n    for (const v of views(c)) {\n      try { if (v.respondsToSelector_(\"setNeedsUpdateOfSupportedInterfaceOrientations\")) v.setNeedsUpdateOfSupportedInterfaceOrientations(); } catch (e) {}\n    }\n  }\n}\napply();\nonSwitch(s => { on = s; if (on) apply(); });\nevery(2, () => { if (on) apply(); });\n"
 }

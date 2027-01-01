@@ -4,7 +4,7 @@
  "version": "1.0",
  "author": "Didi Tweaks",
  "description": "Makes the status bar clock bold.",
- "section": "Mandatory",
+ "section": "Status Bar",
  "prefs": [
   {
    "key": "size",

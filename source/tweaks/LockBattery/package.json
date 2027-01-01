@@ -3,7 +3,7 @@
   "name": "LockBattery",
   "version": "1.0",
   "author": "Didi Tweaks",
-  "section": "Mandatory",
+  "section": "Lock Screen",
   "description": "Shows the battery percent on the lock screen.",
   "prefs": [
     {

@@ -3,6 +3,6 @@
   "name": "NoStatusBar",
   "version": "1.0",
   "author": "Didi Tweaks",
-  "section": "Mandatory",
+  "section": "Status Bar",
   "description": "Hides the whole status bar."
 }

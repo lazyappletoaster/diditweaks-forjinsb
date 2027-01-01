@@ -6,41 +6,17 @@
   "section": "Status Bar",
   "description": "Hides chosen items in the status bar.",
   "prefs": [
-    {
-      "key": "hideTime",
-      "title": "Hide time",
-      "kind": "switch",
-      "default": true
-    },
-    {
-      "key": "hideBattery",
-      "title": "Hide battery",
-      "kind": "switch",
-      "default": true
-    },
-    {
-      "key": "hideCarrier",
-      "title": "Hide carrier",
-      "kind": "switch",
-      "default": false
-    },
-    {
-      "key": "hideSignal",
-      "title": "Hide signal bars",
-      "kind": "switch",
-      "default": false
-    },
-    {
-      "key": "hideWiFi",
-      "title": "Hide Wi-Fi",
-      "kind": "switch",
-      "default": false
-    },
-    {
-      "key": "hideData",
-      "title": "Hide data indicator",
-      "kind": "switch",
-      "default": false
-    }
+    { "key": "hideTime", "title": "Hide time", "kind": "switch", "default": true },
+    { "key": "hideBattery", "title": "Hide battery", "kind": "switch", "default": true },
+    { "key": "hideCarrier", "title": "Hide carrier", "kind": "switch", "default": false },
+    { "key": "hideSignal", "title": "Hide signal bars", "kind": "switch", "default": false },
+    { "key": "hideWiFi", "title": "Hide Wi-Fi", "kind": "switch", "default": false },
+    { "key": "hideData", "title": "Hide data indicator", "kind": "switch", "default": false },
+    { "key": "hideBluetooth", "title": "Hide Bluetooth", "kind": "switch", "default": false },
+    { "key": "hideLocation", "title": "Hide location", "kind": "switch", "default": false },
+    { "key": "hideAlarm", "title": "Hide alarm", "kind": "switch", "default": false },
+    { "key": "hideRotation", "title": "Hide rotation lock", "kind": "switch", "default": false },
+    { "key": "hideAirplane", "title": "Hide airplane mode", "kind": "switch", "default": false },
+    { "key": "hideVPN", "title": "Hide VPN", "kind": "switch", "default": false }
   ]
 }

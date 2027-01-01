@@ -4,7 +4,7 @@
  "version": "1.0",
  "author": "Didi Tweaks",
  "description": "Shows the battery percent on the lock screen.",
- "section": "Mandatory",
+ "section": "Lock Screen",
  "prefs": [
   {
    "key": "showCharging",

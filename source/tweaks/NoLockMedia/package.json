@@ -3,6 +3,6 @@
   "name": "NoLockMedia",
   "version": "1.0",
   "author": "Didi Tweaks",
-  "section": "Mandatory",
+  "section": "Lock Screen",
   "description": "Hides the media player on the lock screen."
 }

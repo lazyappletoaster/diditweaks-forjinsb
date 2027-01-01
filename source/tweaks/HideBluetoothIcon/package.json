@@ -1,8 +1,0 @@
-{
-  "id": "com.diditweaks.hidebluetoothicon",
-  "name": "HideBluetoothIcon",
-  "version": "1.0",
-  "author": "Didi Tweaks",
-  "section": "Mandatory",
-  "description": "Hides the Bluetooth symbol in the status bar."
-}

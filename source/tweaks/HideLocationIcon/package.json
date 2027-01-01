@@ -1,8 +1,0 @@
-{
-  "id": "com.diditweaks.hidelocationicon",
-  "name": "HideLocationIcon",
-  "version": "1.0",
-  "author": "Didi Tweaks",
-  "section": "Mandatory",
-  "description": "Hides the location arrow in the status bar."
-}

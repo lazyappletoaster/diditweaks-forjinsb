@@ -3,7 +3,7 @@
   "name": "SwitcherShadow",
   "version": "1.0",
   "author": "Didi Tweaks",
-  "section": "Mandatory",
+  "section": "App Switcher",
   "description": "Adds a soft shadow behind app switcher cards.",
   "prefs": [
     {

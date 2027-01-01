@@ -3,7 +3,7 @@
   "name": "ColorTime",
   "version": "1.0",
   "author": "Didi Tweaks",
-  "section": "Mandatory",
+  "section": "Status Bar",
   "description": "Colors the status bar clock text.",
   "prefs": [
     {

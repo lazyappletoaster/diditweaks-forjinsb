@@ -3,7 +3,7 @@
   "name": "ColorLockClock",
   "version": "1.0",
   "author": "Didi Tweaks",
-  "section": "Mandatory",
+  "section": "Lock Screen",
   "description": "Colors the time and date on the lock screen.",
   "prefs": [
     {

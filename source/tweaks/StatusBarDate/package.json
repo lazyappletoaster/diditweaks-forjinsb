@@ -3,7 +3,7 @@
   "name": "StatusBarDate",
   "version": "1.0",
   "author": "Didi Tweaks",
-  "section": "Mandatory",
+  "section": "Status Bar",
   "description": "Shows the date with the clock in the status bar.",
   "prefs": [
     {

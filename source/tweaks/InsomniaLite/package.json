@@ -3,7 +3,7 @@
   "name": "InsomniaLite",
   "version": "1.0",
   "author": "Didi Tweaks",
-  "section": "Mandatory",
+  "section": "System",
   "description": "Keeps the screen awake. You can limit it to charging only.",
   "prefs": [
     {

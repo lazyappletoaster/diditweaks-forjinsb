@@ -4,7 +4,7 @@
  "version": "1.0",
  "author": "Didi Tweaks",
  "description": "Shows seconds in the status bar clock.",
- "section": "Mandatory",
+ "section": "Status Bar",
  "prefs": [
   {
    "key": "twentyFour",

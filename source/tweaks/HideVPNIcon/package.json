@@ -1,8 +1,0 @@
-{
-  "id": "com.diditweaks.hidevpnicon",
-  "name": "HideVPNIcon",
-  "version": "1.0",
-  "author": "Didi Tweaks",
-  "section": "Mandatory",
-  "description": "Hides the VPN symbol in the status bar."
-}

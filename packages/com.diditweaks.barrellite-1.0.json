@@ -4,7 +4,7 @@
  "version": "1.0",
  "author": "Didi Tweaks",
  "description": "Adds a 3D cube or flip effect when you change home screen pages.",
- "section": "Mandatory",
+ "section": "Home Screen",
  "prefs": [
   {
    "key": "effect",

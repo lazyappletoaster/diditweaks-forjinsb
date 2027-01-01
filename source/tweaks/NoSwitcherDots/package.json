@@ -3,6 +3,6 @@
   "name": "NoSwitcherDots",
   "version": "1.0",
   "author": "Didi Tweaks",
-  "section": "Mandatory",
+  "section": "App Switcher",
   "description": "Hides the page dots in the app switcher."
 }

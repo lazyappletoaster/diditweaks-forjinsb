@@ -1,8 +1,0 @@
-{
-  "id": "com.diditweaks.hidebattery",
-  "name": "HideBattery",
-  "version": "1.0",
-  "author": "Didi Tweaks",
-  "section": "Status Bar",
-  "description": "Hides the battery icon in the status bar."
-}

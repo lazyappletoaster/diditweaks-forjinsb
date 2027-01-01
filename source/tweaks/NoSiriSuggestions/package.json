@@ -3,6 +3,6 @@
   "name": "NoSiriSuggestions",
   "version": "1.0",
   "author": "Didi Tweaks",
-  "section": "Mandatory",
+  "section": "System",
   "description": "Hides Siri app suggestions on the lock screen and home screen."
 }

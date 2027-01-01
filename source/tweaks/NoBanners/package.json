@@ -3,6 +3,6 @@
   "name": "NoBanners",
   "version": "1.0",
   "author": "Didi Tweaks",
-  "section": "Mandatory",
+  "section": "System",
   "description": "Hides notification banners while they come in."
 }

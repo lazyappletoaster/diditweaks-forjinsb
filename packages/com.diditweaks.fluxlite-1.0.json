@@ -4,7 +4,7 @@
  "version": "1.0",
  "author": "Didi Tweaks",
  "description": "Adds a warm orange tint to the screen. Good at night.",
- "section": "Mandatory",
+ "section": "System",
  "prefs": [
   {
    "key": "strength",

@@ -3,6 +3,6 @@
   "name": "NotificationPrivacy",
   "version": "1.0",
   "author": "Didi Tweaks",
-  "section": "Mandatory",
+  "section": "Lock Screen",
   "description": "Hides notification text on the lock screen for privacy."
 }

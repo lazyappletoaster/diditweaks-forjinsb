@@ -3,6 +3,6 @@
   "name": "HideLockStatusBar",
   "version": "1.0",
   "author": "Didi Tweaks",
-  "section": "Mandatory",
+  "section": "Lock Screen",
   "description": "Hides the status bar only on the lock screen."
 }

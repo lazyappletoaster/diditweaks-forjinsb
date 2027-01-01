@@ -3,6 +3,6 @@
   "name": "RotationInhibitor",
   "version": "1.0",
   "author": "Didi Tweaks",
-  "section": "Mandatory",
+  "section": "System",
   "description": "Locks the screen to portrait orientation."
 }

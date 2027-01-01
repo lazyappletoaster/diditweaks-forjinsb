@@ -8,9 +8,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Shows a battery bar and percent in the status bar.",
-   "section": "Mandatory",
+   "section": "Status Bar",
    "file": "packages/com.diditweaks.alkalinelite-1.0.json",
-   "sha256": "77a71e9fe2fe1794681f344a7f9ddb1ba44e7631951b3fe953704c20b66e0fa7"
+   "sha256": "4f7fd83dd5787cfad8bc7d60aceab7ba23df3fc6ad1bc8054cfb8decc2fab614"
   },
   {
    "id": "com.diditweaks.applibraryhide",
@@ -58,9 +58,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Adds a 3D cube or flip effect when you change home screen pages.",
-   "section": "Mandatory",
+   "section": "Home Screen",
    "file": "packages/com.diditweaks.barrellite-1.0.json",
-   "sha256": "7eefd46128faad3826822744dbbb0bcbd52ce489a6cc87eff55f2439bf3cc459"
+   "sha256": "5b22bfdaa9f451fc00e34369fde399d0661a4785441b11532bc60192854c69c9"
   },
   {
    "id": "com.diditweaks.batterycolor",
@@ -138,9 +138,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Makes the status bar clock bold.",
-   "section": "Mandatory",
+   "section": "Status Bar",
    "file": "packages/com.diditweaks.boldtime-1.0.json",
-   "sha256": "dd14592c1f3f5fea799807e6cb5c5a951e1ad964f01dc8f09e2376c10fef6ed9"
+   "sha256": "a4d8a8e146354721b57bdd6a282039475e3bc359aeb2e669e22d6d67b02daa16"
   },
   {
    "id": "com.diditweaks.bouncingbadge",
@@ -208,9 +208,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Hides the page dots in the Control Center.",
-   "section": "Mandatory",
+   "section": "Control Center",
    "file": "packages/com.diditweaks.cccleandots-1.0.json",
-   "sha256": "18f97ff57ebcba749417b96fdc9798488fdf6ac89643a88271e23bfdce1b2876"
+   "sha256": "06e3c728f11c1668490f8b2b0b0f7531514589f0acec318b48f49f0353ca8165"
   },
   {
    "id": "com.diditweaks.cchidelabels",
@@ -218,9 +218,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Hides the text labels in the Control Center.",
-   "section": "Mandatory",
+   "section": "Control Center",
    "file": "packages/com.diditweaks.cchidelabels-1.0.json",
-   "sha256": "81417541fed25352aef9a02889ce19173be2f59f0fc2ced98541389e908bf01d"
+   "sha256": "3d3542278626d6524bd7c60748c162dc3f80835a23e76df8d9b9eb95b854da0a"
   },
   {
    "id": "com.diditweaks.cctint",
@@ -300,7 +300,7 @@
    "description": "Hides chosen items in the status bar.",
    "section": "Status Bar",
    "file": "packages/com.diditweaks.cleanstatusbar-1.0.json",
-   "sha256": "36afe3402194caa02e460cfacd3b40c9ef414d0be7d03182acbd5c8e135e8d33"
+   "sha256": "0feb09490e5cc327574f90279dc1abc81b87349856ce3448926acb3734dc05ea"
   },
   {
    "id": "com.diditweaks.clearfolder",
@@ -328,9 +328,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Removes or fades the Notification Center background.",
-   "section": "Mandatory",
+   "section": "System",
    "file": "packages/com.diditweaks.clearncbackground-1.0.json",
-   "sha256": "446406f7f61e82486176d43a2258fd3125f53d7c8d1b9f375242830b756496f7"
+   "sha256": "a74b61200c43627353a93685be8178f4e615a15bac8295335edb3c00d04150c8"
   },
   {
    "id": "com.diditweaks.clearswitcherbackground",
@@ -358,9 +358,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Shows seconds in the status bar clock.",
-   "section": "Mandatory",
+   "section": "Status Bar",
    "file": "packages/com.diditweaks.clockseconds-1.0.json",
-   "sha256": "ac75a3210bf7789b1e1b576b589439d4005f003e1b486a246796304854ea9ac2"
+   "sha256": "d2d9f66856701e284e611df545cae9f30147af314940bee38929cc9284552663"
   },
   {
    "id": "com.diditweaks.clocksparkle",
@@ -428,9 +428,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Colors the time and date on the lock screen.",
-   "section": "Mandatory",
+   "section": "Lock Screen",
    "file": "packages/com.diditweaks.colorlockclock-1.0.json",
-   "sha256": "05150e694b9d22faf5ed16ec0c7d9b8cac96fedcbcc811d0196d808b29725a5f"
+   "sha256": "15a91a36c904ee292e306866414e9a9abe3541a8865cdd405cab237ffcbb5f71"
   },
   {
    "id": "com.diditweaks.colortime",
@@ -438,9 +438,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Colors the status bar clock text.",
-   "section": "Mandatory",
+   "section": "Status Bar",
    "file": "packages/com.diditweaks.colortime-1.0.json",
-   "sha256": "3951ce0421e01a5aee7c4f4f33fe2ac63c2ef23ca1b7156bdd7a529d98cfeb82"
+   "sha256": "ec901b892236dfebeacb45fcd44d6a548f7f9b7136e24db754e8375eaf25ca04"
   },
   {
    "id": "com.diditweaks.confettitap",
@@ -478,9 +478,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Adds a dark layer over the screen to dim it more than normal.",
-   "section": "Mandatory",
+   "section": "System",
    "file": "packages/com.diditweaks.dim-1.0.json",
-   "sha256": "ef06fd91bea69a69f4e765f2a5056645ed604b1e0a7704462a67c480d17f095e"
+   "sha256": "4a920a4d84927304c9fffccfa8691e49d80f041cd6d07cffa88d70f7046559ed"
   },
   {
    "id": "com.diditweaks.discolights",
@@ -508,9 +508,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Adds a soft shadow behind the dock.",
-   "section": "Mandatory",
+   "section": "Home Screen",
    "file": "packages/com.diditweaks.dockshadow-1.0.json",
-   "sha256": "2cc4efc8298accdfaa4d1b286d5c669cf3f6ff1ef54a784080e399006c8f96b4"
+   "sha256": "03be5a63aa519d436b5da9a7d6b7783bc6f708c6f4703b562165fd9cd9238f7f"
   },
   {
    "id": "com.diditweaks.dockwave",
@@ -578,9 +578,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Adds a warm orange tint to the screen. Good at night.",
-   "section": "Mandatory",
+   "section": "System",
    "file": "packages/com.diditweaks.fluxlite-1.0.json",
-   "sha256": "31036772a0b6436f9befe639e09ab8cf4be023dc339d30655ab6466c9825fab0"
+   "sha256": "33ea460b65b4f0d073f24798031c01ad065a3fa597433c92da2c9310f84081c6"
   },
   {
    "id": "com.diditweaks.folderenhancer",
@@ -648,19 +648,19 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Makes home screen icons a little bigger.",
-   "section": "Mandatory",
+   "section": "Home Screen",
    "file": "packages/com.diditweaks.growicons-1.0.json",
-   "sha256": "270ad9c4e36a9b89c283e49d204904829295c52751558f55acf39e173a7e5af4"
+   "sha256": "c7cf03240b9d55fd4758bb227c8d70dda21246e44b0aca46bbbd4099adba53b2"
   },
   {
-   "id": "com.diditweaks.hapticionics",
+   "id": "com.diditweaks.hapticicons",
    "name": "HapticIcons",
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Gives a small haptic tap when you press an app icon.",
    "section": "Fun",
-   "file": "packages/com.diditweaks.hapticionics-1.0.json",
-   "sha256": "6aa382b3e54434a5c9a1c188cb6abdd6a254ee981887f6f75780301553f54aff"
+   "file": "packages/com.diditweaks.hapticicons-1.0.json",
+   "sha256": "4bcd9e7db9bd745ef5fbd666d09e76b4d9606ec65551b7312464ad0c2a6b8483"
   },
   {
    "id": "com.diditweaks.heartfloat",
@@ -683,26 +683,6 @@
    "sha256": "6ae9105d57cf5d89070522dd0b58e68fe59986bebf7540a053b57c2a627a6962"
   },
   {
-   "id": "com.diditweaks.hideairplaneicon",
-   "name": "HideAirplaneIcon",
-   "version": "1.0",
-   "author": "Didi Tweaks",
-   "description": "Hides the airplane mode symbol in the status bar.",
-   "section": "Mandatory",
-   "file": "packages/com.diditweaks.hideairplaneicon-1.0.json",
-   "sha256": "1496d366d33a5f2aab5b279487a7506131caecafcf412b3faff1906282f01fad"
-  },
-  {
-   "id": "com.diditweaks.hidealarmicon",
-   "name": "HideAlarmIcon",
-   "version": "1.0",
-   "author": "Didi Tweaks",
-   "description": "Hides the alarm clock symbol in the status bar.",
-   "section": "Mandatory",
-   "file": "packages/com.diditweaks.hidealarmicon-1.0.json",
-   "sha256": "928bf463bfa060817b8f6ac72beacc3d18af61ca6af62d649bc9d0b7c6cf3a08"
-  },
-  {
    "id": "com.diditweaks.hidebadges",
    "name": "HideBadges",
    "version": "1.0",
@@ -713,36 +693,6 @@
    "sha256": "6376bcaa0e46b3ec0b2a5a9fa0adb1829bcf7db101ac2a3cf513e6565342c693"
   },
   {
-   "id": "com.diditweaks.hidebattery",
-   "name": "HideBattery",
-   "version": "1.0",
-   "author": "Didi Tweaks",
-   "description": "Hides the battery icon in the status bar.",
-   "section": "Status Bar",
-   "file": "packages/com.diditweaks.hidebattery-1.0.json",
-   "sha256": "0d78cb357b201924ac2964a944761abadb13e9ee80ce0b4a0d85865d10a75a2c"
-  },
-  {
-   "id": "com.diditweaks.hidebluetoothicon",
-   "name": "HideBluetoothIcon",
-   "version": "1.0",
-   "author": "Didi Tweaks",
-   "description": "Hides the Bluetooth symbol in the status bar.",
-   "section": "Mandatory",
-   "file": "packages/com.diditweaks.hidebluetoothicon-1.0.json",
-   "sha256": "f119ecf542e20bd2fc9f2b9563bc0adb3077925a9c8aaee2bdd8c8622829130c"
-  },
-  {
-   "id": "com.diditweaks.hidecarrier",
-   "name": "HideCarrier",
-   "version": "1.0",
-   "author": "Didi Tweaks",
-   "description": "Hides the carrier name in the status bar.",
-   "section": "Status Bar",
-   "file": "packages/com.diditweaks.hidecarrier-1.0.json",
-   "sha256": "6eb90c239505479273ac717baf0528f13aa7e31587e7aa358fe135e9af6d8b48"
-  },
-  {
    "id": "com.diditweaks.hidehomebar",
    "name": "HideHomeBar",
    "version": "1.0",
@@ -751,16 +701,6 @@
    "section": "Home Screen",
    "file": "packages/com.diditweaks.hidehomebar-1.0.json",
    "sha256": "3e9617ace01634690013b57b2aa60bf387042f64ad8bd4b05e093e459e5e3cd4"
-  },
-  {
-   "id": "com.diditweaks.hidelocationicon",
-   "name": "HideLocationIcon",
-   "version": "1.0",
-   "author": "Didi Tweaks",
-   "description": "Hides the location arrow in the status bar.",
-   "section": "Mandatory",
-   "file": "packages/com.diditweaks.hidelocationicon-1.0.json",
-   "sha256": "8dc0021f4ab8339095cb4d21cd0876be93bba974bd194dfb86e0417db7217a22"
   },
   {
    "id": "com.diditweaks.hidelockclock",
@@ -788,19 +728,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Hides the status bar only on the lock screen.",
-   "section": "Mandatory",
+   "section": "Lock Screen",
    "file": "packages/com.diditweaks.hidelockstatusbar-1.0.json",
-   "sha256": "11492dec0cc580ac33dd44dffd57652c41642dbe6f02f9a5f5e087929cabe74b"
-  },
-  {
-   "id": "com.diditweaks.hiderotationlockicon",
-   "name": "HideRotationLockIcon",
-   "version": "1.0",
-   "author": "Didi Tweaks",
-   "description": "Hides the orientation lock symbol in the status bar.",
-   "section": "Mandatory",
-   "file": "packages/com.diditweaks.hiderotationlockicon-1.0.json",
-   "sha256": "d57bfadce8559c9ac311bf8c7c9ecef51423aaf41b72ee77e45d3c58a3300417"
+   "sha256": "55affa16481139b242685497b4929821efaf816aa2ebfbb6457b8e947db6d527"
   },
   {
    "id": "com.diditweaks.hidesearchpill",
@@ -811,46 +741,6 @@
    "section": "Home Screen",
    "file": "packages/com.diditweaks.hidesearchpill-1.0.json",
    "sha256": "4580113865477db4fa8bebd874b1f3d8fec2fec89de06d64633bdea828108af7"
-  },
-  {
-   "id": "com.diditweaks.hidesignalbars",
-   "name": "HideSignalBars",
-   "version": "1.0",
-   "author": "Didi Tweaks",
-   "description": "Hides the cell signal bars in the status bar.",
-   "section": "Mandatory",
-   "file": "packages/com.diditweaks.hidesignalbars-1.0.json",
-   "sha256": "2e11bd6eecb52978ef1bee57ba05bd052ae8e84cda1f209a3de1f5920630c369"
-  },
-  {
-   "id": "com.diditweaks.hidetime",
-   "name": "HideTime",
-   "version": "1.0",
-   "author": "Didi Tweaks",
-   "description": "Hides the clock in the status bar.",
-   "section": "Status Bar",
-   "file": "packages/com.diditweaks.hidetime-1.0.json",
-   "sha256": "c754c7285bc66b42e488e9aa521f2204632c111b4f89bf100d910b7b90a16aab"
-  },
-  {
-   "id": "com.diditweaks.hidevpnicon",
-   "name": "HideVPNIcon",
-   "version": "1.0",
-   "author": "Didi Tweaks",
-   "description": "Hides the VPN symbol in the status bar.",
-   "section": "Mandatory",
-   "file": "packages/com.diditweaks.hidevpnicon-1.0.json",
-   "sha256": "6f56e3dba491013f17417235369baf641d7b917c77fd4df4fe8a38ac2ce1b930"
-  },
-  {
-   "id": "com.diditweaks.hidewifiicon",
-   "name": "HideWiFiIcon",
-   "version": "1.0",
-   "author": "Didi Tweaks",
-   "description": "Hides the Wi-Fi symbol in the status bar.",
-   "section": "Mandatory",
-   "file": "packages/com.diditweaks.hidewifiicon-1.0.json",
-   "sha256": "30a557fdd21a19aa1157e9cad9f6e5320c4b8c462bc6682c857cbb81bd789a36"
   },
   {
    "id": "com.diditweaks.iconbounce",
@@ -938,19 +828,19 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Keeps the screen awake. You can limit it to charging only.",
-   "section": "Mandatory",
+   "section": "System",
    "file": "packages/com.diditweaks.insomnialite-1.0.json",
-   "sha256": "7ddea808e097658095736f07f02d9c0c1f817b4f9cad52fc44329cb78a297cc9"
+   "sha256": "9b1badc991471308cb227b929885952479eb27f727d49db652e14b323d207506"
   },
   {
-   "id": "com.diditweaks.instantanimation",
+   "id": "com.diditweaks.instantanimations",
    "name": "InstantAnimations",
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Makes most SpringBoard animations instant.",
    "section": "Device Optimization",
-   "file": "packages/com.diditweaks.instantanimation-1.0.json",
-   "sha256": "9c3853a18a63ad13e2e81cfd9901485790ad0cd5cec52efd2b8f678814d88630"
+   "file": "packages/com.diditweaks.instantanimations-1.0.json",
+   "sha256": "e7f7c004ab200f634e6578c6850649d41968234c63b3e825a440619776b3810f"
   },
   {
    "id": "com.diditweaks.jellydock",
@@ -978,9 +868,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Shows the battery percent on the lock screen.",
-   "section": "Mandatory",
+   "section": "Lock Screen",
    "file": "packages/com.diditweaks.lockbattery-1.0.json",
-   "sha256": "28c310d042b2510a5a0411d8c5f99140431f76833f43149c57afa178589386e4"
+   "sha256": "83dd71e9270e0fc16dd1a37116f6ae8ec57a93709a829b75909a2ed354a761fe"
   },
   {
    "id": "com.diditweaks.lockconfetti",
@@ -1148,9 +1038,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Hides notification banners while they come in.",
-   "section": "Mandatory",
+   "section": "System",
    "file": "packages/com.diditweaks.nobanners-1.0.json",
-   "sha256": "8d6d48b4f8b46923e87fdec0faed479e0bf84f42e6f81b833baa5b7d16b45154"
+   "sha256": "49bdf8a5ad293efc783cb8887d646e5075e77f66961bfe29d92f1f4160db1889"
   },
   {
    "id": "com.diditweaks.noblur",
@@ -1198,9 +1088,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Hides the page dots in the dock.",
-   "section": "Mandatory",
+   "section": "Home Screen",
    "file": "packages/com.diditweaks.nodockdots-1.0.json",
-   "sha256": "b7544d9797f9dba2f5780cd58044461a72a24780891c7712ac7bc77ffdffd113"
+   "sha256": "8ca7e4815bede06595aa857e5687480f56cc5282673fa8dd7d8560557fd7718a"
   },
   {
    "id": "com.diditweaks.nofolderanimations",
@@ -1218,9 +1108,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Hides the page dots in folders.",
-   "section": "Mandatory",
+   "section": "Home Screen",
    "file": "packages/com.diditweaks.nofolderdots-1.0.json",
-   "sha256": "bf4d4a39f048686dca50726576604a7e09477cb87756bd911cf268ee711defa1"
+   "sha256": "40637ddaf8256a836861f6fbfc3b62ce681bddb29f5f34302b66032dd500791f"
   },
   {
    "id": "com.diditweaks.nohaptics",
@@ -1298,9 +1188,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Hides page dots on the lock screen.",
-   "section": "Mandatory",
+   "section": "Lock Screen",
    "file": "packages/com.diditweaks.nolockdots-1.0.json",
-   "sha256": "bebd93428a66c4e291bee3ec5b62fd53501fb9b17be07af89cf205488b370498"
+   "sha256": "c4dcb320da62752f3dbc09b628899b3c7c8c8a569d74f060cb0cdedf2e21dac4"
   },
   {
    "id": "com.diditweaks.nolockmedia",
@@ -1308,9 +1198,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Hides the media player on the lock screen.",
-   "section": "Mandatory",
+   "section": "Lock Screen",
    "file": "packages/com.diditweaks.nolockmedia-1.0.json",
-   "sha256": "e5686c1f34a6c0a306c25e31384c56e60b2c6c5d92432ae6676912fbc0b3ede3"
+   "sha256": "d4d9ccd8b2ddea2a8542785770c5458cd92a7a86dde2564b0354997c43ace8f8"
   },
   {
    "id": "com.diditweaks.nolocknotifications",
@@ -1318,9 +1208,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Hides notifications on the lock screen. They come back when you unlock.",
-   "section": "Mandatory",
+   "section": "Lock Screen",
    "file": "packages/com.diditweaks.nolocknotifications-1.0.json",
-   "sha256": "196c8c7e21541ffd3d3afdbd77c6b2487c275dbf2870e18ef45d68f7ce10e47f"
+   "sha256": "9f3bb0c9c558bd9a192f0e8319bce6ab474a4ed0bf2ab36e760747d341f7199f"
   },
   {
    "id": "com.diditweaks.nolowbatteryalert",
@@ -1408,9 +1298,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Hides Siri app suggestions on the lock screen and home screen.",
-   "section": "Mandatory",
+   "section": "System",
    "file": "packages/com.diditweaks.nosirisuggestions-1.0.json",
-   "sha256": "16620be4f137452f4d140774b952d70caf4f560687536306ef6dc06b7f46a9fc"
+   "sha256": "699594632210675089ef6c5a57ef62c32a27b1537e88f6ed17263d04aebd971e"
   },
   {
    "id": "com.diditweaks.nospotlight",
@@ -1428,9 +1318,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Hides the whole status bar.",
-   "section": "Mandatory",
+   "section": "Status Bar",
    "file": "packages/com.diditweaks.nostatusbar-1.0.json",
-   "sha256": "e7f7460c977a68bba7e0b539d2fc97b2f10545d5900030517458fce643b95e09"
+   "sha256": "8c508fd9e3dab6caf6c0a86e8c0ea0b92a8a5dd50e3baaa147e0d7eef81b89fb"
   },
   {
    "id": "com.diditweaks.nostatusbaranimations",
@@ -1458,9 +1348,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Hides the page dots in the app switcher.",
-   "section": "Mandatory",
+   "section": "App Switcher",
    "file": "packages/com.diditweaks.noswitcherdots-1.0.json",
-   "sha256": "82d462f072d682a196a2a72ca0c410c931d854b75f566d8fe62a98160dffe9e0"
+   "sha256": "e28245f4c23f31efd38f678a378e04b866e33506f8378e4c3d5c6a32266ddb21"
   },
   {
    "id": "com.diditweaks.noswitcherlabels",
@@ -1498,9 +1388,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Hides the Today View and its widgets.",
-   "section": "Mandatory",
+   "section": "Home Screen",
    "file": "packages/com.diditweaks.notodayview-1.0.json",
-   "sha256": "969f06d94b5e82edf685f4f070e8491263ab22badb3995f7574cebffa80d521b"
+   "sha256": "de404ac3b5484dc711074168107b5fb06ae50226c64c8d12a03ff450c9498304"
   },
   {
    "id": "com.diditweaks.novolumehud",
@@ -1508,9 +1398,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Hides the normal volume pop-up. You can use Sonus Lite for a small pill.",
-   "section": "Mandatory",
+   "section": "System",
    "file": "packages/com.diditweaks.novolumehud-1.0.json",
-   "sha256": "0d445d532073700f586ff269d07719d2792494e2d29be92d2139d5d273ab81aa"
+   "sha256": "237fa60c60f167df0d64d05c2ec66c00524844b5cbc4348a865d997d70c8fe33"
   },
   {
    "id": "com.diditweaks.nowallpaperzoom",
@@ -1538,9 +1428,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Hides notification text on the lock screen for privacy.",
-   "section": "Mandatory",
+   "section": "Lock Screen",
    "file": "packages/com.diditweaks.notificationprivacy-1.0.json",
-   "sha256": "e2b407829111452ac2537e603fdd745e75aa182439665c8e8f7c340b4a18a07b"
+   "sha256": "4f51ac7f0066daa16322e3550d2aa92369e8cc93c823710270035c67ad850780"
   },
   {
    "id": "com.diditweaks.nyancat",
@@ -1648,9 +1538,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Locks the screen to portrait orientation.",
-   "section": "Mandatory",
+   "section": "System",
    "file": "packages/com.diditweaks.rotationinhibitor-1.0.json",
-   "sha256": "c52c793686ee5cd4a76eab9ef26f870ce326a193e02d315f10896afb5d490e88"
+   "sha256": "59b39f49a13acde060140831651a56a55d97743715c507a2dc23f6c32b741983"
   },
   {
    "id": "com.diditweaks.screenflash",
@@ -1828,9 +1718,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Shows the date with the clock in the status bar.",
-   "section": "Mandatory",
+   "section": "Status Bar",
    "file": "packages/com.diditweaks.statusbardate-1.0.json",
-   "sha256": "dc67611cf9c78e42bfa5140c4bf661fd19be3f7f9b61717d3980a70a06c6a0fe"
+   "sha256": "0046ce394d8342708662d6369d9c6a778d3e28831dcfa12055166debba86d36b"
   },
   {
    "id": "com.diditweaks.statusbarlock",
@@ -1858,9 +1748,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Rounds the corners of app switcher cards.",
-   "section": "Mandatory",
+   "section": "App Switcher",
    "file": "packages/com.diditweaks.switchercorners-1.0.json",
-   "sha256": "197e9cd0bf2df4fd514410aa9d3d3b6294d2c7717b397caf5baf7eb9ab2eb744"
+   "sha256": "f594bbb1d8c931c6bfb101083abc3322ddde8f129a18522498aee2e531ef04e6"
   },
   {
    "id": "com.diditweaks.switchershadow",
@@ -1868,9 +1758,9 @@
    "version": "1.0",
    "author": "Didi Tweaks",
    "description": "Adds a soft shadow behind app switcher cards.",
-   "section": "Mandatory",
+   "section": "App Switcher",
    "file": "packages/com.diditweaks.switchershadow-1.0.json",
-   "sha256": "fc0aee2d8931180c9f9eb968888b3a1d98187e4745f7e4d437862e427e871bf1"
+   "sha256": "1c99e86313e1ce45559f85cecb0a1ad93332bb743af4d3deebd04faf3dbd369a"
   },
   {
    "id": "com.diditweaks.tamagotchi",

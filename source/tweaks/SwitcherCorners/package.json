@@ -3,7 +3,7 @@
   "name": "SwitcherCorners",
   "version": "1.0",
   "author": "Didi Tweaks",
-  "section": "Mandatory",
+  "section": "App Switcher",
   "description": "Rounds the corners of app switcher cards.",
   "prefs": [
     {

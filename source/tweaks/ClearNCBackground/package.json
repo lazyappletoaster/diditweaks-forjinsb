@@ -3,7 +3,7 @@
   "name": "ClearNCBackground",
   "version": "1.0",
   "author": "Didi Tweaks",
-  "section": "Mandatory",
+  "section": "System",
   "description": "Removes or fades the Notification Center background.",
   "prefs": [
     {

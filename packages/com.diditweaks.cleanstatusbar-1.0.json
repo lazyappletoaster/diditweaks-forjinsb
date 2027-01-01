@@ -41,7 +41,43 @@
    "title": "Hide data indicator",
    "kind": "switch",
    "default": false
+  },
+  {
+   "key": "hideBluetooth",
+   "title": "Hide Bluetooth",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "hideLocation",
+   "title": "Hide location",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "hideAlarm",
+   "title": "Hide alarm",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "hideRotation",
+   "title": "Hide rotation lock",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "hideAirplane",
+   "title": "Hide airplane mode",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "hideVPN",
+   "title": "Hide VPN",
+   "kind": "switch",
+   "default": false
   }
  ],
- "script": "let on = true;\nconst groups = {\n  hideTime: [\"UIStatusBarTimeItemView\", \"SBStatusBarTimeItemView\"],\n  hideBattery: [\"UIStatusBarBatteryView\", \"UIStatusBarBatteryItemView\", \"UIStatusBarBatteryPercentItemView\"],\n  hideCarrier: [\"UIStatusBarCarrierView\", \"UIStatusBarNameItemView\", \"SBStatusBarCarrierItemView\"],\n  hideSignal: [\"UIStatusBarSignalStrengthItemView\"],\n  hideWiFi: [\"UIStatusBarWiFiItemView\", \"UIStatusBarActivityItemView\", \"UIStatusBarDataNetworkItemView\"],\n  hideData: [\"UIStatusBarDataNetworkItemView\"],\n};\nfunction want(key) {\n  return on && !!pref(key);\n}\nfunction apply() {\n  for (const key in groups) {\n    for (const c of groups[key]) {\n      for (const v of views(c)) {\n        try { v.setHidden_(want(key)); } catch (e) {}\n      }\n    }\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+ "script": "let on = true;\nconst groups = {\n  hideTime: [\"UIStatusBarTimeItemView\", \"SBStatusBarTimeItemView\", \"UIStatusBarTimeView\"],\n  hideBattery: [\"UIStatusBarBatteryView\", \"UIStatusBarBatteryItemView\", \"UIStatusBarBatteryPercentItemView\", \"SBStatusBarBatteryView\"],\n  hideCarrier: [\"UIStatusBarCarrierView\", \"UIStatusBarCarrierItemView\", \"UIStatusBarNameItemView\", \"SBStatusBarCarrierItemView\"],\n  hideSignal: [\"UIStatusBarSignalStrengthItemView\", \"UIStatusBarSignalStrengthView\", \"SBStatusBarSignalStrengthItemView\"],\n  hideWiFi: [\"UIStatusBarWiFiItemView\", \"UIStatusBarWiFiView\", \"UIStatusBarActivityItemView\", \"UIStatusBarDataNetworkItemView\", \"SBStatusBarWiFiItemView\", \"SBStatusBarWiFiView\"],\n  hideData: [\"UIStatusBarDataNetworkItemView\"],\n  hideBluetooth: [\"UIStatusBarBluetoothItemView\", \"UIStatusBarBluetoothView\", \"UIStatusBarBluetoothBatteryItemView\", \"SBStatusBarBluetoothItemView\"],\n  hideLocation: [\"UIStatusBarLocationArrowView\", \"UIStatusBarLocationItemView\", \"UIStatusBarLocationView\", \"SBStatusBarLocationItemView\"],\n  hideAlarm: [\"UIStatusBarAlarmItemView\", \"UIStatusBarAlarmView\", \"SBStatusBarAlarmItemView\"],\n  hideRotation: [\"UIStatusBarOrientationLockItemView\", \"UIStatusBarRotationLockItemView\", \"UIStatusBarRotationLockView\", \"SBStatusBarRotationLockItemView\"],\n  hideAirplane: [\"UIStatusBarAirplaneItemView\", \"UIStatusBarAirplaneModeItemView\", \"UIStatusBarAirplaneModeView\", \"SBStatusBarAirplaneItemView\"],\n  hideVPN: [\"UIStatusBarVPNItemView\", \"UIStatusBarVPNView\", \"SBStatusBarVPNItemView\"],\n};\n\nfunction want(key) {\n  return on && !!pref(key);\n}\n\nfor (const key in groups) {\n  for (const c of groups[key]) {\n    try {\n      hook(c, \"setAlpha:\", (self, orig, alpha) => orig(want(key) ? 0 : alpha));\n      hook(c, \"setHidden:\", (self, orig, hidden) => orig(want(key) ? 1 : hidden));\n    } catch (e) {}\n  }\n}\n\nfunction apply() {\n  for (const key in groups) {\n    const w = want(key);\n    for (const c of groups[key]) {\n      for (const v of views(c)) {\n        try {\n          v.setAlpha_(w ? 0 : 1);\n          v.setHidden_(w);\n        } catch (e) {}\n      }\n    }\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
 }

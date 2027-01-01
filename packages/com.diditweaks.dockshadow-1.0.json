@@ -4,7 +4,7 @@
  "version": "1.0",
  "author": "Didi Tweaks",
  "description": "Adds a soft shadow behind the dock.",
- "section": "Mandatory",
+ "section": "Home Screen",
  "prefs": [
   {
    "key": "opacity",

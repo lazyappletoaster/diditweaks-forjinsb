@@ -3,6 +3,6 @@
   "name": "NoVolumeHUD",
   "version": "1.0",
   "author": "Didi Tweaks",
-  "section": "Mandatory",
+  "section": "System",
   "description": "Hides the normal volume pop-up. You can use Sonus Lite for a small pill."
 }

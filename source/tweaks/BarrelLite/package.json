@@ -3,7 +3,7 @@
   "name": "BarrelLite",
   "version": "1.0",
   "author": "Didi Tweaks",
-  "section": "Mandatory",
+  "section": "Home Screen",
   "description": "Adds a 3D cube or flip effect when you change home screen pages.",
   "prefs": [
     {

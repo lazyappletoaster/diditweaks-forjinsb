@@ -4,7 +4,7 @@
  "version": "1.0",
  "author": "Didi Tweaks",
  "description": "Adds a soft shadow behind app switcher cards.",
- "section": "Mandatory",
+ "section": "App Switcher",
  "prefs": [
   {
    "key": "opacity",

@@ -1,8 +1,0 @@
-{
-  "id": "com.diditweaks.hidesignalbars",
-  "name": "HideSignalBars",
-  "version": "1.0",
-  "author": "Didi Tweaks",
-  "section": "Mandatory",
-  "description": "Hides the cell signal bars in the status bar."
-}

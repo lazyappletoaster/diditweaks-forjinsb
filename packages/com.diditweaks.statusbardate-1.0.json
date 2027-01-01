@@ -4,7 +4,7 @@
  "version": "1.0",
  "author": "Didi Tweaks",
  "description": "Shows the date with the clock in the status bar.",
- "section": "Mandatory",
+ "section": "Status Bar",
  "prefs": [
   {
    "key": "format",

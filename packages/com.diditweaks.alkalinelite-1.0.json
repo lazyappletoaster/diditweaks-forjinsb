@@ -4,7 +4,7 @@
  "version": "1.0",
  "author": "Didi Tweaks",
  "description": "Shows a battery bar and percent in the status bar.",
- "section": "Mandatory",
+ "section": "Status Bar",
  "prefs": [
   {
    "key": "showPercent",

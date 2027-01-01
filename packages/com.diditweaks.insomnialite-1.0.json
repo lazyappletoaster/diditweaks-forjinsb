@@ -4,7 +4,7 @@
  "version": "1.0",
  "author": "Didi Tweaks",
  "description": "Keeps the screen awake. You can limit it to charging only.",
- "section": "Mandatory",
+ "section": "System",
  "prefs": [
   {
    "key": "chargingOnly",

@@ -3,7 +3,7 @@
   "name": "DockShadow",
   "version": "1.0",
   "author": "Didi Tweaks",
-  "section": "Mandatory",
+  "section": "Home Screen",
   "description": "Adds a soft shadow behind the dock.",
   "prefs": [
     {

@@ -4,7 +4,7 @@
  "version": "1.0",
  "author": "Didi Tweaks",
  "description": "Removes or fades the Notification Center background.",
- "section": "Mandatory",
+ "section": "System",
  "prefs": [
   {
    "key": "opacity",

@@ -4,7 +4,7 @@
  "version": "1.0",
  "author": "Didi Tweaks",
  "description": "Hides page dots on the lock screen.",
- "section": "Mandatory",
+ "section": "Lock Screen",
  "prefs": [],
  "script": "let on = true;\nconst roots = [\"SBLockScreenView\", \"SBLockScreenScrollView\"];\nfunction hideIn(root, depth) {\n  if (depth > 4) return;\n  for (const sub of root.subviews()) {\n    const n = String(sub.class());\n    if (/PageControl|PageDot|PageIndicator/i.test(n)) {\n      try { sub.setHidden_(on); } catch (e) {}\n      continue;\n    }\n    hideIn(sub, depth + 1);\n  }\n}\nfunction apply() {\n  for (const c of roots) {\n    for (const root of views(c)) hideIn(root, 0);\n  }\n}\napply();\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
 }

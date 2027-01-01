@@ -4,7 +4,7 @@
  "version": "1.0",
  "author": "Didi Tweaks",
  "description": "Adds a dark layer over the screen to dim it more than normal.",
- "section": "Mandatory",
+ "section": "System",
  "prefs": [
   {
    "key": "level",

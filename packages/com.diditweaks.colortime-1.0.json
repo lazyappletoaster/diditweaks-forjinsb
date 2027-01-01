@@ -4,7 +4,7 @@
  "version": "1.0",
  "author": "Didi Tweaks",
  "description": "Colors the status bar clock text.",
- "section": "Mandatory",
+ "section": "Status Bar",
  "prefs": [
   {
    "key": "color",

@@ -4,7 +4,7 @@
  "version": "1.0",
  "author": "Didi Tweaks",
  "description": "Makes home screen icons a little bigger.",
- "section": "Mandatory",
+ "section": "Home Screen",
  "prefs": [
   {
    "key": "scale",

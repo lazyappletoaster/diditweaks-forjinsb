@@ -3,6 +3,6 @@
   "name": "NoLockNotifications",
   "version": "1.0",
   "author": "Didi Tweaks",
-  "section": "Mandatory",
+  "section": "Lock Screen",
   "description": "Hides notifications on the lock screen. They come back when you unlock."
 }
