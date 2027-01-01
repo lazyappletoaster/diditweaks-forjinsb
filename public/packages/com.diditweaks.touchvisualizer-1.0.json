@@ -1,0 +1,44 @@
+{
+ "id": "com.diditweaks.touchvisualizer",
+ "name": "TouchVisualizer",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Shows a circle where you touch the screen.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "color",
+   "title": "Circle color",
+   "kind": "choice",
+   "default": "White",
+   "options": [
+    "White",
+    "Blue",
+    "Green",
+    "Pink",
+    "Red",
+    "Yellow",
+    "Purple"
+   ]
+  },
+  {
+   "key": "size",
+   "title": "Circle size",
+   "kind": "slider",
+   "default": 44,
+   "min": 20,
+   "max": 100,
+   "step": 2
+  },
+  {
+   "key": "duration",
+   "title": "Show for (seconds)",
+   "kind": "slider",
+   "default": 0.5,
+   "min": 0.2,
+   "max": 1.5,
+   "step": 0.1
+  }
+ ],
+ "script": "let on = true;\nconst colors = {\n  White: [1, 1, 1], Blue: [0.2, 0.55, 1], Green: [0.2, 0.85, 0.4],\n  Pink: [1, 0.35, 0.65], Red: [1, 0.25, 0.2], Yellow: [1, 0.85, 0.2], Purple: [0.65, 0.4, 1],\n};\nfunction num(key, def, mn, mx) {\n  const v = Number(pref(key));\n  return Math.max(mn, Math.min(mx, isFinite(v) ? v : def));\n}\nfunction color() {\n  const c = colors[pref(\"color\")] || colors.White;\n  return cls(\"UIColor\").colorWithRed_green_blue_alpha_(c[0], c[1], c[2], 0.45);\n}\nfunction showDot(window, x, y) {\n  try {\n    const size = num(\"size\", 44, 20, 100);\n    const dot = cls(\"UIView\").alloc().init();\n    dot.setFrame_([x - size / 2, y - size / 2, size, size]);\n    dot.setUserInteractionEnabled_(false);\n    dot.setBackgroundColor_(color());\n    dot.layer().setCornerRadius_(size / 2);\n    window.addSubview_(dot);\n    const sec = num(\"duration\", 0.5, 0.2, 1.5);\n    after(sec, () => { try { dot.removeFromSuperview(); } catch (e) {} });\n  } catch (e) {}\n}\nhook(\"UIWindow\", \"sendEvent:\", (self, orig, event) => {\n  orig(event);\n  if (!on) return;\n  try {\n    const touches = event.allTouches();\n    if (!touches) return;\n    const list = touches.allObjects();\n    const count = Number(list.count());\n    for (let i = 0; i < count; i++) {\n      try {\n        const t = list.objectAtIndex_(i);\n        if (Number(t.phase()) !== 0) continue;\n        const p = t.locationInWindow();\n        if (p) showDot(self, p[0], p[1]);\n      } catch (e) {}\n    }\n  } catch (e) {}\n});\nonSwitch(s => { on = s; });\n"
+}

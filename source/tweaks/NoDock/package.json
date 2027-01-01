@@ -1,0 +1,23 @@
+{
+  "id": "com.diditweaks.nodock",
+  "name": "NoDock",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "Hides the dock on the home screen.",
+  "prefs": [
+    {
+      "key": "opacity",
+      "title": "Dock opacity (%)",
+      "kind": "slider",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    },
+    {
+      "kind": "note",
+      "title": "0 hides the dock completely."
+    }
+  ]
+}

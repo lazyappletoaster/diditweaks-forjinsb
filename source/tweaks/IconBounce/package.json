@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.iconbounce",
+  "name": "IconBounce",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Makes app icons bounce when you tap them.",
+  "prefs": [
+    {
+      "key": "strength",
+      "title": "Bounce strength (%)",
+      "kind": "slider",
+      "default": 20,
+      "min": 5,
+      "max": 40,
+      "step": 5
+    }
+  ]
+}

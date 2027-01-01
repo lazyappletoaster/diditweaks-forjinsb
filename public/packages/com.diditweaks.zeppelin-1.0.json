@@ -1,0 +1,21 @@
+{
+ "id": "com.diditweaks.zeppelin",
+ "name": "Zeppelin",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Replaces the carrier name in the status bar with your own text.",
+ "section": "Status Bar",
+ "prefs": [
+  {
+   "key": "carrier",
+   "title": "Carrier text",
+   "kind": "text",
+   "default": "Zeppelin"
+  },
+  {
+   "kind": "note",
+   "title": "Leave empty to show the real carrier name."
+  }
+ ],
+ "script": "let on = true;\nfunction text() {\n  const v = pref(\"carrier\");\n  return v == null ? \"\" : String(v);\n}\nconst classes = [\"UIStatusBarCarrierView\", \"SBStatusBarCarrierItemView\", \"UIStatusBarNameItemView\", \"UIStatusBarCarrierItemView\"];\nfor (const c of classes) {\n  hook(c, \"setText:\", (self, orig, value) => {\n    if (on && text()) return orig(text());\n    return orig(value);\n  });\n}\nhook(\"SBStatusBarStateAggregator\", \"setCarrierName:\", (self, orig, value) => {\n  if (on && text()) return orig(text());\n  return orig(value);\n});\nfunction apply() {\n  if (!on || !text()) return;\n  for (const c of classes) {\n    for (const v of views(c)) {\n      try { v.setText_(text()); } catch (e) {}\n    }\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; if (s) apply(); });\nevery(5, () => { if (on) apply(); });\n"
+}

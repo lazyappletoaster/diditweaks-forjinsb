@@ -1,0 +1,34 @@
+{
+  "id": "com.diditweaks.colorfolders",
+  "name": "ColorFolders",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Tints folder backgrounds with a color you pick.",
+  "prefs": [
+    {
+      "key": "color",
+      "title": "Folder color",
+      "kind": "choice",
+      "default": "Purple",
+      "options": [
+        "Blue",
+        "Purple",
+        "Green",
+        "Pink",
+        "Orange",
+        "Cyan",
+        "White"
+      ]
+    },
+    {
+      "key": "opacity",
+      "title": "Color opacity (%)",
+      "kind": "slider",
+      "default": 40,
+      "min": 10,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

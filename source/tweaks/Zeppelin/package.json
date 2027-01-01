@@ -1,0 +1,20 @@
+{
+  "id": "com.diditweaks.zeppelin",
+  "name": "Zeppelin",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Status Bar",
+  "description": "Replaces the carrier name in the status bar with your own text.",
+  "prefs": [
+    {
+      "key": "carrier",
+      "title": "Carrier text",
+      "kind": "text",
+      "default": "Zeppelin"
+    },
+    {
+      "kind": "note",
+      "title": "Leave empty to show the real carrier name."
+    }
+  ]
+}

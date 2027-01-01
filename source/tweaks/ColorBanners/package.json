@@ -1,0 +1,25 @@
+{
+  "id": "com.diditweaks.colorbanners",
+  "name": "ColorBanners",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "System",
+  "description": "Colors notification banners with a color that matches the app.",
+  "prefs": [
+    {
+      "key": "tintBackground",
+      "title": "Color the banner",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "opacity",
+      "title": "Color opacity (%)",
+      "kind": "slider",
+      "default": 85,
+      "min": 40,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

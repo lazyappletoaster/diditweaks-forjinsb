@@ -1,0 +1,26 @@
+{
+  "id": "com.diditweaks.noblur",
+  "name": "NoBlur",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "System",
+  "description": "Removes blur effects from SpringBoard views.",
+  "prefs": [
+    {
+      "key": "removeEffectViews",
+      "title": "Remove visual effect views",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "removeLegacyBackdrops",
+      "title": "Remove legacy backdrops",
+      "kind": "switch",
+      "default": false
+    },
+    {
+      "kind": "note",
+      "title": "Legacy backdrops are for older views. Turn it on if blur remains."
+    }
+  ]
+}

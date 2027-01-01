@@ -1,0 +1,28 @@
+{
+  "id": "com.diditweaks.iconoclasm",
+  "name": "Iconoclasm",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "Sets your own rows and columns for the home screen icon grid.",
+  "prefs": [
+    {
+      "key": "rows",
+      "title": "Rows",
+      "kind": "slider",
+      "default": 6,
+      "min": 3,
+      "max": 8,
+      "step": 1
+    },
+    {
+      "key": "cols",
+      "title": "Columns",
+      "kind": "slider",
+      "default": 4,
+      "min": 3,
+      "max": 8,
+      "step": 1
+    }
+  ]
+}

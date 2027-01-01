@@ -1,0 +1,29 @@
+{
+  "id": "com.diditweaks.infinidock",
+  "name": "Infinidock",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "Puts more icons in the dock and pages the dock when it is full.",
+  "prefs": [
+    {
+      "key": "count",
+      "title": "Icons in the dock",
+      "kind": "slider",
+      "default": 8,
+      "min": 5,
+      "max": 12,
+      "step": 1
+    },
+    {
+      "key": "paging",
+      "title": "Page the dock",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "kind": "note",
+      "title": "Dock5 in jinsb is for the iPhone Duo only; this tweak is for every device."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "com.diditweaks.iconoclasm",
+ "name": "Iconoclasm",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Sets your own rows and columns for the home screen icon grid.",
+ "section": "Home Screen",
+ "prefs": [
+  {
+   "key": "rows",
+   "title": "Rows",
+   "kind": "slider",
+   "default": 6,
+   "min": 3,
+   "max": 8,
+   "step": 1
+  },
+  {
+   "key": "cols",
+   "title": "Columns",
+   "kind": "slider",
+   "default": 4,
+   "min": 3,
+   "max": 8,
+   "step": 1
+  }
+ ],
+ "script": "let on = true;\nfunction rows() {\n  const v = Number(pref(\"rows\"));\n  return Math.max(3, Math.min(8, isFinite(v) ? v : 6));\n}\nfunction cols() {\n  const v = Number(pref(\"cols\"));\n  return Math.max(3, Math.min(8, isFinite(v) ? v : 4));\n}\nfor (const c of [\"SBIconListView\", \"SBRootIconListView\", \"SBFolderIconListView\"]) {\n  hook(c, \"iconRowsForCurrentOrientation\", (self, orig) => (on ? rows() : orig()));\n  hook(c, \"iconColumnsForCurrentOrientation\", (self, orig) => (on ? cols() : orig()));\n  hook(c, \"maxIconCount\", (self, orig) => (on ? rows() * cols() : orig()));\n}\nonSwitch(s => { on = s; });\n"
+}

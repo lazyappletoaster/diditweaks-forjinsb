@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.passcodebounce",
+ "name": "PasscodeBounce",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Makes passcode keypad buttons bounce when you press them.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "strength",
+   "title": "Bounce strength (%)",
+   "kind": "slider",
+   "default": 20,
+   "min": 5,
+   "max": 40,
+   "step": 5
+  }
+ ],
+ "script": "let on = true;\nconst classes = [\"SBPasscodeNumberPadButton\", \"SBUIPasscodeNumberPadButton\", \"SBNumberPadButton\", \"SBPasscodeKeypadButton\"];\nconst last = new WeakMap();\nfunction num() {\n  const v = Number(pref(\"strength\"));\n  return Math.max(5, Math.min(40, isFinite(v) ? v : 20)) / 100;\n}\nfunction bounce(button) {\n  if (!on) return;\n  const now = Date.now();\n  if (last.has(button) && now - last.get(button) < 100) return;\n  last.set(button, now);\n  const s = num();\n  const dip = 1 - s;\n  const up = 1 + s;\n  try { button.setTransform_([dip, 0, 0, dip, 0, 0]); } catch (e) {}\n  after(0.06, () => { if (on) { try { button.setTransform_([up, 0, 0, up, 0, 0]); } catch (e) {} } });\n  after(0.14, () => { try { button.setTransform_([1, 0, 0, 1, 0, 0]); } catch (e) {} });\n}\nfor (const c of classes) {\n  hook(c, \"setHighlighted:\", (self, orig, highlighted) => {\n    orig(highlighted);\n    if (highlighted) bounce(self);\n  });\n}\nonSwitch(s => { on = s; });\n"
+}

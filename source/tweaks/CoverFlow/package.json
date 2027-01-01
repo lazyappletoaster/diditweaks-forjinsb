@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.coverflow",
+  "name": "CoverFlow",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Tilts the app switcher cards like a cover flow.",
+  "prefs": [
+    {
+      "key": "angle",
+      "title": "Tilt angle (degrees)",
+      "kind": "slider",
+      "default": 40,
+      "min": 10,
+      "max": 60,
+      "step": 5
+    }
+  ]
+}

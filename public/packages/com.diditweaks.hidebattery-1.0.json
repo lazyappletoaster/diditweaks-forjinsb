@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.hidebattery",
+ "name": "HideBattery",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Hides the battery icon in the status bar.",
+ "section": "Status Bar",
+ "prefs": [],
+ "script": "let on = true;\nconst classes = [\"UIStatusBarBatteryView\", \"UIStatusBarBatteryItemView\", \"UIStatusBarBatteryPercentItemView\", \"SBStatusBarBatteryView\"];\nfor (const c of classes) {\n  hook(c, \"setAlpha:\", (self, orig, alpha) => orig(0));\n  hook(c, \"setHidden:\", (self, orig, hidden) => orig(1));\n}\nfunction apply() {\n  for (const c of classes) {\n    for (const v of views(c)) {\n      try {\n        v.setAlpha_(on ? 0 : 1);\n        v.setHidden_(on);\n      } catch (e) {}\n    }\n  }\n}\napply();\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

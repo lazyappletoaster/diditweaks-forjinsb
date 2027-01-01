@@ -1,0 +1,46 @@
+{
+  "id": "com.diditweaks.cleanstatusbar",
+  "name": "CleanStatusBar",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Status Bar",
+  "description": "Hides chosen items in the status bar.",
+  "prefs": [
+    {
+      "key": "hideTime",
+      "title": "Hide time",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "hideBattery",
+      "title": "Hide battery",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "hideCarrier",
+      "title": "Hide carrier",
+      "kind": "switch",
+      "default": false
+    },
+    {
+      "key": "hideSignal",
+      "title": "Hide signal bars",
+      "kind": "switch",
+      "default": false
+    },
+    {
+      "key": "hideWiFi",
+      "title": "Hide Wi-Fi",
+      "kind": "switch",
+      "default": false
+    },
+    {
+      "key": "hideData",
+      "title": "Hide data indicator",
+      "kind": "switch",
+      "default": false
+    }
+  ]
+}

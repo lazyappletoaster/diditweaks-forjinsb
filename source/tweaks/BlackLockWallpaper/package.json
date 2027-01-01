@@ -1,0 +1,16 @@
+{
+  "id": "com.diditweaks.blacklockwallpaper",
+  "name": "BlackLockWallpaper",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Lock Screen",
+  "description": "Turns the lock screen wallpaper black, like an OLED lock screen.",
+  "prefs": [
+    {
+      "key": "onlyWhenLocked",
+      "title": "Only while locked",
+      "kind": "switch",
+      "default": true
+    }
+  ]
+}

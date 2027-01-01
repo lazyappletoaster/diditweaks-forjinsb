@@ -1,0 +1,25 @@
+{
+  "id": "com.diditweaks.emojiclock",
+  "name": "EmojiClock",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Shows the status bar time with emoji clock faces.",
+  "prefs": [
+    {
+      "key": "mode",
+      "title": "Clock mode",
+      "kind": "choice",
+      "default": "Emoji + minutes",
+      "options": [
+        "Emoji",
+        "Emoji + minutes",
+        "Emoji + time"
+      ]
+    },
+    {
+      "kind": "note",
+      "title": "The emoji face shows the hour."
+    }
+  ]
+}

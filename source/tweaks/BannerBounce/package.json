@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.bannerbounce",
+  "name": "BannerBounce",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Makes notification banners pop and bounce when they appear.",
+  "prefs": [
+    {
+      "key": "scale",
+      "title": "Peak size (%)",
+      "kind": "slider",
+      "default": 112,
+      "min": 100,
+      "max": 130,
+      "step": 2
+    }
+  ]
+}

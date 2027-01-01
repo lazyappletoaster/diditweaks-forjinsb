@@ -1,0 +1,62 @@
+{
+  "id": "com.diditweaks.batterycolor",
+  "name": "BatteryColor",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Status Bar",
+  "description": "Colors the battery icon by its level and when it charges.",
+  "prefs": [
+    {
+      "key": "normalColor",
+      "title": "Normal color",
+      "kind": "choice",
+      "default": "White",
+      "options": [
+        "White",
+        "Green",
+        "Blue",
+        "Yellow",
+        "Cyan",
+        "Purple"
+      ]
+    },
+    {
+      "key": "lowColor",
+      "title": "Low battery color",
+      "kind": "choice",
+      "default": "Red",
+      "options": [
+        "Red",
+        "Orange",
+        "Yellow"
+      ]
+    },
+    {
+      "key": "chargingColor",
+      "title": "Charging color",
+      "kind": "choice",
+      "default": "Green",
+      "options": [
+        "Green",
+        "Cyan",
+        "Blue",
+        "Yellow"
+      ]
+    },
+    {
+      "key": "lowThreshold",
+      "title": "Low battery at (%)",
+      "kind": "slider",
+      "default": 20,
+      "min": 5,
+      "max": 50,
+      "step": 5
+    },
+    {
+      "key": "colorWhenCharging",
+      "title": "Color while charging",
+      "kind": "switch",
+      "default": true
+    }
+  ]
+}

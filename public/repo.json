@@ -1,0 +1,706 @@
+{
+ "name": "Didi Tweaks",
+ "description": "Famous SpringBoard tweaks recreated as JavaScript tweaks for jinsb.",
+ "packages": [
+  {
+   "id": "com.diditweaks.applibraryhide",
+   "name": "AppLibraryHide",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the App Library.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.applibraryhide-1.0.json",
+   "sha256": "2074a299a76688077d569c9fda90e6d3be42442f25dc0a342f4cfc7be9600104"
+  },
+  {
+   "id": "com.diditweaks.badgeomizer",
+   "name": "Badgeomizer",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the size of notification badges.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.badgeomizer-1.0.json",
+   "sha256": "2829721a2f3441183591e5f84418a20f190402fedea81a4823eabde8d92933ab"
+  },
+  {
+   "id": "com.diditweaks.bannerbounce",
+   "name": "BannerBounce",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes notification banners pop and bounce when they appear.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.bannerbounce-1.0.json",
+   "sha256": "6bcbb6cbfb3ed783af202d20afa5fd3303a3a725f0884c1152563cb5ec05b7d8"
+  },
+  {
+   "id": "com.diditweaks.batterycolor",
+   "name": "BatteryColor",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Colors the battery icon by its level and when it charges.",
+   "section": "Status Bar",
+   "file": "packages/com.diditweaks.batterycolor-1.0.json",
+   "sha256": "3182b23a2fef942659aa9bd0dcf413426e9973f71814975064388a4b70eff0ea"
+  },
+  {
+   "id": "com.diditweaks.batteryemoji",
+   "name": "BatteryEmoji",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shows a face for your battery level in the status bar.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.batteryemoji-1.0.json",
+   "sha256": "3d2cc9b0f36da7cfaad1d0a19782ff54d155d7669796adb8516cccd8fd4f7c90"
+  },
+  {
+   "id": "com.diditweaks.batterypercent",
+   "name": "BatteryPercent",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shows the battery percentage in the status bar.",
+   "section": "Status Bar",
+   "file": "packages/com.diditweaks.batterypercent-1.0.json",
+   "sha256": "a167e9d2535be5a1efc2bb4b075fcb604eeaa4abfc0ec511a7b0b367e14afaa0"
+  },
+  {
+   "id": "com.diditweaks.blacklockwallpaper",
+   "name": "BlackLockWallpaper",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Turns the lock screen wallpaper black, like an OLED lock screen.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.blacklockwallpaper-1.0.json",
+   "sha256": "46c142e2ea94fffaa3861e37ee7c15d08b10cfc7a46fc55651e66d91572febf3"
+  },
+  {
+   "id": "com.diditweaks.boxy",
+   "name": "Boxy",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Changes the space between home screen icons.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.boxy-1.0.json",
+   "sha256": "1667a779da78161d5d16fdaa065669fc42c9c06e013eebb75320661a94539555"
+  },
+  {
+   "id": "com.diditweaks.cctint",
+   "name": "CCTint",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Tints the Control Center controls with a color you pick.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.cctint-1.0.json",
+   "sha256": "fc12ab17175a8e117055967b7b987e2f50b602bbbc6f83fe23e62293fab7a5d0"
+  },
+  {
+   "id": "com.diditweaks.cclean",
+   "name": "CClean",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Clears or fades the Control Center background.",
+   "section": "Control Center",
+   "file": "packages/com.diditweaks.cclean-1.0.json",
+   "sha256": "42681c3eaf653d3c914aedde4ae75ada7d9f0fc5716e1f442a6bc768cafa4183"
+  },
+  {
+   "id": "com.diditweaks.chargingbolt",
+   "name": "ChargingBolt",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shows a pulsing bolt in the status bar while the device charges.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.chargingbolt-1.0.json",
+   "sha256": "1fa371b4f32a525042103d60fad9b37203d4448ffb2d9321fbb303d464415c5f"
+  },
+  {
+   "id": "com.diditweaks.cleanstatusbar",
+   "name": "CleanStatusBar",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides chosen items in the status bar.",
+   "section": "Status Bar",
+   "file": "packages/com.diditweaks.cleanstatusbar-1.0.json",
+   "sha256": "36afe3402194caa02e460cfacd3b40c9ef414d0be7d03182acbd5c8e135e8d33"
+  },
+  {
+   "id": "com.diditweaks.clearfolder",
+   "name": "ClearFolder",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Removes the folder background and blur.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.clearfolder-1.0.json",
+   "sha256": "85fd0240cff0b354bf909305fcd3a8aa6f118291030f8d616a3a6b9d7df65bb5"
+  },
+  {
+   "id": "com.diditweaks.clearlockblur",
+   "name": "ClearLockBlur",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Removes or fades the blur behind the lock screen.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.clearlockblur-1.0.json",
+   "sha256": "0854957bd5da88c4dac2cc481153c6d98e34128d291e53e71dfaef5622197604"
+  },
+  {
+   "id": "com.diditweaks.clearswitcherbackground",
+   "name": "ClearSwitcherBackground",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Removes or fades the background behind the app switcher.",
+   "section": "App Switcher",
+   "file": "packages/com.diditweaks.clearswitcherbackground-1.0.json",
+   "sha256": "c7feeaa3f1b67c94d94307e154bff44e13bc23dc5d3abfe527a4de0b41d4f44f"
+  },
+  {
+   "id": "com.diditweaks.colorbadges",
+   "name": "ColorBadges",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Colors notification badges with a color that matches the app.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.colorbadges-1.0.json",
+   "sha256": "6659020c4e8a88f282f4b1c5a276ad12f934e275d7aa385f128330201b17469b"
+  },
+  {
+   "id": "com.diditweaks.colorbanners",
+   "name": "ColorBanners",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Colors notification banners with a color that matches the app.",
+   "section": "System",
+   "file": "packages/com.diditweaks.colorbanners-1.0.json",
+   "sha256": "ee1c357e8b89b44c7cf339c44737688d5860bf6a79e82725f651b49bd3f1da82"
+  },
+  {
+   "id": "com.diditweaks.colordock",
+   "name": "ColorDock",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Tints the dock glass with a color you pick.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.colordock-1.0.json",
+   "sha256": "6b940cb2e8a056db522e19017ef07c77bcee0ac19c730f71c08ad6a149b711aa"
+  },
+  {
+   "id": "com.diditweaks.colorfolders",
+   "name": "ColorFolders",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Tints folder backgrounds with a color you pick.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.colorfolders-1.0.json",
+   "sha256": "678c82fca93bacdb656004ef1cab98e009cf455b146cd56ca88cd0eb07e39d1b"
+  },
+  {
+   "id": "com.diditweaks.coverflow",
+   "name": "CoverFlow",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Tilts the app switcher cards like a cover flow.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.coverflow-1.0.json",
+   "sha256": "c80cc8d3ed2a5be2ade58cefbf03b138a04b0102b17947ad759b62cb84941977"
+  },
+  {
+   "id": "com.diditweaks.dockbounce",
+   "name": "DockBounce",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes icons in the dock bounce when you tap them.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.dockbounce-1.0.json",
+   "sha256": "0dfd2455105ea29e646e025d1611234d1e9f4e851778baf5fa4f68dbe78dda51"
+  },
+  {
+   "id": "com.diditweaks.emojiclock",
+   "name": "EmojiClock",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shows the status bar time with emoji clock faces.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.emojiclock-1.0.json",
+   "sha256": "4b121974fdf93c80c73ada8c3f63dcc7f3b5ee6272d699e890b9e7e9adb3357e"
+  },
+  {
+   "id": "com.diditweaks.fastanimations",
+   "name": "FastAnimations",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Speeds up SpringBoard animations.",
+   "section": "System",
+   "file": "packages/com.diditweaks.fastanimations-1.0.json",
+   "sha256": "fa81ad04a41a586a20687a2b4d2c779ac44ec7d20e92e63c7b9444d8998adf2a"
+  },
+  {
+   "id": "com.diditweaks.folderenhancer",
+   "name": "FolderEnhancer",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Sets your own rows and columns in folders.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.folderenhancer-1.0.json",
+   "sha256": "6a7edd27b9a0968ae7cdd03f1f349fda2e1eee9d6cc69b13e7cd19e04d2f21e8"
+  },
+  {
+   "id": "com.diditweaks.graviboardlite",
+   "name": "GraviboardLite",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shake the device to drop the icons with gravity, then put them back.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.graviboardlite-1.0.json",
+   "sha256": "6b42915ee8aaae777a099da89907fbe9390f05ced11afd3a8e15546361992373"
+  },
+  {
+   "id": "com.diditweaks.gridswitcher",
+   "name": "GridSwitcher",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shows app switcher cards in a grid.",
+   "section": "App Switcher",
+   "file": "packages/com.diditweaks.gridswitcher-1.0.json",
+   "sha256": "cbdc378579823bbcb0e8071a6951dcf0f2af90beb11bc6a207092e48123b01e8"
+  },
+  {
+   "id": "com.diditweaks.hapticionics",
+   "name": "HapticIcons",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Gives a small haptic tap when you press an app icon.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.hapticionics-1.0.json",
+   "sha256": "6aa382b3e54434a5c9a1c188cb6abdd6a254ee981887f6f75780301553f54aff"
+  },
+  {
+   "id": "com.diditweaks.hidebadges",
+   "name": "HideBadges",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides all notification badges.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.hidebadges-1.0.json",
+   "sha256": "6376bcaa0e46b3ec0b2a5a9fa0adb1829bcf7db101ac2a3cf513e6565342c693"
+  },
+  {
+   "id": "com.diditweaks.hidebattery",
+   "name": "HideBattery",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the battery icon in the status bar.",
+   "section": "Status Bar",
+   "file": "packages/com.diditweaks.hidebattery-1.0.json",
+   "sha256": "0d78cb357b201924ac2964a944761abadb13e9ee80ce0b4a0d85865d10a75a2c"
+  },
+  {
+   "id": "com.diditweaks.hidecarrier",
+   "name": "HideCarrier",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the carrier name in the status bar.",
+   "section": "Status Bar",
+   "file": "packages/com.diditweaks.hidecarrier-1.0.json",
+   "sha256": "6eb90c239505479273ac717baf0528f13aa7e31587e7aa358fe135e9af6d8b48"
+  },
+  {
+   "id": "com.diditweaks.hidehomebar",
+   "name": "HideHomeBar",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the home indicator bar.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.hidehomebar-1.0.json",
+   "sha256": "3e9617ace01634690013b57b2aa60bf387042f64ad8bd4b05e093e459e5e3cd4"
+  },
+  {
+   "id": "com.diditweaks.hidelockclock",
+   "name": "HideLockClock",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the clock on the lock screen.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.hidelockclock-1.0.json",
+   "sha256": "9afa7b6dc40d66099f6971e3dbeb30aaa377df71aa2ae9636b748715796f947d"
+  },
+  {
+   "id": "com.diditweaks.hidelockdate",
+   "name": "HideLockDate",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the date on the lock screen.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.hidelockdate-1.0.json",
+   "sha256": "06b277f432a1a6b38c314e431d75468fda262ce5304757f0160628c414692067"
+  },
+  {
+   "id": "com.diditweaks.hidesearchpill",
+   "name": "HideSearchPill",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the search pill at the bottom of the home screen.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.hidesearchpill-1.0.json",
+   "sha256": "4580113865477db4fa8bebd874b1f3d8fec2fec89de06d64633bdea828108af7"
+  },
+  {
+   "id": "com.diditweaks.hidetime",
+   "name": "HideTime",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the clock in the status bar.",
+   "section": "Status Bar",
+   "file": "packages/com.diditweaks.hidetime-1.0.json",
+   "sha256": "c754c7285bc66b42e488e9aa521f2204632c111b4f89bf100d910b7b90a16aab"
+  },
+  {
+   "id": "com.diditweaks.iconbounce",
+   "name": "IconBounce",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes app icons bounce when you tap them.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.iconbounce-1.0.json",
+   "sha256": "73af0460071495226eb1dd24112dcec4c91ed077164f56e38097ba759ece629c"
+  },
+  {
+   "id": "com.diditweaks.iconrenamer",
+   "name": "IconRenamer",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Gives app icons your own names.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.iconrenamer-1.0.json",
+   "sha256": "67db24cebcd49fbbc170850848ff91e6e36fc1b3f340ae24acc67553268d6022"
+  },
+  {
+   "id": "com.diditweaks.iconoclasm",
+   "name": "Iconoclasm",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Sets your own rows and columns for the home screen icon grid.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.iconoclasm-1.0.json",
+   "sha256": "0a1b1ecb993fcbfae4015c5ea311378f7f057bf86808bd370ddccf971d46ca82"
+  },
+  {
+   "id": "com.diditweaks.iconomatic",
+   "name": "Iconomatic",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Adds a shadow around home screen icons.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.iconomatic-1.0.json",
+   "sha256": "022a2710a95a5774009fcd1bef2c6cf8c089bbe79f2e170b505a935d18d6af0d"
+  },
+  {
+   "id": "com.diditweaks.infinidock",
+   "name": "Infinidock",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Puts more icons in the dock and pages the dock when it is full.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.infinidock-1.0.json",
+   "sha256": "a27f4a8f9550cec920d373827ee5879ef813d19d99c97e0044a618b539dd4d3a"
+  },
+  {
+   "id": "com.diditweaks.lockglyphlite",
+   "name": "LockGlyphLite",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shows a glowing ring at the bottom of the lock screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.lockglyphlite-1.0.json",
+   "sha256": "9462421859e20cfb509913dd732be18239068c3a4ada5e991b6c1e70795e8051"
+  },
+  {
+   "id": "com.diditweaks.locknote",
+   "name": "LockNote",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shows your own line of text on the lock screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.locknote-1.0.json",
+   "sha256": "301b3f742cd41503d2bea3e99dbf7ab34e935c71271adf7f15128dff092f08d0"
+  },
+  {
+   "id": "com.diditweaks.noblur",
+   "name": "NoBlur",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Removes blur effects from SpringBoard views.",
+   "section": "System",
+   "file": "packages/com.diditweaks.noblur-1.0.json",
+   "sha256": "d5450918bd2c3978a2b6eef44e69c187e0fb9073d1e7567be43e4a4fc9c04848"
+  },
+  {
+   "id": "com.diditweaks.nodock",
+   "name": "NoDock",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the dock on the home screen.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.nodock-1.0.json",
+   "sha256": "99e90f10c6a823c64b0bd7bb22a13a2cdad6667a2de1e9a0ce4a813c1ff04b08"
+  },
+  {
+   "id": "com.diditweaks.noiconlabels",
+   "name": "NoIconLabels",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the names under the home screen icons.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.noiconlabels-1.0.json",
+   "sha256": "69cd1e52b42119c07e584c2530ead62c2a5daf88dc4109e6ec03c6e923f81e52"
+  },
+  {
+   "id": "com.diditweaks.noiconparallax",
+   "name": "NoIconParallax",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Stops the parallax motion effect on home screen icons.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.noiconparallax-1.0.json",
+   "sha256": "9f78374add464f5508d0dea328993a399ff771cb43fc91155a9986bbfcecafd1"
+  },
+  {
+   "id": "com.diditweaks.noiconwiggle",
+   "name": "NoIconWiggle",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Stops the icon edit (jiggle) mode.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.noiconwiggle-1.0.json",
+   "sha256": "0381688cd0d9dfd7b853eee1b8bee9d5d758a418a573f5ae797f93ef9d401ce2"
+  },
+  {
+   "id": "com.diditweaks.nolockcamera",
+   "name": "NoLockCamera",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the camera and flashlight buttons on the lock screen.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.nolockcamera-1.0.json",
+   "sha256": "eb2d489206d9db1dc00084f2d635fdbd6490ea6e051dea1ffdeba65e4295ef51"
+  },
+  {
+   "id": "com.diditweaks.nolowbatteryalert",
+   "name": "NoLowBatteryAlert",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Turns off low battery alerts.",
+   "section": "System",
+   "file": "packages/com.diditweaks.nolowbatteryalert-1.0.json",
+   "sha256": "f379a621978075f4588e55f6dd333681b41edb1f56b6c87cb1376a4049e4650b"
+  },
+  {
+   "id": "com.diditweaks.nopasscodedots",
+   "name": "NoPasscodeDots",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the passcode entry dots on the lock screen.",
+   "section": "System",
+   "file": "packages/com.diditweaks.nopasscodedots-1.0.json",
+   "sha256": "b67163a98f79dddef67f902de91102406a1cc70bfea098e02aed0c286648a8d8"
+  },
+  {
+   "id": "com.diditweaks.nopowerdown",
+   "name": "NoPowerDown",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the slide to power off control on the lock screen.",
+   "section": "System",
+   "file": "packages/com.diditweaks.nopowerdown-1.0.json",
+   "sha256": "dd9938e63189067e1763859a5da8b63ed58a7d312f1ae7b923c05533f288177e"
+  },
+  {
+   "id": "com.diditweaks.nospotlight",
+   "name": "NoSpotlight",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Turns off Spotlight on the home screen.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.nospotlight-1.0.json",
+   "sha256": "c201ef1ee906141ecd871e6e13d37b4a1e643d52b3beaa5027a1047b16b8e934"
+  },
+  {
+   "id": "com.diditweaks.noswitcherlabels",
+   "name": "NoSwitcherLabels",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides app names under the cards in the app switcher.",
+   "section": "App Switcher",
+   "file": "packages/com.diditweaks.noswitcherlabels-1.0.json",
+   "sha256": "1a0a648184c8c2cefa431251df65236f6412d58c45877a04a71b6efc8b1cf13e"
+  },
+  {
+   "id": "com.diditweaks.nowallpaperzoom",
+   "name": "NoWallpaperZoom",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Stops the wallpaper zoom and parallax when apps open.",
+   "section": "System",
+   "file": "packages/com.diditweaks.nowallpaperzoom-1.0.json",
+   "sha256": "cf30365b81829442ac8529ad3524bed94b7d9cf70d66251aaf86fda20b1f858b"
+  },
+  {
+   "id": "com.diditweaks.nyancat",
+   "name": "NyanCat",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Moves a small Nyan Cat (or your own text) across the top of the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.nyancat-1.0.json",
+   "sha256": "7ba6362c5bf22151aae7a050fbcfc8e6374928ae8b692fa3c8157a87c1d154e3"
+  },
+  {
+   "id": "com.diditweaks.passcodebounce",
+   "name": "PasscodeBounce",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes passcode keypad buttons bounce when you press them.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.passcodebounce-1.0.json",
+   "sha256": "ec3bc85f79f6d06f01e81387a238347bc3a856421a99680e5bf436e018329a0b"
+  },
+  {
+   "id": "com.diditweaks.reducemotion",
+   "name": "ReduceMotion",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Stops parallax and motion effects across SpringBoard.",
+   "section": "System",
+   "file": "packages/com.diditweaks.reducemotion-1.0.json",
+   "sha256": "f2e8a6f64b6503bbe484ea72022e534b6058285a1947e6a15c3bad33e0c8b2b0"
+  },
+  {
+   "id": "com.diditweaks.shrinkicons",
+   "name": "ShrinkIcons",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes home screen icons smaller.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.shrinkicons-1.0.json",
+   "sha256": "825409a64170d602d53be4282518b698a28ef6f5854e9346a18ca93b7109f21e"
+  },
+  {
+   "id": "com.diditweaks.simplepasscodebuttons",
+   "name": "SimplePasscodeButtons",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Hides the letters under the numbers on the passcode keypad.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.simplepasscodebuttons-1.0.json",
+   "sha256": "1d7de6aa287b6659734cfde8fb0c48b047f28a354aaa43175d1d3b59a9a51824"
+  },
+  {
+   "id": "com.diditweaks.sleekcode",
+   "name": "SleekCode",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Clears the passcode background and blur.",
+   "section": "Lock Screen",
+   "file": "packages/com.diditweaks.sleekcode-1.0.json",
+   "sha256": "b839db96c8bac450b28dd91ffafed2324862b2af29a40519d743b8d6a1d6378f"
+  },
+  {
+   "id": "com.diditweaks.snowfall",
+   "name": "SnowFall",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Lets snow fall over the home screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.snowfall-1.0.json",
+   "sha256": "5f8302d245e39205fbd0d98ce98dcdcd53cbdacd691852ec88f30f31c6abbfaa"
+  },
+  {
+   "id": "com.diditweaks.sonuslite",
+   "name": "SonusLite",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Replaces the volume HUD with a small compact pill.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.sonuslite-1.0.json",
+   "sha256": "0a192e5bb9eac4daea0b9e8f13734ff831b6bf0b1d740ef2572f67733f603488"
+  },
+  {
+   "id": "com.diditweaks.spinicons",
+   "name": "SpinIcons",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shake the device to spin all home screen icons.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.spinicons-1.0.json",
+   "sha256": "603aa2d080953348c26235895b7bb070b22d59c293b217557babbf9678dd49fb"
+  },
+  {
+   "id": "com.diditweaks.springtomizelite",
+   "name": "SpringtomizeLite",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "A small home screen suite: hide icon labels and badges, hide the search pill, stop parallax, shrink and dim icons.",
+   "section": "Home Screen",
+   "file": "packages/com.diditweaks.springtomizelite-1.0.json",
+   "sha256": "1f78478be1670ad9de36b75c3484a8aa284662f3f943a1cb5c8d7ef543362496"
+  },
+  {
+   "id": "com.diditweaks.statusbarcolor",
+   "name": "StatusBarColor",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Tints the status bar text and icons with one color.",
+   "section": "Status Bar",
+   "file": "packages/com.diditweaks.statusbarcolor-1.0.json",
+   "sha256": "8486264f045b170ebe83be154efcb426f00054b136482152ab0763bd5a7df728"
+  },
+  {
+   "id": "com.diditweaks.statusbarlock",
+   "name": "StatusBarLock",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shows a lock symbol in the status bar when the device is locked.",
+   "section": "Status Bar",
+   "file": "packages/com.diditweaks.statusbarlock-1.0.json",
+   "sha256": "1259639ff848e8fecc5c12b49e4b2d4f68af3b518e7a287e281f34f5a26b91a7"
+  },
+  {
+   "id": "com.diditweaks.statustimeformat",
+   "name": "StatusTimeFormat",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Uses your own format for the status bar clock.",
+   "section": "Status Bar",
+   "file": "packages/com.diditweaks.statustimeformat-1.0.json",
+   "sha256": "47760be64c1ae1cc239a14a70de76ab7429e1a29d4905a1503c0856e9f95e18a"
+  },
+  {
+   "id": "com.diditweaks.tinybar",
+   "name": "TinyBar",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Makes notification banners smaller.",
+   "section": "System",
+   "file": "packages/com.diditweaks.tinybar-1.0.json",
+   "sha256": "a3a204adc327a801f683000ae9e939da137fd5619e94aea0b2cf7bbdadff91cf"
+  },
+  {
+   "id": "com.diditweaks.touchvisualizer",
+   "name": "TouchVisualizer",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Shows a circle where you touch the screen.",
+   "section": "Fun",
+   "file": "packages/com.diditweaks.touchvisualizer-1.0.json",
+   "sha256": "909e024caee818d8e139eb861f5151509ae5ae5e1417ed80320c3e9ab35f41ff"
+  },
+  {
+   "id": "com.diditweaks.zeppelin",
+   "name": "Zeppelin",
+   "version": "1.0",
+   "author": "Didi Tweaks",
+   "description": "Replaces the carrier name in the status bar with your own text.",
+   "section": "Status Bar",
+   "file": "packages/com.diditweaks.zeppelin-1.0.json",
+   "sha256": "7512e0eb03dea5e7e6e519647d92da562f7f48ca117250e3ca8349682b3cfb3b"
+  }
+ ]
+}

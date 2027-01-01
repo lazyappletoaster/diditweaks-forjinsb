@@ -1,0 +1,28 @@
+{
+  "id": "com.diditweaks.statusbarcolor",
+  "name": "StatusBarColor",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Status Bar",
+  "description": "Tints the status bar text and icons with one color.",
+  "prefs": [
+    {
+      "key": "color",
+      "title": "Color",
+      "kind": "choice",
+      "default": "White",
+      "options": [
+        "White",
+        "Black",
+        "Red",
+        "Blue",
+        "Green",
+        "Yellow",
+        "Pink",
+        "Cyan",
+        "Orange",
+        "Purple"
+      ]
+    }
+  ]
+}

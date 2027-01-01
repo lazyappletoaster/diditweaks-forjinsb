@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.hidebadges",
+ "name": "HideBadges",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Hides all notification badges.",
+ "section": "Home Screen",
+ "prefs": [],
+ "script": "let on = true;\nhook(\"SBIconBadgeView\", \"setAlpha:\", (self, orig, alpha) => orig(0));\nhook(\"SBIconBadgeView\", \"setHidden:\", (self, orig, hidden) => orig(1));\nfunction apply() {\n  for (const v of views(\"SBIconBadgeView\")) {\n    try {\n      v.setAlpha_(on ? 0 : 1);\n      v.setHidden_(on);\n    } catch (e) {}\n  }\n}\napply();\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

@@ -1,0 +1,33 @@
+{
+ "id": "com.diditweaks.spinicons",
+ "name": "SpinIcons",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Shake the device to spin all home screen icons.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "turns",
+   "title": "Number of turns",
+   "kind": "slider",
+   "default": 1,
+   "min": 1,
+   "max": 5,
+   "step": 1
+  },
+  {
+   "key": "duration",
+   "title": "Spin time (seconds)",
+   "kind": "slider",
+   "default": 1.2,
+   "min": 0.5,
+   "max": 3,
+   "step": 0.5
+  },
+  {
+   "kind": "note",
+   "title": "Shake the device to start the spin."
+  }
+ ],
+ "script": "let on = true;\nlet active = null;\nlet lastSpin = 0;\nfunction num(key, def, mn, mx, step) {\n  const v = Number(pref(key));\n  let n = Math.max(mn, Math.min(mx, isFinite(v) ? v : def));\n  if (step) n = Math.round(n / step) * step;\n  return n;\n}\nfunction finish() {\n  if (!active) return;\n  const a = active;\n  active = null;\n  try { a.stop(); } catch (e) {}\n  for (const icon of a.icons) {\n    try { icon.setTransform_([1, 0, 0, 1, 0, 0]); } catch (e) {}\n  }\n}\nfunction spin() {\n  if (!on || active) return;\n  const now = Date.now();\n  if (now - lastSpin < 1000) return;\n  lastSpin = now;\n  const icons = views(\"SBIconView\");\n  if (!icons.length) return;\n  const turns = Math.round(num(\"turns\", 1, 1, 5));\n  const duration = num(\"duration\", 1.2, 0.5, 3, 0.5);\n  const start = Date.now();\n  const stop = every(0.03, () => {\n    if (!on) { finish(); return; }\n    const p = Math.min(1, (Date.now() - start) / (duration * 1000));\n    const eased = p * p * (3 - 2 * p);\n    const a = turns * Math.PI * 2 * eased;\n    const c = Math.cos(a);\n    const s = Math.sin(a);\n    for (const icon of icons) {\n      try { icon.setTransform_([c, s, -s, c, 0, 0]); } catch (e) {}\n    }\n    if (p >= 1) finish();\n  });\n  active = { stop, icons };\n}\nfor (const c of [\"UIApplication\", \"UIWindow\", \"SBHomeScreenViewController\"]) {\n  hook(c, \"motionEnded:withEvent:\", (self, orig, subtype, event) => {\n    orig(subtype, event);\n    if (on && Number(subtype) === 1) spin();\n  });\n}\nonSwitch(s => { on = s; if (!s) finish(); });\n"
+}

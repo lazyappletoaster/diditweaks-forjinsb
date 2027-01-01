@@ -1,0 +1,23 @@
+{
+ "id": "com.diditweaks.reducemotion",
+ "name": "ReduceMotion",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Stops parallax and motion effects across SpringBoard.",
+ "section": "System",
+ "prefs": [
+  {
+   "key": "disableParallax",
+   "title": "Stop window parallax",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "disableIconMotion",
+   "title": "Stop icon motion effects",
+   "kind": "switch",
+   "default": true
+  }
+ ],
+ "script": "let on = true;\nhook(\"UIWindow\", \"setMotionEffect:\", (self, orig, effect) => {\n  if (on && pref(\"disableParallax\")) return orig(null);\n  return orig(effect);\n});\nfor (const c of [\"SBIconView\", \"SBIconListView\", \"SBAppSwitcherPageView\"]) {\n  hook(c, \"setMotionEffect:\", (self, orig, effect) => {\n    if (on && pref(\"disableIconMotion\")) return orig(null);\n    return orig(effect);\n  });\n}\nfor (const s of [\"setParallaxFactor:\", \"_setParallaxFactor:\", \"setZoomFactor:\"]) {\n  hook(\"SBWallpaperController\", s, (self, orig, value) => orig(on && pref(\"disableParallax\") ? 0 : value));\n}\nfunction apply() {\n  if (!on) return;\n  for (const c of [\"UIWindow\", \"SBIconView\", \"SBIconListView\", \"SBAppSwitcherPageView\"]) {\n    for (const v of views(c)) {\n      try { v.setMotionEffect_(null); } catch (e) {}\n    }\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

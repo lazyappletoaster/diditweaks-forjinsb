@@ -1,0 +1,25 @@
+{
+  "id": "com.diditweaks.cctint",
+  "name": "CCTint",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Tints the Control Center controls with a color you pick.",
+  "prefs": [
+    {
+      "key": "color",
+      "title": "Control Center color",
+      "kind": "choice",
+      "default": "Blue",
+      "options": [
+        "Blue",
+        "Purple",
+        "Green",
+        "Pink",
+        "Orange",
+        "White",
+        "Cyan"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "com.diditweaks.locknote",
+  "name": "LockNote",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Shows your own line of text on the lock screen.",
+  "prefs": [
+    {
+      "key": "text",
+      "title": "Text",
+      "kind": "text",
+      "default": "Hello ✨"
+    },
+    {
+      "key": "position",
+      "title": "Position",
+      "kind": "choice",
+      "default": "Bottom",
+      "options": [
+        "Bottom",
+        "Top"
+      ]
+    },
+    {
+      "key": "size",
+      "title": "Text size",
+      "kind": "slider",
+      "default": 14,
+      "min": 10,
+      "max": 22,
+      "step": 1
+    },
+    {
+      "kind": "note",
+      "title": "Leave empty to show nothing."
+    }
+  ]
+}

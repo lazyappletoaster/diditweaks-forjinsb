@@ -1,0 +1,16 @@
+{
+  "id": "com.diditweaks.nopasscodedots",
+  "name": "NoPasscodeDots",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "System",
+  "description": "Hides the passcode entry dots on the lock screen.",
+  "prefs": [
+    {
+      "key": "hideDots",
+      "title": "Hide passcode dots",
+      "kind": "switch",
+      "default": true
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "com.diditweaks.lockglyphlite",
+  "name": "LockGlyphLite",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Shows a glowing ring at the bottom of the lock screen.",
+  "prefs": [
+    {
+      "key": "color",
+      "title": "Ring color",
+      "kind": "choice",
+      "default": "White",
+      "options": [
+        "White",
+        "Green",
+        "Blue",
+        "Pink",
+        "Purple",
+        "Cyan"
+      ]
+    },
+    {
+      "key": "size",
+      "title": "Ring size",
+      "kind": "slider",
+      "default": 72,
+      "min": 40,
+      "max": 120,
+      "step": 4
+    },
+    {
+      "key": "pulse",
+      "title": "Pulse the ring",
+      "kind": "switch",
+      "default": true
+    }
+  ]
+}

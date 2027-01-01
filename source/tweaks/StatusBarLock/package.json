@@ -1,0 +1,31 @@
+{
+  "id": "com.diditweaks.statusbarlock",
+  "name": "StatusBarLock",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Status Bar",
+  "description": "Shows a lock symbol in the status bar when the device is locked.",
+  "prefs": [
+    {
+      "key": "symbol",
+      "title": "Lock symbol",
+      "kind": "text",
+      "default": "🔒"
+    },
+    {
+      "key": "onlyWhenLocked",
+      "title": "Only when locked",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "size",
+      "title": "Symbol size",
+      "kind": "slider",
+      "default": 12,
+      "min": 8,
+      "max": 20,
+      "step": 1
+    }
+  ]
+}

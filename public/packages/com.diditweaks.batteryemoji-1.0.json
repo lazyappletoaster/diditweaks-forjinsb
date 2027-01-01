@@ -1,0 +1,23 @@
+{
+ "id": "com.diditweaks.batteryemoji",
+ "name": "BatteryEmoji",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Shows a face for your battery level in the status bar.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "showPercent",
+   "title": "Show percent",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "hideBatteryIcon",
+   "title": "Hide the battery icon",
+   "kind": "switch",
+   "default": true
+  }
+ ],
+ "script": "let on = true;\nconst TAG = 3432410;\nconst batteryClasses = [\"UIStatusBarBatteryView\", \"UIStatusBarBatteryItemView\", \"UIStatusBarBatteryPercentItemView\"];\nfunction state() {\n  try {\n    const d = cls(\"UIDevice\").currentDevice();\n    d.setBatteryMonitoringEnabled_(true);\n    const l = Number(d.batteryLevel());\n    const pct = l >= 0 && l <= 1 ? Math.round(l * 100) : -1;\n    const charging = Number(d.batteryState()) === 2;\n    return { pct, charging };\n  } catch (e) { return { pct: -1, charging: false }; }\n}\nfunction face(pct) {\n  if (pct > 80) return \"😄\";\n  if (pct > 60) return \"🙂\";\n  if (pct > 40) return \"😐\";\n  if (pct > 20) return \"😟\";\n  return \"😫\";\n}\nfunction apply() {\n  const hideIcon = on && !!pref(\"hideBatteryIcon\");\n  for (const c of batteryClasses) {\n    for (const v of views(c)) {\n      try { v.setAlpha_(hideIcon ? 0 : 1); } catch (e) {}\n    }\n  }\n  if (!on) {\n    for (const bar of views(\"UIStatusBar\")) {\n      try { const l = bar.viewWithTag_(TAG); if (l) l.setHidden_(true); } catch (e) {}\n    }\n    return;\n  }\n  const bars = views(\"UIStatusBar\");\n  if (!bars.length) return;\n  const st = state();\n  if (st.pct < 0) return;\n  const text = face(st.pct) + \" \" + (pref(\"showPercent\") === false ? \"\" : st.pct + \"%\");\n  for (const bar of bars) {\n    let label = null;\n    try { label = bar.viewWithTag_(TAG); } catch (e) {}\n    if (!label) {\n      try {\n        label = cls(\"UILabel\").alloc().init();\n        label.setTag_(TAG);\n        label.setBackgroundColor_(cls(\"UIColor\").clearColor());\n        label.setTextColor_(cls(\"UIColor\").whiteColor());\n        label.setTextAlignment_(2);\n        label.setFont_(cls(\"UIFont\").systemFontOfSize_(13));\n        const f = bar.bounds();\n        label.setFrame_([f[2] - 140, (f[3] - 20) / 2, 86, 20]);\n        bar.addSubview_(label);\n      } catch (e) { label = null; }\n    }\n    if (label) {\n      try {\n        label.setText_(text);\n        label.setHidden_(false);\n      } catch (e) {}\n    }\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(5, () => { if (on) apply(); });\n"
+}

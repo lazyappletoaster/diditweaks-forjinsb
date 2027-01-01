@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.shrinkicons",
+  "name": "ShrinkIcons",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "Makes home screen icons smaller.",
+  "prefs": [
+    {
+      "key": "scale",
+      "title": "Icon size (%)",
+      "kind": "slider",
+      "default": 85,
+      "min": 50,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

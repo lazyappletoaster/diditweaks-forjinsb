@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.coverflow",
+ "name": "CoverFlow",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Tilts the app switcher cards like a cover flow.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "angle",
+   "title": "Tilt angle (degrees)",
+   "kind": "slider",
+   "default": 40,
+   "min": 10,
+   "max": 60,
+   "step": 5
+  }
+ ],
+ "script": "let on = true;\nconst IDENTITY = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];\nfunction angle() {\n  const v = Number(pref(\"angle\"));\n  return Math.max(10, Math.min(60, isFinite(v) ? v : 40));\n}\nfunction reset() {\n  for (const v of views(\"SBAppSwitcherPageView\")) {\n    try { v.layer().setTransform_(IDENTITY); } catch (e) {}\n  }\n}\nfunction apply() {\n  if (!on) { reset(); return; }\n  const pages = views(\"SBAppSwitcherPageView\");\n  if (!pages.length) return;\n  for (const v of pages) {\n    try {\n      let parent = v.superview();\n      const b = parent ? parent.bounds() : cls(\"UIScreen\").mainScreen().bounds();\n      const c = v.center();\n      const mid = b[0] + b[2] / 2;\n      const half = Math.max(1, b[2] / 2);\n      let t = (c[0] - mid) / half;\n      if (t < -1) t = -1;\n      if (t > 1) t = 1;\n      const rad = -t * angle() * Math.PI / 180;\n      const cs = Math.cos(rad);\n      const sn = Math.sin(rad);\n      const m34 = -0.0012;\n      v.layer().setTransform_([cs, 0, sn, 0, 0, 1, 0, 0, -sn, 0, cs, m34, 0, 0, 0, 1]);\n    } catch (e) {}\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(0.4, () => { if (on) apply(); });\n"
+}

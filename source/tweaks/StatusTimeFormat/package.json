@@ -1,0 +1,20 @@
+{
+  "id": "com.diditweaks.statustimeformat",
+  "name": "StatusTimeFormat",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Status Bar",
+  "description": "Uses your own format for the status bar clock.",
+  "prefs": [
+    {
+      "key": "format",
+      "title": "Clock format",
+      "kind": "text",
+      "default": "HH:mm:ss"
+    },
+    {
+      "kind": "note",
+      "title": "NSDateFormatter format. HH:mm:ss adds seconds."
+    }
+  ]
+}

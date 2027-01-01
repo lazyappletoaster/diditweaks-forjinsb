@@ -1,0 +1,25 @@
+{
+  "id": "com.diditweaks.sonuslite",
+  "name": "SonusLite",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Replaces the volume HUD with a small compact pill.",
+  "prefs": [
+    {
+      "key": "showPercent",
+      "title": "Show volume percent",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "width",
+      "title": "Pill width",
+      "kind": "slider",
+      "default": 130,
+      "min": 80,
+      "max": 200,
+      "step": 10
+    }
+  ]
+}

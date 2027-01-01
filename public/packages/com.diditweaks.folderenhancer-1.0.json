@@ -1,0 +1,29 @@
+{
+ "id": "com.diditweaks.folderenhancer",
+ "name": "FolderEnhancer",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Sets your own rows and columns in folders.",
+ "section": "Home Screen",
+ "prefs": [
+  {
+   "key": "rows",
+   "title": "Folder rows",
+   "kind": "slider",
+   "default": 4,
+   "min": 3,
+   "max": 6,
+   "step": 1
+  },
+  {
+   "key": "cols",
+   "title": "Folder columns",
+   "kind": "slider",
+   "default": 4,
+   "min": 3,
+   "max": 6,
+   "step": 1
+  }
+ ],
+ "script": "let on = true;\nfunction rows() {\n  const v = Number(pref(\"rows\"));\n  return Math.max(3, Math.min(6, isFinite(v) ? v : 4));\n}\nfunction cols() {\n  const v = Number(pref(\"cols\"));\n  return Math.max(3, Math.min(6, isFinite(v) ? v : 4));\n}\nfor (const c of [\"SBFolderIconListView\", \"SBFolderView\"]) {\n  hook(c, \"iconRowsForCurrentOrientation\", (self, orig) => (on ? rows() : orig()));\n  hook(c, \"iconColumnsForCurrentOrientation\", (self, orig) => (on ? cols() : orig()));\n  hook(c, \"maxIconCount\", (self, orig) => (on ? rows() * cols() : orig()));\n}\nonSwitch(s => { on = s; });\n"
+}

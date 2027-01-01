@@ -1,0 +1,20 @@
+{
+  "id": "com.diditweaks.iconrenamer",
+  "name": "IconRenamer",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "Gives app icons your own names.",
+  "prefs": [
+    {
+      "key": "names",
+      "title": "Names (bundle.id=Name, ...)",
+      "kind": "text",
+      "default": ""
+    },
+    {
+      "kind": "note",
+      "title": "Example: com.apple.AppStore=Store, com.apple.mobilemail=Mail"
+    }
+  ]
+}

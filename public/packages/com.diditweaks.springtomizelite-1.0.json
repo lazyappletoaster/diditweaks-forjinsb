@@ -1,0 +1,53 @@
+{
+ "id": "com.diditweaks.springtomizelite",
+ "name": "SpringtomizeLite",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "A small home screen suite: hide icon labels and badges, hide the search pill, stop parallax, shrink and dim icons.",
+ "section": "Home Screen",
+ "prefs": [
+  {
+   "key": "noLabels",
+   "title": "Hide icon labels",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "noBadges",
+   "title": "Hide badges",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "hideSearchPill",
+   "title": "Hide search pill",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "noParallax",
+   "title": "Stop icon parallax",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "shrink",
+   "title": "Icon size (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 50,
+   "max": 100,
+   "step": 5
+  },
+  {
+   "key": "iconOpacity",
+   "title": "Icon opacity (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 20,
+   "max": 100,
+   "step": 5
+  }
+ ],
+ "script": "let on = true;\nfunction pct(key) {\n  const v = Number(pref(key));\n  return Math.min(100, Math.max(0, isFinite(v) ? v : 100)) / 100;\n}\nhook(\"SBIconView\", \"setIconLabelAlpha:\", (self, orig, alpha) => {\n  orig(on && pref(\"noLabels\") ? 0 : alpha);\n});\nhook(\"SBIconView\", \"setMotionEffect:\", (self, orig, effect) => {\n  if (on && pref(\"noParallax\")) return orig(null);\n  return orig(effect);\n});\nfunction apply() {\n  const shrink = on ? pct(\"shrink\") : 1;\n  const alpha = on ? pct(\"iconOpacity\") : 1;\n  for (const v of views(\"SBIconView\")) {\n    try { v.setTransform_([shrink, 0, 0, shrink, 0, 0]); } catch (e) {}\n  }\n  for (const v of views(\"SBIconImageView\")) {\n    try { v.setAlpha_(alpha); } catch (e) {}\n  }\n  for (const v of views(\"SBIconBadgeView\")) {\n    try { v.setHidden_(on && !!pref(\"noBadges\")); } catch (e) {}\n  }\n  for (const c of [\"SBSearchPillView\", \"SBSpotlightSearchPillView\", \"SBIconSearchPillView\", \"SBSearchButtonView\"]) {\n    for (const v of views(c)) {\n      try { v.setHidden_(on && !!pref(\"hideSearchPill\")); } catch (e) {}\n    }\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

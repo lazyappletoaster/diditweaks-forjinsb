@@ -1,0 +1,24 @@
+{
+ "id": "com.diditweaks.nodock",
+ "name": "NoDock",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Hides the dock on the home screen.",
+ "section": "Home Screen",
+ "prefs": [
+  {
+   "key": "opacity",
+   "title": "Dock opacity (%)",
+   "kind": "slider",
+   "default": 0,
+   "min": 0,
+   "max": 100,
+   "step": 5
+  },
+  {
+   "kind": "note",
+   "title": "0 hides the dock completely."
+  }
+ ],
+ "script": "let on = true;\nfunction alpha() {\n  if (!on) return 1;\n  const v = Number(pref(\"opacity\"));\n  return Math.min(100, Math.max(0, isFinite(v) ? v : 0)) / 100;\n}\nfunction apply() {\n  const a = alpha();\n  for (const c of [\"SBDockView\", \"SBFloatingDockView\"]) {\n    for (const v of views(c)) {\n      try {\n        v.setAlpha_(a);\n        v.setUserInteractionEnabled_(a > 0.05);\n      } catch (e) {}\n    }\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

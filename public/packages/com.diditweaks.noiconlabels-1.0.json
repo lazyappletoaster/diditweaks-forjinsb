@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.noiconlabels",
+ "name": "NoIconLabels",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Hides the names under the home screen icons.",
+ "section": "Home Screen",
+ "prefs": [],
+ "script": "const apply = () => {\n  for (const icon of views(\"SBIconView\")) {\n    try { icon.setIconLabelAlpha_(1); } catch (e) {}\n  }\n};\nhook(\"SBIconView\", \"setIconLabelAlpha:\", (self, orig, alpha) => {\n  orig(0);\n});\napply();\nonPrefs(apply);\nonSwitch(() => apply());\n"
+}

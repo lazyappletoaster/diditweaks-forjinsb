@@ -1,0 +1,16 @@
+{
+  "id": "com.diditweaks.simplepasscodebuttons",
+  "name": "SimplePasscodeButtons",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Lock Screen",
+  "description": "Hides the letters under the numbers on the passcode keypad.",
+  "prefs": [
+    {
+      "key": "hideLetters",
+      "title": "Hide letters",
+      "kind": "switch",
+      "default": true
+    }
+  ]
+}

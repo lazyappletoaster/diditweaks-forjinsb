@@ -1,0 +1,25 @@
+{
+  "id": "com.diditweaks.sleekcode",
+  "name": "SleekCode",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Lock Screen",
+  "description": "Clears the passcode background and blur.",
+  "prefs": [
+    {
+      "key": "clearBackground",
+      "title": "Clear background",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "backgroundOpacity",
+      "title": "Background opacity (%)",
+      "kind": "slider",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

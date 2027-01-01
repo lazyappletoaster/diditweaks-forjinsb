@@ -1,0 +1,28 @@
+{
+  "id": "com.diditweaks.boxy",
+  "name": "Boxy",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "Changes the space between home screen icons.",
+  "prefs": [
+    {
+      "key": "spacing",
+      "title": "Horizontal spacing (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 50,
+      "max": 150,
+      "step": 5
+    },
+    {
+      "key": "vspacing",
+      "title": "Vertical spacing (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 50,
+      "max": 150,
+      "step": 5
+    }
+  ]
+}

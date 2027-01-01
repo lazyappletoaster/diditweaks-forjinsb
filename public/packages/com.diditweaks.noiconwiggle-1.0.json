@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.noiconwiggle",
+ "name": "NoIconWiggle",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Stops the icon edit (jiggle) mode.",
+ "section": "Home Screen",
+ "prefs": [],
+ "script": "let on = true;\nhook(\"SBIconView\", \"setEditing:animated:\", (self, orig, editing, animated) => {\n  orig(on ? 0 : editing, animated);\n});\nhook(\"SBIconView\", \"handleLongPress:\", (self, orig, gesture) => {\n  if (on) return;\n  return orig(gesture);\n});\nhook(\"SBIconView\", \"_handleLongPress:\", (self, orig, gesture) => {\n  if (on) return;\n  return orig(gesture);\n});\nonSwitch(s => { on = s; });\n"
+}

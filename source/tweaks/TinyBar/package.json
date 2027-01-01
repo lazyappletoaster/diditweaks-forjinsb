@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.tinybar",
+  "name": "TinyBar",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "System",
+  "description": "Makes notification banners smaller.",
+  "prefs": [
+    {
+      "key": "scale",
+      "title": "Banner size (%)",
+      "kind": "slider",
+      "default": 85,
+      "min": 50,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

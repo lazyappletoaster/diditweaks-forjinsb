@@ -1,0 +1,22 @@
+{
+  "id": "com.diditweaks.nolockcamera",
+  "name": "NoLockCamera",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Lock Screen",
+  "description": "Hides the camera and flashlight buttons on the lock screen.",
+  "prefs": [
+    {
+      "key": "hideCamera",
+      "title": "Hide camera",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "hideFlashlight",
+      "title": "Hide flashlight",
+      "kind": "switch",
+      "default": true
+    }
+  ]
+}

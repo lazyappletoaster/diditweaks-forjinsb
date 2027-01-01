@@ -1,0 +1,31 @@
+{
+  "id": "com.diditweaks.chargingbolt",
+  "name": "ChargingBolt",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Shows a pulsing bolt in the status bar while the device charges.",
+  "prefs": [
+    {
+      "key": "symbol",
+      "title": "Bolt symbol",
+      "kind": "text",
+      "default": "⚡"
+    },
+    {
+      "key": "pulse",
+      "title": "Pulse the bolt",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "size",
+      "title": "Symbol size",
+      "kind": "slider",
+      "default": 12,
+      "min": 8,
+      "max": 20,
+      "step": 1
+    }
+  ]
+}

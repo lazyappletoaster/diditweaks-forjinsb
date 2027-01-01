@@ -1,0 +1,8 @@
+{
+  "id": "com.diditweaks.hidelockdate",
+  "name": "HideLockDate",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Lock Screen",
+  "description": "Hides the date on the lock screen."
+}

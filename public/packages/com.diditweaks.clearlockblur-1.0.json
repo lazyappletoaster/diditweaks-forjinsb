@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.clearlockblur",
+ "name": "ClearLockBlur",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Removes or fades the blur behind the lock screen.",
+ "section": "Lock Screen",
+ "prefs": [
+  {
+   "key": "opacity",
+   "title": "Blur opacity (%)",
+   "kind": "slider",
+   "default": 0,
+   "min": 0,
+   "max": 100,
+   "step": 5
+  }
+ ],
+ "script": "let on = true;\nfunction alpha() {\n  if (!on) return 1;\n  const v = Number(pref(\"opacity\"));\n  return Math.max(0, Math.min(100, isFinite(v) ? v : 0)) / 100;\n}\nfunction apply() {\n  const a = alpha();\n  for (const c of [\"SBLockScreenBackdropView\", \"SBLockScreenBlurView\", \"SBLockScreenWallpaperBlurView\", \"SBWallpaperEffectView\", \"_UIBackdropView\"]) {\n    for (const v of views(c)) {\n      try { v.setAlpha_(a); } catch (e) {}\n    }\n  }\n  for (const root of views(\"SBLockScreenView\")) {\n    for (const sub of root.subviews()) {\n      const n = String(sub.class());\n      if ((n.indexOf(\"Backdrop\") >= 0 || n.indexOf(\"Blur\") >= 0) && n.indexOf(\"EffectView\") < 0) {\n        try { sub.setAlpha_(a); } catch (e) {}\n      }\n    }\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

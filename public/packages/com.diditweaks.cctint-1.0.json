@@ -1,0 +1,26 @@
+{
+ "id": "com.diditweaks.cctint",
+ "name": "CCTint",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Tints the Control Center controls with a color you pick.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "color",
+   "title": "Control Center color",
+   "kind": "choice",
+   "default": "Blue",
+   "options": [
+    "Blue",
+    "Purple",
+    "Green",
+    "Pink",
+    "Orange",
+    "White",
+    "Cyan"
+   ]
+  }
+ ],
+ "script": "let on = true;\nconst colors = {\n  Blue: [0.2, 0.55, 1], Purple: [0.65, 0.4, 1], Green: [0.2, 0.85, 0.4],\n  Pink: [1, 0.35, 0.65], Orange: [1, 0.6, 0.15], White: [1, 1, 1], Cyan: [0.25, 0.85, 0.95],\n};\nfunction color() {\n  const c = colors[pref(\"color\")] || colors.Blue;\n  return cls(\"UIColor\").colorWithRed_green_blue_alpha_(c[0], c[1], c[2], 1);\n}\nfunction tintTree(view, c, depth) {\n  if (depth > 3) return;\n  for (const sub of view.subviews()) {\n    try { sub.setTintColor_(c); } catch (e) {}\n    tintTree(sub, c, depth + 1);\n  }\n}\nfunction apply() {\n  const c = on ? color() : null;\n  for (const name of [\"CCUIControlCenterContainerView\", \"CCUIControlCenterView\", \"CCUIModuleCollectionView\"]) {\n    for (const root of views(name)) {\n      try { root.setTintColor_(c); } catch (e) {}\n      tintTree(root, c, 0);\n    }\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

@@ -1,0 +1,35 @@
+{
+ "id": "com.diditweaks.colorfolders",
+ "name": "ColorFolders",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Tints folder backgrounds with a color you pick.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "color",
+   "title": "Folder color",
+   "kind": "choice",
+   "default": "Purple",
+   "options": [
+    "Blue",
+    "Purple",
+    "Green",
+    "Pink",
+    "Orange",
+    "Cyan",
+    "White"
+   ]
+  },
+  {
+   "key": "opacity",
+   "title": "Color opacity (%)",
+   "kind": "slider",
+   "default": 40,
+   "min": 10,
+   "max": 100,
+   "step": 5
+  }
+ ],
+ "script": "let on = true;\nconst TAG = 3432408;\nconst colors = {\n  Blue: [0.2, 0.55, 1], Purple: [0.65, 0.4, 1], Green: [0.2, 0.85, 0.4],\n  Pink: [1, 0.35, 0.65], Orange: [1, 0.6, 0.15], Cyan: [0.25, 0.85, 0.95], White: [1, 1, 1],\n};\nfunction color() {\n  const c = colors[pref(\"color\")] || colors.Purple;\n  const v = Number(pref(\"opacity\"));\n  const a = Math.max(0.1, Math.min(1, isFinite(v) ? v / 100 : 0.4));\n  return cls(\"UIColor\").colorWithRed_green_blue_alpha_(c[0], c[1], c[2], a);\n}\nfunction removeFrom(name) {\n  for (const v of views(name)) {\n    try {\n      const o = v.viewWithTag_(TAG);\n      if (o) o.removeFromSuperview();\n    } catch (e) {}\n  }\n}\nfunction apply() {\n  if (!on) {\n    removeFrom(\"SBFolderBackgroundView\");\n    removeFrom(\"SBFolderView\");\n    return;\n  }\n  let folders = views(\"SBFolderBackgroundView\");\n  if (folders.length) removeFrom(\"SBFolderView\");\n  else { folders = views(\"SBFolderView\"); removeFrom(\"SBFolderBackgroundView\"); }\n  for (const folder of folders) {\n    try {\n      let o = folder.viewWithTag_(TAG);\n      if (!o) {\n        o = cls(\"UIView\").alloc().init();\n        o.setTag_(TAG);\n        o.setUserInteractionEnabled_(false);\n        o.setAutoresizingMask_(18);\n        try { o.layer().setCornerRadius_(30); } catch (e) {}\n        folder.insertSubview_atIndex_(o, 0);\n      }\n      const b = folder.bounds();\n      o.setFrame_([0, 0, b[2], b[3]]);\n      o.setBackgroundColor_(color());\n    } catch (e) {}\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

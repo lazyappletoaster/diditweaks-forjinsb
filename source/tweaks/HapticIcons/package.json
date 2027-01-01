@@ -1,0 +1,23 @@
+{
+  "id": "com.diditweaks.hapticionics",
+  "name": "HapticIcons",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Gives a small haptic tap when you press an app icon.",
+  "prefs": [
+    {
+      "key": "style",
+      "title": "Haptic style",
+      "kind": "choice",
+      "default": "Medium",
+      "options": [
+        "Light",
+        "Medium",
+        "Heavy",
+        "Soft",
+        "Rigid"
+      ]
+    }
+  ]
+}

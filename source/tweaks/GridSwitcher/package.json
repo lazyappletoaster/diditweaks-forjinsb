@@ -1,0 +1,32 @@
+{
+  "id": "com.diditweaks.gridswitcher",
+  "name": "GridSwitcher",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "App Switcher",
+  "description": "Shows app switcher cards in a grid.",
+  "prefs": [
+    {
+      "key": "columns",
+      "title": "Columns",
+      "kind": "slider",
+      "default": 2,
+      "min": 2,
+      "max": 4,
+      "step": 1
+    },
+    {
+      "key": "scale",
+      "title": "Card size (%)",
+      "kind": "slider",
+      "default": 45,
+      "min": 25,
+      "max": 80,
+      "step": 5
+    },
+    {
+      "kind": "note",
+      "title": "Changes the app card positions in the app switcher."
+    }
+  ]
+}

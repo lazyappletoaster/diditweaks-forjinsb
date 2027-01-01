@@ -1,0 +1,22 @@
+{
+  "id": "com.diditweaks.batteryemoji",
+  "name": "BatteryEmoji",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Shows a face for your battery level in the status bar.",
+  "prefs": [
+    {
+      "key": "showPercent",
+      "title": "Show percent",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "hideBatteryIcon",
+      "title": "Hide the battery icon",
+      "kind": "switch",
+      "default": true
+    }
+  ]
+}

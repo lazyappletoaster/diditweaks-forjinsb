@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.clearswitcherbackground",
+  "name": "ClearSwitcherBackground",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "App Switcher",
+  "description": "Removes or fades the background behind the app switcher.",
+  "prefs": [
+    {
+      "key": "opacity",
+      "title": "Background opacity (%)",
+      "kind": "slider",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.hidesearchpill",
+ "name": "HideSearchPill",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Hides the search pill at the bottom of the home screen.",
+ "section": "Home Screen",
+ "prefs": [],
+ "script": "let on = true;\nconst classes = [\"SBSearchPillView\", \"SBSpotlightSearchPillView\", \"SBIconSearchPillView\", \"SBSearchButtonView\"];\nfunction apply() {\n  for (const c of classes) {\n    for (const v of views(c)) {\n      try { v.setHidden_(on); } catch (e) {}\n    }\n  }\n}\napply();\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

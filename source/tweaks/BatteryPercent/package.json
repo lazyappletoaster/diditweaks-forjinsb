@@ -1,0 +1,22 @@
+{
+  "id": "com.diditweaks.batterypercent",
+  "name": "BatteryPercent",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Status Bar",
+  "description": "Shows the battery percentage in the status bar.",
+  "prefs": [
+    {
+      "key": "percentSign",
+      "title": "Show the % sign",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "showCharging",
+      "title": "Show a charging symbol",
+      "kind": "switch",
+      "default": true
+    }
+  ]
+}

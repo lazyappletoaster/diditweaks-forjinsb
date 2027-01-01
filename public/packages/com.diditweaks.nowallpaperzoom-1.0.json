@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.nowallpaperzoom",
+ "name": "NoWallpaperZoom",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Stops the wallpaper zoom and parallax when apps open.",
+ "section": "System",
+ "prefs": [],
+ "script": "let on = true;\nconst methods = [\n  [\"SBWallpaperController\", \"setZoomFactor:\"],\n  [\"SBWallpaperController\", \"_setZoomFactor:\"],\n  [\"SBWallpaperViewController\", \"setZoomFactor:\"],\n  [\"SBWallpaperEffectView\", \"setZoomFactor:\"],\n  [\"SBWallpaperController\", \"setParallaxFactor:\"],\n  [\"SBWallpaperController\", \"_setParallaxFactor:\"],\n  [\"SBHomeScreenViewController\", \"setWallpaperScale:\"],\n  [\"SBIconController\", \"setWallpaperScale:\"],\n];\nfor (const [c, s] of methods) {\n  hook(c, s, (self, orig, value) => orig(on ? 0 : value));\n}\nonSwitch(s => { on = s; });\n"
+}

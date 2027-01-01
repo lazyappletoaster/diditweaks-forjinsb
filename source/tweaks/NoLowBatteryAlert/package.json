@@ -1,0 +1,16 @@
+{
+  "id": "com.diditweaks.nolowbatteryalert",
+  "name": "NoLowBatteryAlert",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "System",
+  "description": "Turns off low battery alerts.",
+  "prefs": [
+    {
+      "key": "suppressLowPower",
+      "title": "Suppress low battery alerts",
+      "kind": "switch",
+      "default": true
+    }
+  ]
+}

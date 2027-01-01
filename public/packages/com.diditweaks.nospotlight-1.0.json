@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.nospotlight",
+ "name": "NoSpotlight",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Turns off Spotlight on the home screen.",
+ "section": "Home Screen",
+ "prefs": [],
+ "script": "let on = true;\nconst turns = [];\nfor (const [c, s] of [\n  [\"SBIconController\", \"isSpotlightVisible\"],\n  [\"SBIconController\", \"_isSpotlightVisible\"],\n  [\"SBIconController\", \"spotlightIsVisible\"],\n  [\"SBSpotlightController\", \"isSpotlightVisible\"],\n  [\"SBSpotlightController\", \"isActive\"],\n]) {\n  try { turns.push(always(c, s, 0)); } catch (e) {}\n}\nfunction apply() {\n  for (const c of [\"SBSpotlightViewController\", \"SBSpotlightTransientViewController\", \"SBSpotlightView\"]) {\n    for (const v of views(c)) {\n      try { v.setHidden_(on); } catch (e) {}\n    }\n  }\n}\nfunction turnsTo(state) {\n  for (const turn of turns) {\n    try { turn(state); } catch (e) {}\n  }\n}\napply();\nonSwitch(s => { on = s; turnsTo(s); apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

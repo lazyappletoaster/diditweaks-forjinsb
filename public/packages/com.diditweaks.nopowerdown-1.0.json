@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.nopowerdown",
+ "name": "NoPowerDown",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Hides the slide to power off control on the lock screen.",
+ "section": "System",
+ "prefs": [],
+ "script": "let on = true;\nconst classes = [\"SBLockScreenPowerDownView\", \"SBUIPowerDownView\", \"SBLockScreenSlideUpToPowerOffView\", \"SBPowerDownView\"];\nfunction apply() {\n  for (const c of classes) {\n    for (const v of views(c)) {\n      try { v.setHidden_(on); } catch (e) {}\n    }\n  }\n  for (const lock of views(\"SBLockScreenView\")) {\n    for (const sub of lock.subviews()) {\n      if (/PowerDown/i.test(String(sub.class()))) {\n        try { sub.setHidden_(on); } catch (e) {}\n      }\n    }\n  }\n}\napply();\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

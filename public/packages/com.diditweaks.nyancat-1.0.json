@@ -1,0 +1,40 @@
+{
+ "id": "com.diditweaks.nyancat",
+ "name": "NyanCat",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Moves a small Nyan Cat (or your own text) across the top of the screen.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "text",
+   "title": "Text",
+   "kind": "text",
+   "default": "🐱🌈"
+  },
+  {
+   "key": "speed",
+   "title": "Speed (points per second)",
+   "kind": "slider",
+   "default": 60,
+   "min": 20,
+   "max": 200,
+   "step": 10
+  },
+  {
+   "key": "area",
+   "title": "Where",
+   "kind": "choice",
+   "default": "Status Bar",
+   "options": [
+    "Status Bar",
+    "Home Screen"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "Put your own emoji or text here."
+  }
+ ],
+ "script": "let on = true;\nlet label = null;\nlet x = -100;\nlet last = 0;\nlet lastText = \"\";\nconst TAG = 3432405;\nfunction root() {\n  if (pref(\"area\") !== \"Home Screen\") {\n    const bars = views(\"UIStatusBar\");\n    if (bars.length) return bars[0];\n  }\n  let best = null, area = 0;\n  for (const w of views(\"UIWindow\")) {\n    try {\n      if (w.isHidden()) continue;\n      const b = w.bounds();\n      const a = b[2] * b[3];\n      if (a > area) { area = a; best = w; }\n    } catch (e) {}\n  }\n  return best;\n}\nfunction remove() {\n  if (label) {\n    try { label.removeFromSuperview(); } catch (e) {}\n    label = null;\n  }\n}\nfunction tick() {\n  if (!on) return;\n  const host = root();\n  if (!host) return;\n  let b;\n  try { b = host.bounds(); } catch (e) { return; }\n  const width = Math.max(1, b[2]);\n  if (!label) {\n    try {\n      label = cls(\"UILabel\").alloc().init();\n      label.setTag_(TAG);\n      label.setBackgroundColor_(cls(\"UIColor\").clearColor());\n      label.setUserInteractionEnabled_(false);\n      label.setFont_(cls(\"UIFont\").boldSystemFontOfSize_(15));\n      label.setTextAlignment_(1);\n      host.addSubview_(label);\n      x = -100;\n      last = Date.now();\n    } catch (e) { label = null; return; }\n  }\n  const text = String(pref(\"text\") || \"🐱🌈\");\n  if (text !== lastText) {\n    try { label.setText_(text); } catch (e) {}\n    lastText = text;\n  }\n  let color = cls(\"UIColor\").whiteColor();\n  try { color = cls(\"UIColor\").colorWithRed_green_blue_alpha_(1, 1, 1, 0.95); } catch (e) {}\n  try { label.setTextColor_(color); } catch (e) {}\n  const now = Date.now();\n  const dt = last ? Math.min(0.2, (now - last) / 1000) : 0;\n  last = now;\n  const v = Number(pref(\"speed\"));\n  const speed = Math.max(20, Math.min(200, isFinite(v) ? v : 60));\n  x += speed * dt;\n  if (x > width + 20) x = -110;\n  try { label.setFrame_([x, 2, 100, 20]); } catch (e) {}\n}\nfunction refresh() {\n  if (!on) remove();\n}\nonPrefs(refresh);\nonSwitch(s => { on = s; if (!s) remove(); });\nevery(0.05, tick);\n"
+}

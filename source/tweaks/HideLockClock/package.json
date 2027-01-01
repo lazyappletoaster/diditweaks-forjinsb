@@ -1,0 +1,8 @@
+{
+  "id": "com.diditweaks.hidelockclock",
+  "name": "HideLockClock",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Lock Screen",
+  "description": "Hides the clock on the lock screen."
+}

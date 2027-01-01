@@ -1,0 +1,24 @@
+{
+ "id": "com.diditweaks.hapticionics",
+ "name": "HapticIcons",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Gives a small haptic tap when you press an app icon.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "style",
+   "title": "Haptic style",
+   "kind": "choice",
+   "default": "Medium",
+   "options": [
+    "Light",
+    "Medium",
+    "Heavy",
+    "Soft",
+    "Rigid"
+   ]
+  }
+ ],
+ "script": "let on = true;\nconst styles = { Light: 0, Medium: 1, Heavy: 2, Soft: 3, Rigid: 4 };\nconst cache = {};\nfunction fire() {\n  try {\n    let style = styles[pref(\"style\")];\n    if (style === undefined) style = 1;\n    let gen = cache[style];\n    if (!gen) {\n      gen = cls(\"UIImpactFeedbackGenerator\").alloc().initWithStyle_(style);\n      cache[style] = gen;\n    }\n    gen.prepare();\n    gen.impactOccurred();\n  } catch (e) {}\n}\nhook(\"SBIconView\", \"setHighlighted:\", (self, orig, highlighted) => {\n  orig(highlighted);\n  if (on && highlighted) fire();\n});\nonSwitch(s => { on = s; });\n"
+}

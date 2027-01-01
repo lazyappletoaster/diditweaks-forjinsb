@@ -1,0 +1,23 @@
+{
+ "id": "com.diditweaks.nolockcamera",
+ "name": "NoLockCamera",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Hides the camera and flashlight buttons on the lock screen.",
+ "section": "Lock Screen",
+ "prefs": [
+  {
+   "key": "hideCamera",
+   "title": "Hide camera",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "hideFlashlight",
+   "title": "Hide flashlight",
+   "kind": "switch",
+   "default": true
+  }
+ ],
+ "script": "let on = true;\nconst cameraClasses = [\"SBLockScreenCameraButton\", \"SBUILockScreenCameraButton\", \"SBLockScreenCameraView\", \"SBLockScreenCameraGrabberView\", \"SBLockScreenCameraControllerView\"];\nconst flashlightClasses = [\"SBLockScreenFlashlightButton\", \"SBUILockScreenFlashlightButton\", \"SBLockScreenFlashlightView\", \"SBLockScreenActionButton\"];\nfunction hideIn(root, depth) {\n  if (depth > 3) return;\n  for (const sub of root.subviews()) {\n    const n = String(sub.class());\n    if (/Camera/i.test(n) && pref(\"hideCamera\")) {\n      try { sub.setHidden_(on); } catch (e) {}\n      continue;\n    }\n    if (/Flashlight|Torch/i.test(n) && pref(\"hideFlashlight\")) {\n      try { sub.setHidden_(on); } catch (e) {}\n      continue;\n    }\n    hideIn(sub, depth + 1);\n  }\n}\nfunction apply() {\n  for (const c of cameraClasses) {\n    for (const v of views(c)) {\n      try { v.setHidden_(on && !!pref(\"hideCamera\")); } catch (e) {}\n    }\n  }\n  for (const c of flashlightClasses) {\n    for (const v of views(c)) {\n      try { v.setHidden_(on && !!pref(\"hideFlashlight\")); } catch (e) {}\n    }\n  }\n  for (const root of views(\"SBLockScreenView\")) {\n    hideIn(root, 0);\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

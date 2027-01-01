@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.colorbadges",
+  "name": "ColorBadges",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "Colors notification badges with a color that matches the app.",
+  "prefs": [
+    {
+      "key": "opacity",
+      "title": "Badge color opacity (%)",
+      "kind": "slider",
+      "default": 95,
+      "min": 50,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

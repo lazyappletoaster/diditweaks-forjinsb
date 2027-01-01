@@ -1,0 +1,23 @@
+{
+ "id": "com.diditweaks.batterypercent",
+ "name": "BatteryPercent",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Shows the battery percentage in the status bar.",
+ "section": "Status Bar",
+ "prefs": [
+  {
+   "key": "percentSign",
+   "title": "Show the % sign",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "showCharging",
+   "title": "Show a charging symbol",
+   "kind": "switch",
+   "default": true
+  }
+ ],
+ "script": "let on = true;\nconst TAG = 3432401;\nfunction device() {\n  try { return cls(\"UIDevice\").currentDevice(); } catch (e) { return null; }\n}\nfunction level() {\n  const d = device();\n  if (!d) return -1;\n  try {\n    d.setBatteryMonitoringEnabled_(true);\n    const v = Number(d.batteryLevel());\n    return v >= 0 && v <= 1 ? Math.round(v * 100) : -1;\n  } catch (e) { return -1; }\n}\nfunction charging() {\n  const d = device();\n  if (!d) return false;\n  try { return Number(d.batteryState()) === 2; } catch (e) { return false; }\n}\nfunction apply() {\n  const bars = views(\"UIStatusBar\");\n  if (!bars.length) return;\n  const pct = level();\n  if (pct < 0) return;\n  let text = String(pct) + (pref(\"percentSign\") === false ? \"\" : \"%\");\n  if (charging() && pref(\"showCharging\")) text += \"⚡\";\n  for (const bar of bars) {\n    let label = null;\n    try { label = bar.viewWithTag_(TAG); } catch (e) {}\n    if (!label) {\n      try {\n        label = cls(\"UILabel\").alloc().init();\n        label.setTag_(TAG);\n        const font = cls(\"UIFont\").monospacedDigitSystemFontOfSize_weight_(12, 0.4);\n        if (font) label.setFont_(font);\n        label.setTextColor_(cls(\"UIColor\").whiteColor());\n        label.setBackgroundColor_(cls(\"UIColor\").clearColor());\n        label.setTextAlignment_(2);\n        const f = bar.bounds();\n        const w = 64;\n        label.setFrame_([f[2] - w - 58, (f[3] - 18) / 2, w, 18]);\n        bar.addSubview_(label);\n      } catch (e) { label = null; }\n    }\n    if (label) {\n      try {\n        label.setText_(text);\n        label.setHidden_(!on);\n        label.setAlpha_(on ? 1 : 0);\n      } catch (e) {}\n    }\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(5, () => { if (on) apply(); });\n"
+}

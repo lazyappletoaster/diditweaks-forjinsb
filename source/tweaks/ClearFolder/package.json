@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.clearfolder",
+  "name": "ClearFolder",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "Removes the folder background and blur.",
+  "prefs": [
+    {
+      "key": "opacity",
+      "title": "Folder background opacity (%)",
+      "kind": "slider",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

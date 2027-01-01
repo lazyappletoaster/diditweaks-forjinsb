@@ -1,0 +1,35 @@
+{
+  "id": "com.diditweaks.colordock",
+  "name": "ColorDock",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Tints the dock glass with a color you pick.",
+  "prefs": [
+    {
+      "key": "color",
+      "title": "Dock color",
+      "kind": "choice",
+      "default": "Blue",
+      "options": [
+        "Blue",
+        "Green",
+        "Pink",
+        "Purple",
+        "Orange",
+        "Cyan",
+        "Red",
+        "White"
+      ]
+    },
+    {
+      "key": "opacity",
+      "title": "Color opacity (%)",
+      "kind": "slider",
+      "default": 45,
+      "min": 10,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

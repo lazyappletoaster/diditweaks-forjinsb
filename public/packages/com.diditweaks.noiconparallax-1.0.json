@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.noiconparallax",
+ "name": "NoIconParallax",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Stops the parallax motion effect on home screen icons.",
+ "section": "Home Screen",
+ "prefs": [],
+ "script": "let on = true;\nhook(\"SBIconView\", \"setMotionEffect:\", (self, orig, effect) => {\n  if (on) return orig(null);\n  return orig(effect);\n});\nhook(\"SBIconView\", \"addMotionEffect:\", (self, orig, effect) => {\n  if (on) return;\n  return orig(effect);\n});\nfunction apply() {\n  for (const v of views(\"SBIconView\")) {\n    try { v.setMotionEffect_(null); } catch (e) {}\n  }\n}\napply();\nonSwitch(s => { on = s; if (s) apply(); });\nevery(3, () => { if (on) apply(); });\n"
+}

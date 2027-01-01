@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.badgeomizer",
+  "name": "Badgeomizer",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "Changes the size of notification badges.",
+  "prefs": [
+    {
+      "key": "scale",
+      "title": "Badge size (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 50,
+      "max": 150,
+      "step": 5
+    }
+  ]
+}

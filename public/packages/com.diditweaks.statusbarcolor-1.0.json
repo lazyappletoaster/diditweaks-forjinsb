@@ -1,0 +1,29 @@
+{
+ "id": "com.diditweaks.statusbarcolor",
+ "name": "StatusBarColor",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Tints the status bar text and icons with one color.",
+ "section": "Status Bar",
+ "prefs": [
+  {
+   "key": "color",
+   "title": "Color",
+   "kind": "choice",
+   "default": "White",
+   "options": [
+    "White",
+    "Black",
+    "Red",
+    "Blue",
+    "Green",
+    "Yellow",
+    "Pink",
+    "Cyan",
+    "Orange",
+    "Purple"
+   ]
+  }
+ ],
+ "script": "let on = true;\nconst colors = {\n  White: [1, 1, 1], Black: [0, 0, 0], Red: [1, 0.23, 0.19],\n  Blue: [0, 0.48, 1], Green: [0.2, 0.78, 0.35], Yellow: [1, 0.8, 0],\n  Pink: [1, 0.18, 0.33], Cyan: [0.2, 0.8, 1], Orange: [1, 0.58, 0], Purple: [0.69, 0.32, 0.87],\n};\nfunction color() {\n  const c = colors[pref(\"color\")] || colors.White;\n  return cls(\"UIColor\").colorWithRed_green_blue_alpha_(c[0], c[1], c[2], 1);\n}\nfunction tintTree(view, c, depth) {\n  if (depth > 2) return;\n  for (const sub of view.subviews()) {\n    try {\n      const n = String(sub.class());\n      if (n.indexOf(\"Label\") >= 0) sub.setTextColor_(c);\n      sub.setTintColor_(c);\n    } catch (e) {}\n    tintTree(sub, c, depth + 1);\n  }\n}\nfunction apply() {\n  const c = on ? color() : null;\n  for (const bar of views(\"UIStatusBar\")) {\n    try { bar.setTintColor_(c); } catch (e) {}\n    if (c) {\n      try { if (bar.respondsToSelector_(\"_setForegroundColor:\")) bar.call(\"_setForegroundColor:\", c); } catch (e) {}\n      tintTree(bar, c, 0);\n    }\n  }\n  if (!c) return;\n  for (const cn of [\"UIStatusBarItemView\", \"UIStatusBarTimeItemView\", \"UIStatusBarBatteryView\", \"UIStatusBarSignalStrengthItemView\", \"UIStatusBarCarrierView\"]) {\n    for (const v of views(cn)) {\n      try { v.setTintColor_(c); } catch (e) {}\n    }\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(3, () => { if (on) apply(); });\n"
+}

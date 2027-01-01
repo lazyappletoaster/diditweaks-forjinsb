@@ -1,0 +1,24 @@
+{
+ "id": "com.diditweaks.fastanimations",
+ "name": "FastAnimations",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Speeds up SpringBoard animations.",
+ "section": "System",
+ "prefs": [
+  {
+   "key": "speed",
+   "title": "Animation speed (x)",
+   "kind": "slider",
+   "default": 2,
+   "min": 1,
+   "max": 5,
+   "step": 0.5
+  },
+  {
+   "kind": "note",
+   "title": "Higher is faster. 1 leaves animations alone."
+  }
+ ],
+ "script": "let on = true;\nfunction speed() {\n  if (!on) return 1;\n  const v = Number(pref(\"speed\"));\n  return Math.max(1, Math.min(5, isFinite(v) ? v : 2));\n}\nconst methods = [\n  [\"SBIconAnimationAnimator\", \"duration\"],\n  [\"SBIconZoomAnimator\", \"duration\"],\n  [\"SBIconFadeAnimator\", \"duration\"],\n  [\"SBIconCrossfadeAnimator\", \"duration\"],\n  [\"SBAppSwitcherViewController\", \"animationDuration\"],\n  [\"SBHomeScreenViewController\", \"animationDuration\"],\n  [\"SBIconController\", \"defaultAnimationDuration\"],\n  [\"SBUIController\", \"defaultAnimationDuration\"],\n  [\"SBLockScreenViewController\", \"animationDuration\"],\n];\nfor (const [c, s] of methods) {\n  hook(c, s, (self, orig) => {\n    const d = Number(orig());\n    return isFinite(d) ? d / speed() : d;\n  });\n}\nfunction apply() {\n  const s = speed();\n  for (const w of views(\"UIWindow\")) {\n    try { w.layer().setSpeed_(s); } catch (e) {}\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(3, () => { if (on) apply(); });\n"
+}

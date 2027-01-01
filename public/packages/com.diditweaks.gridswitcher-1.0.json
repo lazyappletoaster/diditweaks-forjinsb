@@ -1,0 +1,33 @@
+{
+ "id": "com.diditweaks.gridswitcher",
+ "name": "GridSwitcher",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Shows app switcher cards in a grid.",
+ "section": "App Switcher",
+ "prefs": [
+  {
+   "key": "columns",
+   "title": "Columns",
+   "kind": "slider",
+   "default": 2,
+   "min": 2,
+   "max": 4,
+   "step": 1
+  },
+  {
+   "key": "scale",
+   "title": "Card size (%)",
+   "kind": "slider",
+   "default": 45,
+   "min": 25,
+   "max": 80,
+   "step": 5
+  },
+  {
+   "kind": "note",
+   "title": "Changes the app card positions in the app switcher."
+  }
+ ],
+ "script": "let on = true;\nconst TAG = 3432403;\nconst original = new WeakMap();\nfunction clamp(v, mn, mx, def) {\n  const n = Number(v);\n  return Math.max(mn, Math.min(mx, isFinite(n) ? n : def));\n}\nfunction apply() {\n  const pages = views(\"SBAppSwitcherPageView\");\n  if (!on) {\n    for (const v of pages) {\n      if (!original.has(v)) continue;\n      try {\n        const o = original.get(v);\n        v.setTransform_([1, 0, 0, 1, 0, 0]);\n        v.setCenter_([o[0], o[1]]);\n      } catch (e) {}\n    }\n    return;\n  }\n  if (!pages.length) return;\n  const cols = Math.round(clamp(pref(\"columns\"), 2, 4, 2));\n  const scale = clamp(pref(\"scale\"), 25, 80, 45) / 100;\n  const screen = cls(\"UIScreen\").mainScreen().bounds();\n  pages.forEach((v, i) => {\n    try {\n      let parent = v.superview();\n      let b = parent ? parent.bounds() : screen;\n      const cur = v.center();\n      if (!original.has(v)) original.set(v, [cur[0], cur[1]]);\n      if (v.tag() !== TAG) v.setTag_(TAG);\n      v.setTransform_([scale, 0, 0, scale, 0, 0]);\n      const col = i % cols;\n      const row = Math.floor(i / cols);\n      const cellW = b[2] / cols;\n      const cellH = Math.min(b[3] * 0.42, 260);\n      const x = b[0] + (col + 0.5) * cellW;\n      const y = b[1] + cellH * (row + 0.5) + 40;\n      v.setCenter_([x, y]);\n    } catch (e) {}\n  });\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(1, () => { if (on) apply(); });\n"
+}

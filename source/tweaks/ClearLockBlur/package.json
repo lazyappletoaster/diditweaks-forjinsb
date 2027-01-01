@@ -1,0 +1,19 @@
+{
+  "id": "com.diditweaks.clearlockblur",
+  "name": "ClearLockBlur",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Lock Screen",
+  "description": "Removes or fades the blur behind the lock screen.",
+  "prefs": [
+    {
+      "key": "opacity",
+      "title": "Blur opacity (%)",
+      "kind": "slider",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

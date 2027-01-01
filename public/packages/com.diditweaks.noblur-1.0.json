@@ -1,0 +1,27 @@
+{
+ "id": "com.diditweaks.noblur",
+ "name": "NoBlur",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Removes blur effects from SpringBoard views.",
+ "section": "System",
+ "prefs": [
+  {
+   "key": "removeEffectViews",
+   "title": "Remove visual effect views",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "removeLegacyBackdrops",
+   "title": "Remove legacy backdrops",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "kind": "note",
+   "title": "Legacy backdrops are for older views. Turn it on if blur remains."
+  }
+ ],
+ "script": "let on = true;\nconst saved = new WeakMap();\nhook(\"UIVisualEffectView\", \"setEffect:\", (self, orig, effect) => {\n  if (on && pref(\"removeEffectViews\")) {\n    try { if (!saved.has(self)) saved.set(self, effect); } catch (e) {}\n    return orig(null);\n  }\n  return orig(effect);\n});\nfunction removeEffect(v) {\n  if (!saved.has(v)) {\n    try { saved.set(v, v.effect()); } catch (e) {}\n  }\n  try { v.setEffect_(null); } catch (e) {}\n}\nfunction restoreEffect(v) {\n  if (saved.has(v)) {\n    try { v.setEffect_(saved.get(v)); } catch (e) {}\n  }\n}\nfunction apply() {\n  if (on && pref(\"removeEffectViews\")) {\n    for (const v of views(\"UIVisualEffectView\")) removeEffect(v);\n  } else {\n    for (const v of views(\"UIVisualEffectView\")) restoreEffect(v);\n  }\n  for (const v of views(\"_UIBackdropView\")) {\n    try { v.setAlpha_(on && pref(\"removeLegacyBackdrops\") ? 0 : 1); } catch (e) {}\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

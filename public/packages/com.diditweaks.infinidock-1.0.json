@@ -1,0 +1,30 @@
+{
+ "id": "com.diditweaks.infinidock",
+ "name": "Infinidock",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Puts more icons in the dock and pages the dock when it is full.",
+ "section": "Home Screen",
+ "prefs": [
+  {
+   "key": "count",
+   "title": "Icons in the dock",
+   "kind": "slider",
+   "default": 8,
+   "min": 5,
+   "max": 12,
+   "step": 1
+  },
+  {
+   "key": "paging",
+   "title": "Page the dock",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "kind": "note",
+   "title": "Dock5 in jinsb is for the iPhone Duo only; this tweak is for every device."
+  }
+ ],
+ "script": "let on = true;\nfunction count() {\n  const v = Number(pref(\"count\"));\n  return Math.max(5, Math.min(12, isFinite(v) ? v : 8));\n}\nfor (const c of [\"SBDockIconListView\", \"SBFloatingDockView\", \"SBDockView\"]) {\n  for (const s of [\"maxIconCount\", \"maximumIconCount\", \"maxNumberOfIcons\"]) {\n    hook(c, s, (self, orig) => (on ? count() : orig()));\n  }\n  for (const s of [\"isPagingEnabled\", \"pagingEnabled\"]) {\n    hook(c, s, (self, orig) => (on && pref(\"paging\") ? 1 : orig()));\n  }\n}\nonSwitch(s => { on = s; });\n"
+}

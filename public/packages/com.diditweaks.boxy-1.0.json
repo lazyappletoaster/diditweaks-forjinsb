@@ -1,0 +1,29 @@
+{
+ "id": "com.diditweaks.boxy",
+ "name": "Boxy",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Changes the space between home screen icons.",
+ "section": "Home Screen",
+ "prefs": [
+  {
+   "key": "spacing",
+   "title": "Horizontal spacing (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 50,
+   "max": 150,
+   "step": 5
+  },
+  {
+   "key": "vspacing",
+   "title": "Vertical spacing (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 50,
+   "max": 150,
+   "step": 5
+  }
+ ],
+ "script": "let on = true;\nfunction pct(key, def) {\n  const v = Number(pref(key));\n  return Math.max(50, Math.min(150, isFinite(v) ? v : def)) / 100;\n}\nhook(\"SBIconListView\", \"iconSpacing\", (self, orig) => {\n  const base = Number(orig());\n  return isFinite(base) ? base * (on ? pct(\"spacing\", 100) : 1) : base;\n});\nhook(\"SBIconListView\", \"verticalIconSpacing\", (self, orig) => {\n  const base = Number(orig());\n  return isFinite(base) ? base * (on ? pct(\"vspacing\", 100) : 1) : base;\n});\nonSwitch(s => { on = s; });\n"
+}

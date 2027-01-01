@@ -1,0 +1,32 @@
+{
+ "id": "com.diditweaks.statusbarlock",
+ "name": "StatusBarLock",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Shows a lock symbol in the status bar when the device is locked.",
+ "section": "Status Bar",
+ "prefs": [
+  {
+   "key": "symbol",
+   "title": "Lock symbol",
+   "kind": "text",
+   "default": "🔒"
+  },
+  {
+   "key": "onlyWhenLocked",
+   "title": "Only when locked",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "size",
+   "title": "Symbol size",
+   "kind": "slider",
+   "default": 12,
+   "min": 8,
+   "max": 20,
+   "step": 1
+  }
+ ],
+ "script": "let on = true;\nconst TAG = 3432402;\nfunction locked() {\n  for (const [c, s] of [\n    [\"SBLockScreenManager\", \"isLockScreenShowing\"],\n    [\"SBLockScreenManager\", \"isLockScreenActive\"],\n    [\"SBLockScreenManager\", \"isDeviceLocked\"],\n  ]) {\n    try {\n      const inst = cls(c).sharedInstance();\n      if (inst && inst.respondsToSelector_(s)) {\n        const v = inst.call(s);\n        if (v === true || v === 1) return true;\n        if (v === false || v === 0) return false;\n      }\n    } catch (e) {}\n  }\n  return false;\n}\nfunction apply() {\n  const bars = views(\"UIStatusBar\");\n  if (!bars.length) return;\n  const show = on && (!pref(\"onlyWhenLocked\") || locked());\n  const symbol = String(pref(\"symbol\") || \"🔒\");\n  const sizeRaw = Number(pref(\"size\"));\n  const size = Math.max(8, Math.min(20, isFinite(sizeRaw) ? sizeRaw : 12));\n  for (const bar of bars) {\n    let label = null;\n    try { label = bar.viewWithTag_(TAG); } catch (e) {}\n    if (!label) {\n      try {\n        label = cls(\"UILabel\").alloc().init();\n        label.setTag_(TAG);\n        label.setBackgroundColor_(cls(\"UIColor\").clearColor());\n        label.setTextAlignment_(1);\n        const f = bar.bounds();\n        label.setFrame_([f[2] - 132, (f[3] - 20) / 2, 22, 20]);\n        bar.addSubview_(label);\n      } catch (e) { label = null; }\n    }\n    if (label) {\n      try {\n        label.setFont_(cls(\"UIFont\").systemFontOfSize_(size));\n        label.setText_(symbol);\n        label.setHidden_(!show);\n      } catch (e) {}\n    }\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

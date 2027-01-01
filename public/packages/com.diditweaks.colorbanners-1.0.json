@@ -1,0 +1,26 @@
+{
+ "id": "com.diditweaks.colorbanners",
+ "name": "ColorBanners",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Colors notification banners with a color that matches the app.",
+ "section": "System",
+ "prefs": [
+  {
+   "key": "tintBackground",
+   "title": "Color the banner",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "opacity",
+   "title": "Color opacity (%)",
+   "kind": "slider",
+   "default": 85,
+   "min": 40,
+   "max": 100,
+   "step": 5
+  }
+ ],
+ "script": "let on = true;\nconst classes = [\"NCNotificationBannerView\", \"BNBannerView\", \"SBNotificationBannerView\", \"NCNotificationBannerContentView\"];\nconst known = {\n  \"com.apple.MobileSMS\": [0.20, 0.78, 0.35],\n  \"com.apple.mobilemail\": [0.00, 0.48, 1.00],\n  \"com.apple.mobilesafari\": [0.00, 0.48, 1.00],\n  \"com.apple.AppStore\": [0.00, 0.48, 1.00],\n  \"com.apple.mobilephone\": [0.20, 0.78, 0.35],\n  \"com.apple.Music\": [1.00, 0.18, 0.33],\n  \"com.apple.mobilenotes\": [1.00, 0.80, 0.00],\n  \"com.apple.reminders\": [1.00, 0.58, 0.00],\n  \"com.apple.Health\": [1.00, 0.18, 0.33],\n  \"com.apple.mobiletimer\": [1.00, 0.58, 0.00],\n  \"com.apple.Preferences\": [0.60, 0.60, 0.65],\n  \"com.apple.Maps\": [0.20, 0.78, 0.35],\n};\nconst palette = [\n  [0.18, 0.26, 0.42], [0.36, 0.18, 0.42], [0.14, 0.34, 0.30],\n  [0.42, 0.24, 0.12], [0.20, 0.30, 0.20], [0.40, 0.14, 0.20],\n];\nconst saved = new WeakMap();\nfunction alpha() {\n  const v = Number(pref(\"opacity\"));\n  return Math.max(0.4, Math.min(1, isFinite(v) ? v / 100 : 0.85));\n}\nfunction hash(s) {\n  let h = 0;\n  s = String(s || \"app\");\n  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;\n  return h;\n}\nfunction colorFor(id) {\n  const c = known[id] || palette[hash(id) % palette.length];\n  return cls(\"UIColor\").colorWithRed_green_blue_alpha_(c[0], c[1], c[2], alpha());\n}\nfunction bundleOf(view) {\n  try {\n    if (view.respondsToSelector_(\"request\")) {\n      const req = view.call(\"request\");\n      if (req) {\n        for (const sel of [\"sectionIdentifier\", \"bundleIdentifier\"]) {\n          try {\n            if (req.respondsToSelector_(sel)) {\n              const value = String(req.call(sel) || \"\");\n              if (value.indexOf(\".\") > 0) return value;\n            }\n          } catch (e) {}\n        }\n      }\n    }\n  } catch (e) {}\n  for (const sel of [\"bundleIdentifier\", \"sectionIdentifier\"]) {\n    try {\n      if (view.respondsToSelector_(sel)) {\n        const value = String(view.call(sel) || \"\");\n        if (value.indexOf(\".\") > 0) return value;\n      }\n    } catch (e) {}\n  }\n  return \"\";\n}\nfunction style(view) {\n  if (!on || !pref(\"tintBackground\")) return;\n  const id = bundleOf(view);\n  if (!id) return;\n  if (!saved.has(view)) {\n    try { saved.set(view, view.backgroundColor()); } catch (e) {}\n  }\n  try { view.setBackgroundColor_(colorFor(id)); } catch (e) {}\n}\nfunction restore(view) {\n  if (saved.has(view)) {\n    try { view.setBackgroundColor_(saved.get(view)); } catch (e) {}\n  }\n}\nfunction apply() {\n  for (const c of classes) {\n    for (const view of views(c)) {\n      if (on && pref(\"tintBackground\")) style(view); else restore(view);\n    }\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(1, () => { if (on) apply(); });\n"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "com.diditweaks.nyancat",
+  "name": "NyanCat",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Fun",
+  "description": "Moves a small Nyan Cat (or your own text) across the top of the screen.",
+  "prefs": [
+    {
+      "key": "text",
+      "title": "Text",
+      "kind": "text",
+      "default": "🐱🌈"
+    },
+    {
+      "key": "speed",
+      "title": "Speed (points per second)",
+      "kind": "slider",
+      "default": 60,
+      "min": 20,
+      "max": 200,
+      "step": 10
+    },
+    {
+      "key": "area",
+      "title": "Where",
+      "kind": "choice",
+      "default": "Status Bar",
+      "options": [
+        "Status Bar",
+        "Home Screen"
+      ]
+    },
+    {
+      "kind": "note",
+      "title": "Put your own emoji or text here."
+    }
+  ]
+}

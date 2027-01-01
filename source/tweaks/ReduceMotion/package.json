@@ -1,0 +1,22 @@
+{
+  "id": "com.diditweaks.reducemotion",
+  "name": "ReduceMotion",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "System",
+  "description": "Stops parallax and motion effects across SpringBoard.",
+  "prefs": [
+    {
+      "key": "disableParallax",
+      "title": "Stop window parallax",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "disableIconMotion",
+      "title": "Stop icon motion effects",
+      "kind": "switch",
+      "default": true
+    }
+  ]
+}

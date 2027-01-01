@@ -1,0 +1,28 @@
+{
+  "id": "com.diditweaks.folderenhancer",
+  "name": "FolderEnhancer",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "Sets your own rows and columns in folders.",
+  "prefs": [
+    {
+      "key": "rows",
+      "title": "Folder rows",
+      "kind": "slider",
+      "default": 4,
+      "min": 3,
+      "max": 6,
+      "step": 1
+    },
+    {
+      "key": "cols",
+      "title": "Folder columns",
+      "kind": "slider",
+      "default": 4,
+      "min": 3,
+      "max": 6,
+      "step": 1
+    }
+  ]
+}

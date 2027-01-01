@@ -1,0 +1,26 @@
+{
+ "id": "com.diditweaks.sonuslite",
+ "name": "SonusLite",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Replaces the volume HUD with a small compact pill.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "showPercent",
+   "title": "Show volume percent",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "width",
+   "title": "Pill width",
+   "kind": "slider",
+   "default": 130,
+   "min": 80,
+   "max": 200,
+   "step": 10
+  }
+ ],
+ "script": "let on = true;\nlet token = 0;\nconst TAG = 3432404;\nconst stock = [\"SBVolumeHUDView\", \"MPVolumeHUDView\", \"SBVolumeHUDViewControllerView\"];\nfunction mainWindow() {\n  let best = null, area = 0;\n  for (const w of views(\"UIWindow\")) {\n    try {\n      if (w.isHidden()) continue;\n      const b = w.bounds();\n      const a = b[2] * b[3];\n      if (a > area) { area = a; best = w; }\n    } catch (e) {}\n  }\n  return best;\n}\nfunction hidePill() {\n  for (const w of views(\"UIWindow\")) {\n    try {\n      const v = w.viewWithTag_(TAG);\n      if (v) v.setHidden_(true);\n    } catch (e) {}\n  }\n}\nfunction show() {\n  if (!on) return;\n  const w = mainWindow();\n  if (!w) return;\n  let widthRaw = Number(pref(\"width\"));\n  const width = Math.max(80, Math.min(200, isFinite(widthRaw) ? widthRaw : 130));\n  let b;\n  try { b = w.bounds(); } catch (e) { return; }\n  let vol = \"?\";\n  try {\n    const session = cls(\"AVAudioSession\").sharedInstance();\n    const v = Number(session.outputVolume());\n    if (isFinite(v)) vol = Math.round(v * 100) + \"%\";\n  } catch (e) {}\n  const text = \"🔊 \" + (pref(\"showPercent\") === false ? \"\" : vol);\n  let pill = null;\n  try { pill = w.viewWithTag_(TAG); } catch (e) {}\n  if (!pill) {\n    try {\n      pill = cls(\"UIView\").alloc().init();\n      pill.setTag_(TAG);\n      pill.setUserInteractionEnabled_(false);\n      pill.setBackgroundColor_(cls(\"UIColor\").colorWithRed_green_blue_alpha_(0.1, 0.1, 0.1, 0.85));\n      pill.layer().setCornerRadius_(18);\n      const label = cls(\"UILabel\").alloc().init();\n      label.setTag_(TAG + 1);\n      label.setBackgroundColor_(cls(\"UIColor\").clearColor());\n      label.setTextColor_(cls(\"UIColor\").whiteColor());\n      label.setTextAlignment_(1);\n      label.setFont_(cls(\"UIFont\").boldSystemFontOfSize_(14));\n      pill.addSubview_(label);\n      w.addSubview_(pill);\n    } catch (e) { pill = null; }\n  }\n  if (pill) {\n    try {\n      pill.setFrame_([(b[2] - width) / 2, b[3] * 0.68, width, 36]);\n      pill.setHidden_(false);\n      const label = pill.viewWithTag_(TAG + 1);\n      if (label) {\n        label.setFrame_([0, 10, width, 18]);\n        label.setText_(text);\n      }\n    } catch (e) {}\n  }\n  const my = ++token;\n  after(1.2, () => { if (my === token) hidePill(); });\n}\nfor (const c of [\"SBVolumeHUDView\", \"MPVolumeHUDView\"]) {\n  hook(c, \"setAlpha:\", (self, orig, alpha) => {\n    if (on) {\n      if (Number(alpha) > 0.01) show();\n      return orig(0);\n    }\n    return orig(alpha);\n  });\n  hook(c, \"setHidden:\", (self, orig, hidden) => {\n    if (on) {\n      if (!hidden) show();\n      return orig(1);\n    }\n    return orig(hidden);\n  });\n}\nfunction hideStock() {\n  if (!on) return;\n  for (const c of stock) {\n    for (const v of views(c)) {\n      try { v.setAlpha_(0); } catch (e) {}\n    }\n  }\n}\nfunction restoreStock() {\n  token++;\n  hidePill();\n  for (const c of stock) {\n    for (const v of views(c)) {\n      try { v.setAlpha_(1); } catch (e) {}\n    }\n  }\n}\nonPrefs(() => { if (on) hideStock(); });\nonSwitch(s => { on = s; if (s) hideStock(); else restoreStock(); });\nevery(2, () => { if (on) hideStock(); });\n"
+}

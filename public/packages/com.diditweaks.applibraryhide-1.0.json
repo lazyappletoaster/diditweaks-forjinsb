@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.applibraryhide",
+ "name": "AppLibraryHide",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Hides the App Library.",
+ "section": "Home Screen",
+ "prefs": [],
+ "script": "let on = true;\nconst turns = [];\nfor (const [c, s] of [\n  [\"SBIconController\", \"isAppLibraryVisible\"],\n  [\"SBIconController\", \"isShowingAppLibrary\"],\n  [\"SBAppLibraryViewController\", \"isVisible\"],\n]) {\n  try { turns.push(always(c, s, 0)); } catch (e) {}\n}\nfunction apply() {\n  for (const c of [\"SBAppLibraryView\", \"SBAppLibraryIconView\", \"SBAppLibrarySearchView\", \"SBAppLibraryPodView\"]) {\n    for (const v of views(c)) {\n      try { v.setHidden_(on); } catch (e) {}\n    }\n  }\n  for (const v of views(\"SBAppLibraryViewController\")) {\n    try { v.view().setAlpha_(on ? 0 : 1); } catch (e) {}\n  }\n}\nfunction turnsTo(state) {\n  for (const turn of turns) {\n    try { turn(state); } catch (e) {}\n  }\n}\napply();\nonSwitch(s => { on = s; turnsTo(s); apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

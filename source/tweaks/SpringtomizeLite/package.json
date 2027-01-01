@@ -1,0 +1,52 @@
+{
+  "id": "com.diditweaks.springtomizelite",
+  "name": "SpringtomizeLite",
+  "version": "1.0",
+  "author": "Didi Tweaks",
+  "section": "Home Screen",
+  "description": "A small home screen suite: hide icon labels and badges, hide the search pill, stop parallax, shrink and dim icons.",
+  "prefs": [
+    {
+      "key": "noLabels",
+      "title": "Hide icon labels",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "noBadges",
+      "title": "Hide badges",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "hideSearchPill",
+      "title": "Hide search pill",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "noParallax",
+      "title": "Stop icon parallax",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "shrink",
+      "title": "Icon size (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 50,
+      "max": 100,
+      "step": 5
+    },
+    {
+      "key": "iconOpacity",
+      "title": "Icon opacity (%)",
+      "kind": "slider",
+      "default": 100,
+      "min": 20,
+      "max": 100,
+      "step": 5
+    }
+  ]
+}

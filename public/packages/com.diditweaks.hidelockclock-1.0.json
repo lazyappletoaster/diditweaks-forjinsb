@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.hidelockclock",
+ "name": "HideLockClock",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Hides the clock on the lock screen.",
+ "section": "Lock Screen",
+ "prefs": [],
+ "script": "let on = true;\nconst TIME = /^\\s*\\d{1,2}\\s*[:.]\\s*\\d{2}/;\nfunction hideIn(root, depth) {\n  if (depth > 3) return;\n  for (const sub of root.subviews()) {\n    const n = String(sub.class());\n    if (n.indexOf(\"Time\") >= 0 || n.indexOf(\"Clock\") >= 0) {\n      try { sub.setHidden_(on); } catch (e) {}\n      continue;\n    }\n    if (n.indexOf(\"UILabel\") >= 0) {\n      try {\n        const t = String(sub.text() || \"\");\n        if (TIME.test(t)) sub.setHidden_(on);\n      } catch (e) {}\n    }\n    hideIn(sub, depth + 1);\n  }\n}\nfunction apply() {\n  for (const c of [\"SBFLockScreenClockView\", \"SBLockScreenClockView\", \"_UILockScreenClockView\"]) {\n    for (const v of views(c)) {\n      try { v.setHidden_(on); } catch (e) {}\n    }\n  }\n  for (const v of views(\"SBFLockScreenDateView\")) {\n    hideIn(v, 0);\n  }\n}\napply();\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

@@ -1,0 +1,21 @@
+{
+ "id": "com.diditweaks.statustimeformat",
+ "name": "StatusTimeFormat",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Uses your own format for the status bar clock.",
+ "section": "Status Bar",
+ "prefs": [
+  {
+   "key": "format",
+   "title": "Clock format",
+   "kind": "text",
+   "default": "HH:mm:ss"
+  },
+  {
+   "kind": "note",
+   "title": "NSDateFormatter format. HH:mm:ss adds seconds."
+  }
+ ],
+ "script": "let on = true;\nlet fmt = null;\nfunction format() {\n  const v = pref(\"format\");\n  return v == null || v === \"\" ? \"HH:mm\" : String(v);\n}\nfunction rebuild() {\n  try {\n    const f = cls(\"NSDateFormatter\").alloc().init();\n    f.setDateFormat_(format());\n    fmt = f;\n  } catch (e) { fmt = null; }\n}\nfunction now() {\n  try { return fmt ? String(fmt.stringFromDate_(cls(\"NSDate\").date())) : null; } catch (e) { return null; }\n}\nhook(\"UIStatusBarTimeItemView\", \"setText:\", (self, orig, value) => {\n  if (on) {\n    const s = now();\n    if (s) return orig(s);\n  }\n  return orig(value);\n});\nfunction refresh() {\n  if (!on) return;\n  const s = now();\n  if (!s) return;\n  for (const v of views(\"UIStatusBarTimeItemView\")) {\n    try { v.setText_(s); } catch (e) {}\n  }\n}\nrebuild();\nrefresh();\nonPrefs(() => { rebuild(); refresh(); });\nonSwitch(s => { on = s; if (s) refresh(); });\nevery(1, () => { if (on && format().indexOf(\"s\") >= 0) refresh(); });\n"
+}

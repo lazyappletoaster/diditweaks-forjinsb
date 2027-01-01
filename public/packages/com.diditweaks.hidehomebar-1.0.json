@@ -1,0 +1,10 @@
+{
+ "id": "com.diditweaks.hidehomebar",
+ "name": "HideHomeBar",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Hides the home indicator bar.",
+ "section": "Home Screen",
+ "prefs": [],
+ "script": "let on = true;\nfor (const c of [\"SBHomeScreenViewController\", \"SBAppSwitcherViewController\", \"SBLockScreenViewController\", \"SBFolderController\"]) {\n  try { always(c, \"prefersHomeIndicatorAutoHidden\", 1); } catch (e) {}\n}\nfunction apply() {\n  for (const c of [\"SBHomeGrabberView\", \"SBHomeIndicatorView\"]) {\n    for (const v of views(c)) {\n      try { v.setHidden_(on); } catch (e) {}\n    }\n  }\n}\napply();\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

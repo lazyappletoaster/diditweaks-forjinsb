@@ -1,0 +1,20 @@
+{
+ "id": "com.diditweaks.shrinkicons",
+ "name": "ShrinkIcons",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Makes home screen icons smaller.",
+ "section": "Home Screen",
+ "prefs": [
+  {
+   "key": "scale",
+   "title": "Icon size (%)",
+   "kind": "slider",
+   "default": 85,
+   "min": 50,
+   "max": 100,
+   "step": 5
+  }
+ ],
+ "script": "let on = true;\nfunction scale() {\n  if (!on) return 1;\n  const v = Number(pref(\"scale\"));\n  return Math.max(50, Math.min(100, isFinite(v) ? v : 85)) / 100;\n}\nfunction apply() {\n  const s = scale();\n  for (const v of views(\"SBIconView\")) {\n    try { v.setTransform_([s, 0, 0, s, 0, 0]); } catch (e) {}\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(s => { on = s; apply(); });\nevery(2, () => { if (on) apply(); });\n"
+}

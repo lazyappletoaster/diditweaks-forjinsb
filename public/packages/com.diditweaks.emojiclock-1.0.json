@@ -1,0 +1,26 @@
+{
+ "id": "com.diditweaks.emojiclock",
+ "name": "EmojiClock",
+ "version": "1.0",
+ "author": "Didi Tweaks",
+ "description": "Shows the status bar time with emoji clock faces.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "mode",
+   "title": "Clock mode",
+   "kind": "choice",
+   "default": "Emoji + minutes",
+   "options": [
+    "Emoji",
+    "Emoji + minutes",
+    "Emoji + time"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "The emoji face shows the hour."
+  }
+ ],
+ "script": "let on = true;\nconst FACES = [\"🕛\", \"🕐\", \"🕑\", \"🕒\", \"🕓\", \"🕔\", \"🕕\", \"🕖\", \"🕗\", \"🕘\", \"🕙\", \"🕚\"];\nfunction pad(n) { return (n < 10 ? \"0\" : \"\") + n; }\nfunction clockText() {\n  const d = new Date();\n  const face = FACES[d.getHours() % 12];\n  const mode = pref(\"mode\") || \"Emoji + minutes\";\n  if (mode === \"Emoji\") return face;\n  if (mode === \"Emoji + time\") return face + \" \" + pad(d.getHours()) + \":\" + pad(d.getMinutes());\n  return face + \" \" + pad(d.getMinutes());\n}\nfunction plainTime() {\n  const d = new Date();\n  return pad(d.getHours()) + \":\" + pad(d.getMinutes());\n}\nhook(\"UIStatusBarTimeItemView\", \"setText:\", (self, orig, value) => {\n  if (on) return orig(clockText());\n  return orig(value);\n});\nfunction refresh() {\n  const text = on ? clockText() : plainTime();\n  for (const v of views(\"UIStatusBarTimeItemView\")) {\n    try { v.setText_(text); } catch (e) {}\n  }\n}\nrefresh();\nonPrefs(refresh);\nonSwitch(s => { on = s; refresh(); });\nevery(5, () => { if (on) refresh(); });\n"
+}
