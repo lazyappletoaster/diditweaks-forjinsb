@@ -7,6 +7,8 @@ No tweak here repeats a tweak that jinsb already has. The built-in native tweaks
 Atria, Dock5, DuoMirror, Cylinder, Themes, Fonts, KeyboardStyle, ClipLog, RealActionButton), the built-in
 source tweaks (ClearDock, LabelFade, NoPageDots) and the app tweaks are not included.
 
+Note: Closing jinsb app may stop the tweaks.
+
 ## Add the source to jinsb
 
 The built source is at the repo root (`repo.json`, `packages/`, `icons/`). Put it on HTTPS
