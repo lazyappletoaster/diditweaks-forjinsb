@@ -7,7 +7,7 @@ No tweak here repeats a tweak that jinsb already has. The built-in native tweaks
 Atria, Dock5, DuoMirror, Cylinder, Themes, Fonts, KeyboardStyle, ClipLog, RealActionButton), the built-in
 source tweaks (ClearDock, LabelFade, NoPageDots) and the app tweaks are not included.
 
-Note: Closing jinsb app may stop the tweaks.
+Note: Closing the jinsb app stops tweaks that run inside jinsb. With jinsb 2.4.0 or later and "Stay without jinsb" on, source tweaks stay in SpringBoard and keep running.
 
 ## Add the source to jinsb
 
